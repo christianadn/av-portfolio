@@ -7,6 +7,24 @@
   }
 }
 
+@keyframes cosmicComet {
+  0%, 12% {
+    opacity: 0;
+    transform: translate3d(-12vw, 0, 0);
+  }
+  16% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate3d(125vw, 0, 0);
+  }
+  54%, 100% {
+    opacity: 0;
+    transform: translate3d(125vw, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portfolio-navbar-header,
   .portfolio-navbar-shell {
@@ -191,6 +209,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-snowfall {
+    animation: none;
+    will-change: auto;
+  }
+
+  .animate-galaxy-spin,
+  .animate-galaxy-reverse,
+  .animate-star-twinkle,
+  .animate-cosmic-comet {
+    animation: none;
+    will-change: auto;
+  }
+
   .loader-curtain,
   .loader-design-fade-in,
   .loader-progress-shimmer,
@@ -271,56 +302,20 @@
   }
 }
 
-/* Smooth GPU-Accelerated Shooting Star Streak (No scaleX repaint lag) */
-/* Smooth GPU-Accelerated Shooting Star Streak (1-by-1 every 10s on a 20s cycle) */
-@keyframes shootingStarStreak {
+@keyframes snowfall {
   0% {
-    transform: translate3d(-40px, 0, 0);
     opacity: 0;
+    transform: translate3d(0, -8vh, 0);
   }
-  1.5% {
-    opacity: 1;
+  12% {
+    opacity: 0.75;
   }
-  6.5% {
-    opacity: 0.95;
+  88% {
+    opacity: 0.75;
   }
-  8.5%, 100% {
-    transform: translate3d(780px, 0, 0);
+  100% {
     opacity: 0;
-  }
-}
-
-/* Multi-Angle Lightning Bolt Flash (Dark Mode) */
-@keyframes lightningStrike {
-  0%, 88%, 100% {
-    opacity: 0;
-  }
-  89.5% {
-    opacity: 1;
-  }
-  91% {
-    opacity: 0.15;
-  }
-  92.5% {
-    opacity: 0.95;
-  }
-  95% {
-    opacity: 0;
-  }
-}
-
-@keyframes lightningGlow {
-  0%, 88%, 100% {
-    opacity: 0;
-  }
-  90% {
-    opacity: 0.5;
-  }
-  92.5% {
-    opacity: 0.4;
-  }
-  95% {
-    opacity: 0;
+    transform: translate3d(var(--snow-drift), 110vh, 0);
   }
 }
 
@@ -367,23 +362,18 @@
   animation-iteration-count: infinite;
 }
 
-.animate-shooting-star {
-  animation-name: shootingStarStreak;
+.animate-snowfall {
+  animation-name: snowfall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform, opacity;
 }
 
-.animate-lightning-bolt {
-  animation-name: lightningStrike;
-  animation-timing-function: ease-out;
+.animate-cosmic-comet {
+  animation-name: cosmicComet;
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
-}
-
-.animate-lightning-glow {
-  animation-name: lightningGlow;
-  animation-timing-function: ease-out;
-  animation-iteration-count: infinite;
+  will-change: transform, opacity;
 }
 
 .animate-bird-fly {

@@ -407,7 +407,7 @@ export default function App() {
     return 'EXPERIENCE READY';
   };
 
-  // Dark Mode: Twinkling Galaxy Stars Coordinates
+  // Static coordinates keep ambient particles stable across renders.
   const galaxyStars = [
     { top: '6%', left: '10%', size: 2.5, duration: '3.2s', delay: '0s' },
     { top: '12%', left: '28%', size: 2, duration: '4.5s', delay: '1.1s' },
@@ -435,54 +435,18 @@ export default function App() {
     { top: '94%', left: '77%', size: 2, duration: '4.3s', delay: '1.5s' },
   ];
 
-  // Only 2 Shooting Stars (Left & Right) Alternating 1 by 1 Every 10 Seconds (20s full cycle)
-  const shootingStars = [
-    { top: '12%', left: '6%', angle: '28deg', width: '175px', duration: '20s', delay: '0s' },
-    { top: '16%', left: '94%', angle: '152deg', width: '185px', duration: '20s', delay: '10s' },
-  ];
+  const snowflakes = Array.from({ length: 36 }, (_, index) => ({
+    id: index,
+    left: `${(index * 37) % 100}%`,
+    size: index % 5 === 0 ? 3.5 : index % 2 === 0 ? 2.5 : 1.75,
+    duration: `${16 + (index % 7) * 1.5}s`,
+    delay: `-${(index * 17) % 18}s`,
+    drift: `${((index * 19) % 72) - 36}px`,
+  }));
 
-  // Multi-Angle Thunder & Lightning Strikes
-  const lightningStrikes = [
-    {
-      id: 'bolt-top-left',
-      position: 'top-0 left-[6%]',
-      rotate: '-28deg',
-      scale: 'scale-100',
-      duration: '7.5s',
-      delay: '0.5s',
-      path: 'M65 0 L42 68 L74 74 L35 162 L62 168 L18 265',
-      branch: 'M56 71 L88 118 L76 145',
-    },
-    {
-      id: 'bolt-top-right',
-      position: 'top-4 right-[8%]',
-      rotate: '38deg',
-      scale: 'scale-110',
-      duration: '9.2s',
-      delay: '3.1s',
-      path: 'M55 0 L78 62 L46 72 L86 154 L54 164 L96 255',
-      branch: 'M63 67 L28 114 L38 142',
-    },
-    {
-      id: 'bolt-mid-left',
-      position: 'top-[42%] left-[2%]',
-      rotate: '-56deg',
-      scale: 'scale-95',
-      duration: '11s',
-      delay: '5.4s',
-      path: 'M50 0 L28 58 L60 66 L22 146 L50 154 L12 240',
-      branch: 'M44 62 L76 105 L66 130',
-    },
-    {
-      id: 'bolt-bottom-right',
-      position: 'bottom-[8%] right-[12%]',
-      rotate: '24deg',
-      scale: 'scale-105',
-      duration: '8.4s',
-      delay: '1.8s',
-      path: 'M60 0 L38 64 L70 72 L30 158 L58 166 L20 260',
-      branch: 'M52 68 L84 112 L72 138',
-    },
+  const cosmicComets = [
+    { id: 'comet-one', top: '18%', left: '-12%', angle: '-14deg', width: '130px', duration: '8s', delay: '0s' },
+    { id: 'comet-two', top: '64%', left: '-16%', angle: '-7deg', width: '95px', duration: '8s', delay: '4s' },
   ];
 
   // Smooth custom animated scroll when clicking navbar links
@@ -784,25 +748,6 @@ export default function App() {
               }}
             />
 
-            {/* Twinkling Stars */}
-            {galaxyStars.map((star, idx) => (
-              <span
-                key={idx}
-                style={{
-                  top: star.top,
-                  left: star.left,
-                  width: `${star.size}px`,
-                  height: `${star.size}px`,
-                  animationDuration: star.duration,
-                  animationDelay: star.delay,
-                }}
-                className={`animate-star-twinkle absolute rounded-full ${
-                  idx % 2 === 0
-                    ? 'bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.9)]'
-                    : 'bg-sky-200 shadow-[0_0_9px_2px_rgba(56,189,248,0.85)]'
-                }`}
-              />
-            ))}
           </>
         ) : (
           <div
@@ -814,102 +759,72 @@ export default function App() {
           />
         )}
 
-        {/* Jagged Electric Lightning Bolts */}
-        {lightningStrikes.map((bolt) => (
-          <div
-            key={bolt.id}
-            style={{ transform: `rotate(${bolt.rotate})` }}
-            className={`absolute ${bolt.position} ${bolt.scale} origin-top`}
-          >
-            <div
-              style={{
-                animationDuration: bolt.duration,
-                animationDelay: bolt.delay,
-              }}
-              className={`animate-lightning-glow absolute -inset-16 rounded-full blur-3xl ${
-                darkMode
-                  ? 'bg-gradient-to-b from-white/50 via-[#38BDF8]/45 to-[#1D4ED8]/35'
-                  : 'bg-gradient-to-b from-white/80 via-[#3B82F6]/45 to-[#1D4ED8]/25'
-              }`}
-            />
-
-            <svg
-              width="120"
-              height="270"
-              viewBox="0 0 120 270"
-              fill="none"
-              style={{
-                animationDuration: bolt.duration,
-                animationDelay: bolt.delay,
-              }}
-              className="animate-lightning-bolt overflow-visible"
-            >
-              <path
-                d={bolt.path}
-                stroke={darkMode ? '#2563EB' : '#1D4ED8'}
-                strokeWidth="7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="opacity-75 blur-[4px]"
-              />
-              <path
-                d={bolt.path}
-                stroke={darkMode ? '#7DD3FC' : '#3B82F6'}
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="opacity-95 blur-[1px]"
-              />
-              <path
-                d={bolt.path}
-                stroke="#FFFFFF"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d={bolt.branch}
-                stroke={darkMode ? '#BAE6FD' : '#2563EB'}
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="opacity-90"
-              />
-            </svg>
-          </div>
-        ))}
-
-        {/* Electric Sky Shooting Stars */}
-        {shootingStars.map((star, idx) => (
-          <div
+        {/* Twinkling galaxy stars */}
+        {galaxyStars.map((star, idx) => (
+          <span
             key={idx}
             style={{
               top: star.top,
               left: star.left,
-              transform: `rotate(${star.angle})`,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              animationDuration: star.duration,
+              animationDelay: star.delay,
+            }}
+            className={`animate-star-twinkle absolute rounded-full ${
+              darkMode
+                ? idx % 2 === 0
+                  ? 'bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.9)]'
+                  : 'bg-sky-200 shadow-[0_0_9px_2px_rgba(56,189,248,0.85)]'
+                : 'bg-blue-700/45 shadow-[0_0_8px_1px_rgba(37,99,235,0.2)]'
+            }`}
+          />
+        ))}
+
+        {/* Gentle snowfall */}
+        {snowflakes.map((flake) => (
+          <div
+            key={flake.id}
+            style={{
+              left: flake.left,
+              top: 0,
+              width: `${flake.size}px`,
+              height: `${flake.size}px`,
+              animationDuration: flake.duration,
+              animationDelay: flake.delay,
+              '--snow-drift': flake.drift,
+            }}
+            className={`animate-snowfall absolute rounded-full ${
+              darkMode
+                ? 'bg-sky-100/80 shadow-[0_0_8px_rgba(224,242,254,0.65)]'
+                : 'bg-blue-500/45 shadow-[0_0_7px_rgba(59,130,246,0.25)]'
+            }`}
+          />
+        ))}
+
+        {/* Occasional distant comets */}
+        {cosmicComets.map((comet) => (
+          <div
+            key={comet.id}
+            style={{
+              top: comet.top,
+              left: comet.left,
+              transform: `rotate(${comet.angle})`,
             }}
             className="absolute origin-left"
           >
             <div
               style={{
-                width: star.width,
-                animationDuration: star.duration,
-                animationDelay: star.delay,
+                width: comet.width,
+                animationDuration: comet.duration,
+                animationDelay: comet.delay,
               }}
-              className={`animate-shooting-star relative h-[2px] rounded-full opacity-0 ${
+              className={`animate-cosmic-comet relative h-[2px] rounded-full ${
                 darkMode
-                  ? 'bg-gradient-to-r from-transparent via-[#38BDF8] to-white shadow-[0_0_14px_rgba(125,211,252,0.95)]'
-                  : 'bg-gradient-to-r from-transparent via-[#2563EB]/75 to-white shadow-[0_0_10px_rgba(37,99,235,0.5)]'
+                  ? 'bg-gradient-to-r from-transparent via-sky-200/70 to-white shadow-[0_0_10px_rgba(125,211,252,0.7)]'
+                  : 'bg-gradient-to-r from-transparent via-blue-500/45 to-blue-700/70 shadow-[0_0_8px_rgba(37,99,235,0.25)]'
               }`}
-            >
-              <span
-                className={`absolute right-0 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full ${
-                  darkMode
-                    ? 'bg-white shadow-[0_0_12px_3px_rgba(255,255,255,0.95),0_0_22px_6px_rgba(56,189,248,0.85)]'
-                    : 'bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.95),0_0_14px_4px_rgba(37,99,235,0.65)]'
-                }`}
-              />
-            </div>
+            />
           </div>
         ))}
       </div>
@@ -931,8 +846,8 @@ export default function App() {
                 ? 'border-white/10 bg-[#071024]/95 shadow-[0_8px_24px_rgba(2,6,23,0.4)]'
                 : 'border-[#38BDF8]/30 bg-[#071024]/90 shadow-[0_12px_35px_rgba(2,6,23,0.75)] hover:border-[#7DD3FC]/55'
               : isScrolled
-                ? 'border-[#1E3A8A]/15 bg-[#0B192C]/95 shadow-[0_8px_24px_rgba(11,25,44,0.18)]'
-                : 'border-[#1E3A8A]/25 bg-[#0B192C]/92 shadow-[0_12px_35px_rgba(11,25,44,0.28)] hover:border-[#3B82F6]/50'
+                ? 'border-[#1E3A8A]/15 bg-white/95 shadow-[0_8px_24px_rgba(11,25,44,0.12)]'
+                : 'border-[#1E3A8A]/20 bg-white/85 shadow-[0_12px_35px_rgba(11,25,44,0.16)] hover:border-[#3B82F6]/40'
           }`}
         >
           <nav className="hidden md:flex items-center gap-1">
@@ -947,10 +862,16 @@ export default function App() {
                   onClick={(e) => handleSmoothScroll(e, link.href)}
                   className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all duration-300 active:scale-95 ${
                     isScrolled
-                      ? 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      ? darkMode
+                        ? 'text-slate-300 hover:bg-white/10 hover:text-white'
+                        : 'text-[#334155] hover:bg-blue-100 hover:text-[#1D4ED8]'
                       : isHovered
-                        ? 'bg-gradient-to-r from-[#2563EB]/45 via-[#38BDF8]/40 to-[#2563EB]/45 text-white shadow-[0_0_22px_rgba(125,211,252,0.7)] ring-1 ring-white/50'
-                        : 'text-slate-200 hover:text-white'
+                        ? darkMode
+                          ? 'bg-gradient-to-r from-[#2563EB]/45 via-[#38BDF8]/40 to-[#2563EB]/45 text-white shadow-[0_0_22px_rgba(125,211,252,0.7)] ring-1 ring-white/50'
+                          : 'bg-blue-100 text-[#1D4ED8] shadow-[0_0_16px_rgba(37,99,235,0.18)] ring-1 ring-[#1D4ED8]/15'
+                        : darkMode
+                          ? 'text-slate-200 hover:text-white'
+                          : 'text-[#334155] hover:bg-blue-50 hover:text-[#1D4ED8]'
                   }`}
                 >
                   {link.name}
@@ -961,30 +882,44 @@ export default function App() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white transition-all duration-300 hover:bg-[#38BDF8]/25 hover:shadow-[0_0_18px_rgba(125,211,252,0.55)] md:hidden"
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-300 md:hidden ${
+              darkMode
+                ? 'text-white hover:bg-[#38BDF8]/25 hover:shadow-[0_0_18px_rgba(125,211,252,0.55)]'
+                : 'text-[#0B192C] hover:bg-blue-100 hover:text-[#1D4ED8]'
+            }`}
             aria-label="Toggle Menu"
           >
             <span>Menu</span>
             {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
 
-          <span className="h-4 w-px bg-white/15" />
+          <span className={`h-4 w-px ${darkMode ? 'bg-white/15' : 'bg-[#1E3A8A]/15'}`} />
 
           <button
             onClick={() => setDarkMode(!darkMode)}
             aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="flex items-center justify-center rounded-full p-2 text-slate-200 transition-all duration-300 hover:bg-[#38BDF8]/25 hover:shadow-[0_0_18px_rgba(125,211,252,0.6)] hover:text-white active:scale-90"
+            className={`flex items-center justify-center rounded-full p-2 transition-all duration-300 active:scale-90 ${
+              darkMode
+                ? 'text-slate-200 hover:bg-[#38BDF8]/25 hover:shadow-[0_0_18px_rgba(125,211,252,0.6)] hover:text-white'
+                : 'text-[#1E3A8A] hover:bg-blue-100 hover:text-[#1D4ED8]'
+            }`}
           >
             {darkMode ? (
               <Sun size={15} className="text-sky-300 transition-transform duration-300 rotate-0" />
             ) : (
-              <Moon size={15} className="text-white transition-transform duration-300" />
+              <Moon size={15} className="text-[#1D4ED8] transition-transform duration-300" />
             )}
           </button>
 
           {mobileMenuOpen && (
-            <nav className="absolute top-14 left-1/2 -translate-x-1/2 w-56 rounded-3xl border border-[#38BDF8]/30 bg-[#071024]/95 p-3 shadow-2xl backdrop-blur-2xl md:hidden">
+            <nav
+              className={`absolute top-14 left-1/2 -translate-x-1/2 w-56 rounded-3xl border p-3 shadow-2xl backdrop-blur-2xl md:hidden ${
+                darkMode
+                  ? 'border-[#38BDF8]/30 bg-[#071024]/95'
+                  : 'border-[#1E3A8A]/15 bg-white/95 shadow-blue-950/10'
+              }`}
+            >
               <div className="flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <a
@@ -993,7 +928,11 @@ export default function App() {
                     onMouseEnter={() => setHoveredNav(link.name)}
                     onMouseLeave={() => setHoveredNav(null)}
                     onClick={(e) => handleSmoothScroll(e, link.href)}
-                    className="rounded-2xl px-4 py-2.5 text-center text-sm font-medium text-slate-200 transition-all duration-300 hover:bg-gradient-to-r hover:from-[#2563EB]/40 hover:via-[#38BDF8]/40 hover:to-[#2563EB]/40 hover:shadow-[0_0_20px_rgba(125,211,252,0.6)] hover:text-white"
+                    className={`rounded-2xl px-4 py-2.5 text-center text-sm font-medium transition-all duration-300 ${
+                      darkMode
+                        ? 'text-slate-200 hover:bg-gradient-to-r hover:from-[#2563EB]/40 hover:via-[#38BDF8]/40 hover:to-[#2563EB]/40 hover:shadow-[0_0_20px_rgba(125,211,252,0.6)] hover:text-white'
+                        : 'text-[#334155] hover:bg-blue-100 hover:text-[#1D4ED8]'
+                    }`}
                   >
                     {link.name}
                   </a>
@@ -1010,7 +949,7 @@ export default function App() {
         <section className="py-16 md:py-24">
           <div className="flex flex-col-reverse items-center justify-between gap-10 lg:flex-row lg:items-center">
             {/* Left Side: Greeting, Two-Line Impact Headline, Fast Typewriter & Socials */}
-            <div className="flex-1 text-center lg:text-left">
+            <div className="flex-1 text-center lg:flex lg:flex-col lg:self-stretch lg:justify-between lg:pt-6 lg:pb-6 lg:text-left">
               <p
                 className={`text-base sm:text-lg font-medium tracking-normal transition-all duration-700 ease-out ${
                   heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
@@ -1028,7 +967,7 @@ export default function App() {
 
               <h1
                 style={{ fontFamily: "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" }}
-                className={`mt-2.5 flex items-start justify-center lg:justify-start gap-2.5 text-2xl sm:text-4xl font-normal tracking-wide uppercase leading-tight transition-all duration-700 delay-150 ease-out ${
+                className={`mt-2.5 lg:mt-0 flex items-start justify-center lg:justify-start gap-2.5 text-2xl sm:text-4xl font-normal tracking-wide uppercase leading-tight transition-all duration-700 delay-150 ease-out ${
                   heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
                 } ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}
               >
@@ -1050,7 +989,7 @@ export default function App() {
               </h1>
 
               <div
-                className={`mt-5 min-h-[3.5rem] max-w-lg mx-auto lg:mx-0 text-sm sm:text-base leading-relaxed transition-all duration-700 delay-300 ease-out ${
+                className={`mt-5 lg:mt-0 min-h-[3.5rem] max-w-lg mx-auto lg:mx-0 text-sm sm:text-base leading-relaxed transition-all duration-700 delay-300 ease-out ${
                   heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
                 } ${darkMode ? 'text-slate-300' : 'text-[#1E293B]'}`}
               >
@@ -1064,7 +1003,7 @@ export default function App() {
               </div>
 
               <div
-                className={`mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-4 transition-all duration-700 delay-[450ms] ease-out ${
+                className={`mt-7 lg:mt-0 flex flex-wrap items-center justify-center lg:justify-start gap-4 transition-all duration-700 delay-[450ms] ease-out ${
                   heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
                 }`}
               >
@@ -1093,7 +1032,7 @@ export default function App() {
               </div>
 
               <div
-                className={`mt-6 flex items-center justify-center lg:justify-start gap-4 transition-all duration-700 delay-[550ms] ease-out ${
+                className={`mt-6 lg:mt-0 mx-auto lg:mx-0 flex flex-wrap items-center justify-center gap-2 sm:justify-start sm:gap-3 transition-all duration-700 delay-[550ms] ease-out ${
                   heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
                 }`}
               >
@@ -1107,13 +1046,14 @@ export default function App() {
                       rel="noopener noreferrer"
                       aria-label={social.name}
                       title={social.name}
-                      className={`thunder-hover flex h-12 w-12 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-110 ${
+                      className={`thunder-hover flex h-12 shrink-0 items-center gap-1.5 rounded-xl border px-2 backdrop-blur-md shadow-lg transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:px-3 ${
                         darkMode
-                          ? 'border-[#38BDF8]/30 bg-[#0C1832]/85 text-sky-200 hover:bg-[#132447] hover:text-white'
-                          : 'border-[#1E3A8A]/20 bg-white/85 text-[#0B192C] hover:bg-white hover:text-[#1D4ED8]'
+                          ? 'border-[#38BDF8]/30 bg-[#0C1832]/70 text-sky-200 shadow-black/20 hover:bg-[#132447] hover:text-white'
+                          : 'border-[#1E3A8A]/20 bg-white/65 text-[#0B192C] shadow-blue-950/10 hover:bg-white/90 hover:text-[#1D4ED8]'
                       }`}
                     >
-                      <IconComponent size={23} />
+                      <IconComponent size={18} />
+                      <span className="text-[11px] font-semibold sm:text-xs">{social.name}</span>
                     </a>
                   );
                 })}
@@ -1182,7 +1122,7 @@ export default function App() {
                   }
                 }}
                 aria-label="Flip profile card to view personal details"
-                className={`perspective-1000 group relative h-[360px] w-[275px] cursor-pointer select-none sm:h-[395px] sm:w-[300px] ${
+                className={`perspective-1000 group relative h-[360px] w-[275px] cursor-pointer select-none transition-transform duration-300 ease-out hover:scale-[1.03] sm:h-[395px] sm:w-[300px] ${
                   heroVisible ? 'animate-profile-card-arrival' : 'opacity-0'
                 }`}
               >
@@ -1211,7 +1151,7 @@ export default function App() {
                       <img
                         src={PORTFOLIO_DATA.profileImage}
                         alt={PORTFOLIO_DATA.name}
-                        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        className="h-full w-full object-cover object-center"
                       />
 
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-60" />
@@ -1328,22 +1268,16 @@ export default function App() {
           }`}
         >
           <div className="mb-12 flex flex-col items-center text-center">
-            <div
-              className={`mb-2 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 backdrop-blur-md ${
-                darkMode
-                  ? 'border-[#38BDF8]/30 bg-[#0B162C]/70 text-[#38BDF8]'
-                  : 'border-[#1E3A8A]/20 bg-white/75 text-[#1D4ED8]'
-              }`}
-            >
-              <UserRound size={16} />
-              <span className="text-xs font-bold uppercase tracking-[0.22em]">About Me</span>
-            </div>
+            <p className={`text-sm font-normal ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
+              Who Am I
+            </p>
             <h3
-              className={`mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl ${
+              className={`mt-1 inline-flex items-center gap-2 text-3xl font-extrabold tracking-tight sm:text-4xl ${
                 darkMode ? 'text-white' : 'text-[#0B192C]'
               }`}
             >
-              Who Am I
+              <UserRound size={24} className={darkMode ? 'text-[#38BDF8]' : 'text-[#1D4ED8]'} />
+              About Me
             </h3>
           </div>
 
