@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   Mail,
   ExternalLink,
@@ -22,8 +22,6 @@ import {
   Camera,
   ChevronLeft,
   ChevronRight,
-  Compass,
-  MoveVertical,
   Images,
 } from 'lucide-react';
 
@@ -116,120 +114,13 @@ const PORTFOLIO_DATA = {
       period: '2026',
       description:
         'Explored Cebu’s thriving IT ecosystem, visited software engineering companies, attended industry tech talks on enterprise cloud systems and agile workflows, and captured unforgettable moments across the Queen City of the South.',
-      // 3D Museum Walkthrough Exhibits (Photos 7 to 20)
-      // 3D Museum Walkthrough Exhibits (Matches your exact files: cebu-8 to cebu-18 & cebu-20)
-      museumPhotos: [
-        {
-          src: '/cebu/cebu-8.jpg',
-          title: 'Exhibit 08 — Enterprise Cloud Briefing',
-          location: 'Cebu Business Park',
-          caption: 'Hands-on session exploring modern cloud infrastructure and agile product teams.',
-        },
-        {
-          src: '/cebu/cebu-9.jpg',
-          title: 'Exhibit 09 — Software Architecture Talk',
-          location: 'Cebu City, Philippines',
-          caption: 'Insights from senior engineers on scalable web applications and DevOps workflows.',
-        },
-        {
-          src: '/cebu/cebu-10.jpg',
-          title: 'Exhibit 10 — Engineering Lab Tour',
-          location: 'Lahug Tech District',
-          caption: 'Touring collaborative development pods and QA testing environments.',
-        },
-        {
-          src: '/cebu/cebu-11.jpg',
-          title: 'Exhibit 11 — UI/UX & Product Workshop',
-          location: 'Cebu Business Park',
-          caption: 'Discussing user-centered design systems and real-world product iterations.',
-        },
-        {
-          src: '/cebu/cebu-12.jpg',
-          title: 'Exhibit 12 — HCDC BSIT Cohort',
-          location: 'Cebu City, Philippines',
-          caption: 'Representing Holy Cross of Davao College during our 2026 educational tour.',
-        },
-        {
-          src: '/cebu/cebu-13.jpg',
-          title: 'Exhibit 13 — Tech Industry Networking',
-          location: 'Cebu IT Park',
-          caption: 'Connecting with Cebu-based software developers and tech leads.',
-        },
-        {
-          src: '/cebu/cebu-14.jpg',
-          title: 'Exhibit 14 — Innovation Hub Visit',
-          location: 'Mandaue, Cebu',
-          caption: 'Observing enterprise IT operations and modern digital solutions.',
-        },
-        {
-          src: '/cebu/cebu-15.jpg',
-          title: 'Exhibit 15 — Queen City Skyline',
-          location: 'Tops Lookout, Cebu',
-          caption: 'Evening overlooking the Queen City of the South after a full day of company visits.',
-        },
-        {
-          src: '/cebu/cebu-16.jpg',
-          title: 'Exhibit 16 — Heritage & Culture Walk',
-          location: 'Downtown Cebu City',
-          caption: 'Exploring Cebu’s historic landmarks alongside classmates and faculty mentors.',
-        },
-        {
-          src: '/cebu/cebu-17.jpg',
-          title: 'Exhibit 17 — Coastal Horizon',
-          location: 'Mactan Island, Cebu',
-          caption: 'Scenic break along the Mactan coastline during the educational immersion.',
-        },
-        {
-          src: '/cebu/cebu-18.jpg',
-          title: 'Exhibit 18 — Evening City Lights',
-          location: 'Cebu Waterfront',
-          caption: 'Reflecting on key takeaways from our industry visits across Metro Cebu.',
-        },
-        {
-          src: '/cebu/cebu-20.jpg',
-          title: 'Exhibit 20 — Closing Immersion Day',
-          location: 'Mactan, Cebu',
-          caption: 'Wrapping up an unforgettable week of learning, networking, and inspiration.',
-        },
-      ],
-      // Cebu Highlights Grid Below the 3D Museum (Photos 1 to 6)
-      highlightPhotos: [
-        {
-          src: '/cebu/cebu-1.jpg',
-          title: 'Cebu Highlight 01',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
-        },
-        {
-          src: '/cebu/cebu-2.jpg',
-          title: 'Cebu Highlight 02',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
-        },
-        {
-          src: '/cebu/cebu-3.jpg',
-          title: 'Cebu Highlight 03',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
-        },
-        {
-          src: '/cebu/cebu-4.jpg',
-          title: 'Cebu Highlight 04',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
-        },
-        {
-          src: '/cebu/cebu-5.jpg',
-          title: 'Cebu Highlight 05',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
-        },
-        {
-          src: '/cebu/cebu-6.jpg',
-          title: 'Cebu Highlight 06',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
-        },
+      photos: [
+        { src: '/cebu/cebu-1.jpg', location: '', caption: '' },
+        { src: '/cebu/cebu-2.jpg', location: '', caption: '' },
+        { src: '/cebu/cebu-3.jpg', location: '', caption: '' },
+        { src: '/cebu/cebu-4.jpg', location: '', caption: '' },
+        { src: '/cebu/cebu-5.jpg', location: '', caption: '' },
+        { src: '/cebu/cebu-6.jpg', location: '', caption: '' },
       ],
     },
   ],
@@ -311,7 +202,7 @@ export default function App() {
   // Luxury Card Flip State
   const [isCardFlipped, setIsCardFlipped] = useState(false);
 
-  // Full-Screen Lightbox Gallery State
+  // IG Lightbox Gallery State
   const [lightboxState, setLightboxState] = useState({
     isOpen: false,
     photos: [],
@@ -321,63 +212,16 @@ export default function App() {
   const [failedImages, setFailedImages] = useState({});
   const [contactStatus, setContactStatus] = useState('idle');
 
-  // 3D Museum Walkthrough Refs (Zero-lag DOM updates without React re-renders on scroll)
-  const museumTrackRef = useRef(null);
-  const museumWorldRef = useRef(null);
-  const museumProgressBarRef = useRef(null);
-  const [activeWingIndex, setActiveWingIndex] = useState(0);
-
-  // 3D Museum Corridor Geometry Math (Photos 7–20 = 14 Exhibits)
-  const primaryExperience = PORTFOLIO_DATA.experience[0];
-  const museumPhotos = primaryExperience.museumPhotos;
-  const highlightPhotos = primaryExperience.highlightPhotos;
-  const frameSpacing = 620;
-  const maxCameraTravel = (museumPhotos.length - 1) * frameSpacing + 360;
-
   useEffect(() => {
-    let rafId = null;
-
     const handleScroll = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
-        const scrolled = window.scrollY > 72;
-        setIsScrolled((current) => (current === scrolled ? current : scrolled));
-
-        if (museumTrackRef.current && museumWorldRef.current) {
-          const rect = museumTrackRef.current.getBoundingClientRect();
-          const scrollableDistance = rect.height - window.innerHeight;
-          if (scrollableDistance > 0) {
-            const traveled = Math.min(Math.max(-rect.top, 0), scrollableDistance);
-            const progress = traveled / scrollableDistance;
-            const currentZ = progress * maxCameraTravel;
-
-            // Update GPU transform variable directly without re-rendering React
-            museumWorldRef.current.style.setProperty('--cam-z', `${currentZ}px`);
-
-            if (museumProgressBarRef.current) {
-              museumProgressBarRef.current.style.width = `${Math.round(progress * 100)}%`;
-            }
-
-            const nextIndex = Math.min(
-              museumPhotos.length - 1,
-              Math.max(0, Math.round(currentZ / frameSpacing))
-            );
-            setActiveWingIndex((prev) => (prev === nextIndex ? prev : nextIndex));
-          }
-        }
-      });
+      const scrolled = window.scrollY > 72;
+      setIsScrolled((current) => (current === scrolled ? current : scrolled));
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, [maxCameraTravel, museumPhotos.length]);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Preloader States
   const [loadingProgress, setLoadingProgress] = useState(0);
@@ -389,16 +233,17 @@ export default function App() {
   const [heroVisible, setHeroVisible] = useState(false);
   const [typedTagline, setTypedTagline] = useState('');
 
+  // Clean Solid / Matte Surface Helpers (Zero Liquid Glass)
   // Clean Solid / Matte Surface Helpers with Hover Color Shift
   const cardSurface = darkMode
     ? 'border-[#254D3E] bg-[#0B221A] shadow-[0_18px_42px_rgba(2,10,8,0.55)] hover:border-[#C084FC]/70 hover:bg-[#171B2E] hover:shadow-[0_22px_50px_rgba(147,51,234,0.28)]'
     : 'border-[#D5C5AF] bg-[#FDF9F3] shadow-[0_16px_38px_rgba(15,42,34,0.08)] hover:border-[#7E22CE]/55 hover:bg-[#F5EEFB] hover:shadow-[0_20px_45px_rgba(126,34,206,0.16)]';
 
   const nestedSurface = darkMode
-    ? 'border-[#2E5B4A] bg-[#112E24] group-hover/pill:bg-[#1A2036] group-hover/social:bg-[#1A2036]'
-    : 'border-[#DFD2BF] bg-[#F5EDE1] group-hover/pill:bg-[#EFE4FA] group-hover/social:bg-[#EFE4FA]';
+    ? 'border-[#2E5B4A] bg-[#112E24]'
+    : 'border-[#DFD2BF] bg-[#F5EDE1]';
 
-  // Lightbox Controls (Clicking any wall painting or highlight opens full-screen; X returns right back)
+  // Lightbox Controls
   const openLightbox = (photos, index, title) => {
     setLightboxState({
       isOpen: true,
@@ -425,16 +270,6 @@ export default function App() {
       currentIndex: (prev.currentIndex - 1 + prev.photos.length) % prev.photos.length,
     }));
   }, []);
-
-  // Lock background page scroll while full-screen exhibit is open so your exact museum position is preserved
-  useEffect(() => {
-    if (!lightboxState.isOpen) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [lightboxState.isOpen]);
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
@@ -593,10 +428,10 @@ export default function App() {
     { top: '94%', left: '77%', size: 2, duration: '4.3s', delay: '1.5s' },
   ];
 
-  const snowflakes = Array.from({ length: 24 }, (_, index) => ({
+  const snowflakes = Array.from({ length: 36 }, (_, index) => ({
     id: index,
-    left: `${(index * 41) % 100}%`,
-    size: index % 4 === 0 ? 3 : 2,
+    left: `${(index * 37) % 100}%`,
+    size: index % 5 === 0 ? 3.5 : index % 2 === 0 ? 2.5 : 1.75,
     duration: `${16 + (index % 7) * 1.5}s`,
     delay: `-${(index * 17) % 18}s`,
     drift: `${((index * 19) % 72) - 36}px`,
@@ -690,37 +525,6 @@ export default function App() {
     { label: 'GitHub', value: 'GitHub Profile', href: PORTFOLIO_DATA.github, icon: GithubIcon, external: true },
     { label: 'Facebook', value: 'Facebook Profile', href: PORTFOLIO_DATA.facebook, icon: FacebookIcon, external: true },
   ];
-
-  // Zero-rerender mouse tilt handlers using CSS custom properties
-  const handleMuseumMouseMove = (e) => {
-    if (!museumWorldRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    museumWorldRef.current.style.setProperty('--tilt-x', `${(-ny * 3.5).toFixed(2)}deg`);
-    museumWorldRef.current.style.setProperty('--tilt-y', `${(nx * 5.5).toFixed(2)}deg`);
-  };
-
-  const handleMuseumMouseLeave = () => {
-    if (!museumWorldRef.current) return;
-    museumWorldRef.current.style.setProperty('--tilt-x', '0deg');
-    museumWorldRef.current.style.setProperty('--tilt-y', '0deg');
-  };
-
-  const scrollToExhibit = (index) => {
-    if (!museumTrackRef.current) return;
-    const rect = museumTrackRef.current.getBoundingClientRect();
-    const trackTop = rect.top + window.scrollY;
-    const scrollableDistance = rect.height - window.innerHeight;
-    const targetProgress = Math.min(
-      1,
-      Math.max(0, (index * frameSpacing) / maxCameraTravel)
-    );
-    window.scrollTo({
-      top: trackTop + targetProgress * scrollableDistance,
-      behavior: 'smooth',
-    });
-  };
 
   const activeLightboxPhoto = lightboxState.photos[lightboxState.currentIndex];
 
@@ -901,13 +705,13 @@ export default function App() {
             className={`animate-star-twinkle absolute rounded-full ${
               darkMode
                 ? idx % 3 === 0
-                  ? 'bg-[#F5EFE6]'
+                  ? 'bg-[#F5EFE6] shadow-[0_0_10px_2px_rgba(245,239,230,0.85)]'
                   : idx % 3 === 1
-                  ? 'bg-[#D8B4FE]'
-                  : 'bg-[#6EE7B7]'
+                  ? 'bg-[#D8B4FE] shadow-[0_0_9px_2px_rgba(168,85,247,0.85)]'
+                  : 'bg-[#6EE7B7] shadow-[0_0_9px_2px_rgba(52,211,153,0.85)]'
                 : idx % 2 === 0
-                ? 'bg-[#15803D]/40'
-                : 'bg-[#7E22CE]/35'
+                ? 'bg-[#15803D]/40 shadow-[0_0_8px_1px_rgba(21,128,61,0.2)]'
+                : 'bg-[#7E22CE]/35 shadow-[0_0_8px_1px_rgba(126,34,206,0.2)]'
             }`}
           />
         ))}
@@ -925,7 +729,9 @@ export default function App() {
               '--snow-drift': flake.drift,
             }}
             className={`animate-snowfall absolute rounded-full ${
-              darkMode ? 'bg-[#F5EFE6]/70' : 'bg-[#15803D]/35'
+              darkMode
+                ? 'bg-[#F5EFE6]/75 shadow-[0_0_8px_rgba(216,180,254,0.65)]'
+                : 'bg-[#15803D]/35 shadow-[0_0_7px_rgba(126,34,206,0.2)]'
             }`}
           />
         ))}
@@ -948,8 +754,8 @@ export default function App() {
               }}
               className={`animate-cosmic-comet relative h-[2px] rounded-full ${
                 darkMode
-                  ? 'bg-gradient-to-r from-transparent via-[#C084FC]/80 to-[#F5EFE6]'
-                  : 'bg-gradient-to-r from-transparent via-[#7E22CE]/45 to-[#14532D]/70'
+                  ? 'bg-gradient-to-r from-transparent via-[#C084FC]/80 to-[#F5EFE6] shadow-[0_0_10px_rgba(192,132,252,0.75)]'
+                  : 'bg-gradient-to-r from-transparent via-[#7E22CE]/45 to-[#14532D]/70 shadow-[0_0_8px_rgba(126,34,206,0.25)]'
               }`}
             />
           </div>
@@ -1048,7 +854,6 @@ export default function App() {
           )}
         </div>
 
-        {/* Lamp Pull Bar Button */}
         <button
           onClick={() => {
             setDarkMode((mode) => !mode);
@@ -1057,9 +862,7 @@ export default function App() {
           aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           className={`lamp-pull absolute right-6 top-0 z-50 flex h-[156px] w-11 justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-            darkMode
-              ? 'text-[#D8B4FE] focus-visible:outline-[#C084FC]'
-              : 'text-[#14532D] focus-visible:outline-[#7E22CE]'
+            darkMode ? 'text-[#C084FC] focus-visible:outline-[#C084FC]' : 'text-[#15803D] focus-visible:outline-[#15803D]'
           } ${themeSwitchPulled ? 'lamp-pull-animate' : ''}`}
         >
           <span key={darkMode ? 'dark' : 'light'} aria-hidden="true" className="lamp-pull-cord">
@@ -1151,8 +954,8 @@ export default function App() {
                   onClick={(e) => handleSmoothScroll(e, '#contact')}
                   className={`thunder-hover inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5 ${
                     darkMode
-                      ? 'border-[#C084FC]/50 bg-[#112E24] text-[#F5EFE6] hover:border-[#C084FC] hover:bg-[#1A2036]'
-                      : 'border-[#7E22CE]/35 bg-[#FDF9F3] text-[#0F2A22] hover:border-[#7E22CE] hover:bg-[#F5EEFB]'
+                      ? 'border-[#C084FC]/50 bg-[#112E24] text-[#F5EFE6] hover:border-[#C084FC] hover:bg-[#173D30]'
+                      : 'border-[#7E22CE]/35 bg-[#FDF9F3] text-[#0F2A22] hover:border-[#7E22CE] hover:bg-[#F3E8FF]'
                   }`}
                 >
                   Get In Touch
@@ -1176,8 +979,8 @@ export default function App() {
                       title={social.name}
                       className={`thunder-hover flex h-12 shrink-0 items-center gap-1.5 rounded-xl border px-2 shadow-md transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:px-3 ${
                         darkMode
-                          ? 'border-[#2E5B4A] bg-[#0B221A] text-[#E8DDCC] hover:border-[#C084FC] hover:bg-[#171B2E] hover:text-[#F5EFE6]'
-                          : 'border-[#D5C5AF] bg-[#FDF9F3] text-[#0F2A22] hover:border-[#7E22CE] hover:bg-[#F5EEFB] hover:text-[#6B21A8]'
+                          ? 'border-[#2E5B4A] bg-[#0B221A] text-[#E8DDCC] hover:border-[#C084FC] hover:bg-[#133227] hover:text-[#F5EFE6]'
+                          : 'border-[#D5C5AF] bg-[#FDF9F3] text-[#0F2A22] hover:border-[#7E22CE] hover:bg-[#F3E8FF] hover:text-[#6B21A8]'
                       }`}
                     >
                       <IconComponent size={18} />
@@ -1188,12 +991,57 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Side: 3D Flippable Identity Card */}
+            {/* Right Side: 3D Flippable Identity Card + IG Music Note */}
             <div
-              className={`relative shrink-0 transition-all duration-700 delay-200 ease-out ${
+              className={`relative shrink-0 pt-6 transition-all duration-700 delay-200 ease-out ${
                 heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
               }`}
             >
+              <div className="absolute -top-5 -left-4 z-30 flex flex-col items-start pointer-events-none">
+                <div
+                  className={`pointer-events-auto relative origin-left flex items-center gap-2.5 rounded-2xl border px-3.5 py-2 shadow-lg transition-transform duration-300 ease-out hover:scale-105 ${
+                    darkMode
+                      ? 'border-[#C084FC]/45 bg-[#0B221A] text-[#F5EFE6] shadow-black/60'
+                      : 'border-[#7E22CE]/25 bg-[#FDF9F3] text-[#0F2A22] shadow-[#0F2A22]/15'
+                  }`}
+                >
+                  <div className="flex h-3.5 items-end gap-[2px] shrink-0">
+                    <span className="animate-ig-bar-1 h-full w-[2.5px] origin-bottom rounded-full bg-gradient-to-t from-[#10B981] to-[#6EE7B7]" />
+                    <span className="animate-ig-bar-2 h-full w-[2.5px] origin-bottom rounded-full bg-gradient-to-t from-[#9333EA] to-[#D8B4FE]" />
+                    <span className="animate-ig-bar-3 h-full w-[2.5px] origin-bottom rounded-full bg-gradient-to-t from-[#34D399] to-[#F5EFE6]" />
+                  </div>
+
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-[11px] font-bold tracking-tight">
+                      {PORTFOLIO_DATA.igMusic.title}
+                    </span>
+                    <span
+                      className={`text-[9px] font-medium ${
+                        darkMode ? 'text-[#D8B4FE]' : 'text-[#6B21A8]'
+                      }`}
+                    >
+                      {PORTFOLIO_DATA.igMusic.artist}
+                    </span>
+                  </div>
+                </div>
+
+                <div
+                  className={`ml-6 -mt-1 h-2.5 w-2.5 rounded-full border ${
+                    darkMode
+                      ? 'border-[#C084FC]/45 bg-[#0B221A]'
+                      : 'border-[#7E22CE]/25 bg-[#FDF9F3]'
+                  }`}
+                />
+                <div
+                  className={`ml-8 mt-0.5 h-1.5 w-1.5 rounded-full border ${
+                    darkMode
+                      ? 'border-[#C084FC]/45 bg-[#0B221A]'
+                      : 'border-[#7E22CE]/25 bg-[#FDF9F3]'
+                  }`}
+                />
+              </div>
+
+              {/* 3D Perspective Container */}
               <div
                 onClick={() => setIsCardFlipped((prev) => !prev)}
                 role="button"
@@ -1255,7 +1103,7 @@ export default function App() {
                             </h3>
                           </div>
 
-                          <div className="flex items-center gap-1.5 rounded-full border border-[#C084FC]/45 bg-[#0B221A] px-2.5 py-1 text-[10px] font-semibold text-[#E8DDCC] shadow-md transition-colors group-hover:border-[#F5EFE6] group-hover:bg-[#7E22CE] group-hover:text-white">
+                          <div className="flex items-center gap-1.5 rounded-full border border-[#C084FC]/45 bg-[#0B221A] px-2.5 py-1 text-[10px] font-semibold text-[#E8DDCC] shadow-md transition-colors group-hover:border-[#F5EFE6] group-hover:text-white">
                             <RotateCw size={11} className="transition-transform duration-500 group-hover:rotate-180" />
                             <span>Flip</span>
                           </div>
@@ -1293,7 +1141,7 @@ export default function App() {
                           return (
                             <div
                               key={item.label}
-                              className="flex items-center gap-2.5 rounded-xl border border-[#254D3E] bg-[#0E281F] px-3 py-2 transition-colors hover:border-[#C084FC]/70 hover:bg-[#171B2E]"
+                              className="flex items-center gap-2.5 rounded-xl border border-[#254D3E] bg-[#0E281F] px-3 py-2 transition-colors hover:border-[#C084FC]/55"
                             >
                               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#9333EA]/25 text-[#D8B4FE]">
                                 <ItemIcon size={14} />
@@ -1529,7 +1377,7 @@ export default function App() {
         </section>
 
         {/* ===================================================================== */}
-        {/* 3D MUSEUM EXHIBITION (PHOTOS 7–20) + CEBU HIGHLIGHTS BELOW (1–6)      */}
+        {/* EXPERIENCE & JOURNEY SECTION                                          */}
         {/* ===================================================================== */}
         <section
           id="experience"
@@ -1538,433 +1386,168 @@ export default function App() {
             darkMode ? 'border-[#1A3D31]' : 'border-[#D5C5AF]'
           }`}
         >
-          {/* Section Header */}
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <div
-                className={`flex items-center gap-2 mb-2 ${
-                  darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
-                }`}
-              >
-                <Briefcase size={20} />
-                <span className="text-sm font-semibold uppercase tracking-wider">
-                  3D Museum Exhibition
-                </span>
-              </div>
-              <h3
-                className={`text-2xl font-bold sm:text-3xl ${
-                  darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
-                }`}
-              >
-                Journey & Experience
-              </h3>
-            </div>
-
-            <div
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold ${
-                darkMode
-                  ? 'border-[#C084FC]/40 bg-[#0B221A] text-[#D8B4FE]'
-                  : 'border-[#7E22CE]/30 bg-[#FDF9F3] text-[#6B21A8]'
-              }`}
-            >
-              <MoveVertical size={14} className="animate-bounce" />
-              <span>Scroll down to walk through • Click any wall frame to inspect</span>
-            </div>
-          </div>
-
-          {/* Experience Overview Card */}
           <div
-            className={`thunder-hover ${cardSurface} mb-10 rounded-[26px] border p-6 sm:p-7 transition-all duration-300`}
+            className={`flex items-center gap-2 mb-3 ${
+              darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
+            }`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h4
-                className={`text-lg sm:text-xl font-bold ${
-                  darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
-                }`}
-              >
-                {primaryExperience.role}
-              </h4>
-              <span
-                className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
-                  darkMode
-                    ? 'bg-[#9333EA]/25 text-[#D8B4FE]'
-                    : 'bg-[#F3E8FF] text-[#6B21A8]'
-                }`}
-              >
-                {primaryExperience.period}
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3">
-              <p
-                className={`text-sm font-medium ${
-                  darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
-                }`}
-              >
-                {primaryExperience.organization}
-              </p>
-              <span
-                className={`inline-flex items-center gap-1 text-xs ${
-                  darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
-                }`}
-              >
-                <MapPin size={13} />
-                {primaryExperience.location}
-              </span>
-            </div>
-
-            <p
-              className={`text-sm sm:text-base leading-relaxed ${
-                darkMode ? 'text-[#E8DDCC]' : 'text-[#1E3A30]'
-              }`}
-            >
-              {primaryExperience.description}
-            </p>
+            <Briefcase size={20} />
+            <span className="text-sm font-semibold uppercase tracking-wider">Experience</span>
           </div>
+          <h3
+            className={`text-2xl font-bold sm:text-3xl mb-8 ${
+              darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
+            }`}
+          >
+            Journey & Experience
+          </h3>
 
-          {/* 1. ZERO-LAG GPU 3D MUSEUM WALKTHROUGH (PHOTOS 7 TO 20) */}
-          <div ref={museumTrackRef} className="relative h-[740vh] w-full">
-            <div
-              onMouseMove={handleMuseumMouseMove}
-              onMouseLeave={handleMuseumMouseLeave}
-              className={`sticky top-20 h-[82vh] min-h-[540px] w-full overflow-hidden rounded-[32px] border shadow-2xl ${
-                darkMode
-                  ? 'border-[#2E5B4A] bg-[#04100C] shadow-[0_28px_70px_rgba(2,10,8,0.85)]'
-                  : 'border-[#CBB89E] bg-[#E8DEC9] shadow-[0_24px_60px_rgba(15,42,34,0.18)]'
-              }`}
-            >
-              {/* Top HUD inside Museum Viewport */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-3 p-4 sm:p-6">
+          <div className="space-y-8 max-w-4xl">
+            {PORTFOLIO_DATA.experience.map((exp, index) => {
+              const hasPhotos = exp.photos && exp.photos.length > 0;
+
+              return (
                 <div
-                  className={`pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-lg ${
-                    darkMode
-                      ? 'border-[#2E5B4A] bg-[#0B221A]/95 text-[#F5EFE6]'
-                      : 'border-[#D5C5AF] bg-[#FDF9F3]/95 text-[#0F2A22]'
-                  }`}
+                  key={index}
+                  className={`thunder-hover ${cardSurface} relative overflow-hidden rounded-[28px] border p-6 sm:p-8 transition-all duration-300 hover:-translate-y-0.5`}
                 >
-                  <Compass size={14} className={darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'} />
-                  <span>
-                    Cebu Wing • Exhibit {String(activeWingIndex + 7).padStart(2, '0')} / 20
-                  </span>
-                </div>
-
-                {/* Quick Exhibit Jump Pills (07 - 20) */}
-                <div className="pointer-events-auto hidden md:flex max-w-[60%] items-center gap-1.5 overflow-x-auto py-1 px-1">
-                  {museumPhotos.map((item, idx) => (
-                    <button
-                      key={item.src + idx}
-                      type="button"
-                      onClick={() => scrollToExhibit(idx)}
-                      className={`h-7 w-7 shrink-0 rounded-full border text-[11px] font-bold transition-colors ${
-                        activeWingIndex === idx
-                          ? 'scale-110 border-[#C084FC] bg-[#7E22CE] text-[#F5EFE6] shadow-[0_0_14px_rgba(168,85,247,0.75)]'
-                          : darkMode
-                          ? 'border-[#2E5B4A] bg-[#0B221A]/90 text-[#D6CBB8] hover:border-[#6EE7B7]'
-                          : 'border-[#D5C5AF] bg-[#FDF9F3]/90 text-[#1E3A30] hover:border-[#7E22CE]'
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h4
+                      className={`text-lg sm:text-xl font-bold ${
+                        darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
                       }`}
                     >
-                      {idx + 7}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* 3D Perspective Corridor Viewport */}
-              <div
-                style={{ perspective: '920px' }}
-                className="relative flex h-full w-full items-center justify-center overflow-hidden"
-              >
-                {/* Hardware-Accelerated Camera World Transform (Zero-Lag CSS Variables) */}
-                <div
-                  ref={museumWorldRef}
-                  style={{
-                    transformStyle: 'preserve-3d',
-                    willChange: 'transform',
-                    '--cam-z': '0px',
-                    '--tilt-x': '0deg',
-                    '--tilt-y': '0deg',
-                    transform:
-                      'rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(var(--cam-z))',
-                  }}
-                  className="relative h-full w-full"
-                >
-                  {/* Museum Corridor Floor */}
-                  <div
-                    style={{
-                      transform: 'rotateX(90deg) translateZ(-230px) translateY(-4800px)',
-                      transformStyle: 'preserve-3d',
-                    }}
-                    className={`pointer-events-none absolute left-1/2 top-1/2 h-[11500px] w-[1100px] -translate-x-1/2 -translate-y-1/2 border-x ${
-                      darkMode
-                        ? 'border-[#34D399]/25 bg-gradient-to-b from-[#071D16] via-[#0B291F] to-[#04100C]'
-                        : 'border-[#15803D]/25 bg-gradient-to-b from-[#DDD0BA] via-[#EFE5D6] to-[#D4C4AB]'
-                    }`}
-                  >
-                    {/* Center Purple & Emerald Runner Carpet */}
-                    <div
-                      className={`mx-auto h-full w-[260px] border-x ${
+                      {exp.role}
+                    </h4>
+                    <span
+                      className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
                         darkMode
-                          ? 'border-[#C084FC]/35 bg-gradient-to-b from-[#231338] via-[#171226] to-[#0D0A17]'
-                          : 'border-[#7E22CE]/30 bg-gradient-to-b from-[#E9D5FF] via-[#F3E8FF] to-[#DDD6FE]'
+                          ? 'bg-[#9333EA]/25 text-[#D8B4FE]'
+                          : 'bg-[#F3E8FF] text-[#6B21A8]'
                       }`}
-                    />
+                    >
+                      {exp.period}
+                    </span>
                   </div>
 
-                  {/* Museum Ceiling */}
-                  <div
-                    style={{
-                      transform: 'rotateX(-90deg) translateZ(-240px) translateY(4800px)',
-                    }}
-                    className={`pointer-events-none absolute left-1/2 top-1/2 h-[11500px] w-[1100px] -translate-x-1/2 -translate-y-1/2 ${
-                      darkMode
-                        ? 'bg-gradient-to-b from-[#04100C] via-[#081F17] to-[#04100C]'
-                        : 'bg-gradient-to-b from-[#F5EDE1] via-[#FDF9F3] to-[#EFE5D6]'
-                    }`}
-                  />
-
-                  {/* Left & Right Museum Corridor Walls */}
-                  <div
-                    style={{
-                      transform: 'translateX(-550px) rotateY(90deg) translateZ(0px)',
-                    }}
-                    className={`pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[11500px] -translate-x-1/2 -translate-y-1/2 ${
-                      darkMode
-                        ? 'bg-gradient-to-r from-[#061812] via-[#0C291F] to-[#04100C]'
-                        : 'bg-gradient-to-r from-[#EFE5D6] via-[#F9F4EC] to-[#E5D7C3]'
-                    }`}
-                  />
-                  <div
-                    style={{
-                      transform: 'translateX(550px) rotateY(-90deg) translateZ(0px)',
-                    }}
-                    className={`pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[11500px] -translate-x-1/2 -translate-y-1/2 ${
-                      darkMode
-                        ? 'bg-gradient-to-l from-[#061812] via-[#0C291F] to-[#04100C]'
-                        : 'bg-gradient-to-l from-[#EFE5D6] via-[#F9F4EC] to-[#E5D7C3]'
-                    }`}
-                  />
-
-                  {/* Framed Gallery Exhibits Mounted Along Left & Right Walls (Photos 7 - 20) */}
-                  {museumPhotos.map((photo, idx) => {
-                    const isLeftWall = idx % 2 === 0;
-                    const zPos = -idx * frameSpacing - 180;
-                    const imgKey = `museum-${idx}`;
-                    const hasError = failedImages[imgKey];
-
-                    return (
-                      <div
-                        key={photo.src + idx}
-                        style={{
-                          transformStyle: 'preserve-3d',
-                          transform: `translate3d(${isLeftWall ? -345 : 345}px, -12px, ${zPos}px) rotateY(${
-                            isLeftWall ? 58 : -58
-                          }deg)`,
-                        }}
-                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3">
+                    <p
+                      className={`text-sm font-medium ${
+                        darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
+                      }`}
+                    >
+                      {exp.organization}
+                    </p>
+                    {exp.location && (
+                      <span
+                        className={`inline-flex items-center gap-1 text-xs ${
+                          darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
+                        }`}
                       >
-                        {/* Clickable Ornate Museum Frame (GPU-Friendly Single Shadow) */}
+                        <MapPin size={13} />
+                        {exp.location}
+                      </span>
+                    )}
+                  </div>
+
+                  <p
+                    className={`text-sm sm:text-base leading-relaxed ${
+                      darkMode ? 'text-[#E8DDCC]' : 'text-[#1E3A30]'
+                    }`}
+                  >
+                    {exp.description}
+                  </p>
+
+                  {hasPhotos && (
+                    <div
+                      className={`mt-6 pt-5 border-t ${
+                        darkMode ? 'border-[#254D3E]' : 'border-[#DFD2BF]'
+                      }`}
+                    >
+                      <div className="mb-3.5 flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Camera
+                            size={16}
+                            className={darkMode ? 'text-[#C084FC]' : 'text-[#7E22CE]'}
+                          />
+                          <span
+                            className={`text-xs font-bold uppercase tracking-[0.2em] ${
+                              darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
+                            }`}
+                          >
+                            Cebu Highlights
+                          </span>
+                        </div>
+
                         <button
                           type="button"
-                          onClick={() => openLightbox(museumPhotos, idx, '3D Museum Exhibition (Exhibits 07–20)')}
-                          aria-label={`Inspect ${photo.title || `Cebu Exhibit ${idx + 7}`} full screen`}
-                          className={`group/frame relative block w-[270px] sm:w-[320px] cursor-pointer rounded-2xl border-[6px] p-2.5 text-left shadow-xl transition-transform duration-300 hover:scale-[1.03] focus:outline-none ${
+                          onClick={() => openLightbox(exp.photos, 0, exp.role)}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-300 ${
                             darkMode
-                              ? 'border-[#C8B696] bg-[#0B221A] hover:border-[#C084FC]'
-                              : 'border-[#14532D] bg-[#FDF9F3] hover:border-[#7E22CE]'
+                              ? 'border-[#C084FC]/45 bg-[#112E24] text-[#D8B4FE] hover:bg-[#7E22CE] hover:text-white'
+                              : 'border-[#7E22CE]/30 bg-[#F3E8FF] text-[#6B21A8] hover:bg-[#7E22CE] hover:text-white'
                           }`}
                         >
-                          {/* Inner Beige Matting */}
-                          <div className="overflow-hidden rounded-xl border border-[#D5C5AF] bg-[#F5EDE1] p-1.5">
-                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#061812]">
+                          <Images size={13} />
+                          <span>{exp.photos.length} Posts</span>
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-1 sm:gap-1.5 overflow-hidden rounded-xl">
+                        {exp.photos.map((photo, photoIdx) => {
+                          const imgKey = `${index}-${photoIdx}`;
+                          const hasError = failedImages[imgKey];
+
+                          return (
+                            <button
+                              key={photo.src + photoIdx}
+                              type="button"
+                              onClick={() => openLightbox(exp.photos, photoIdx, exp.role)}
+                              aria-label={`Open Cebu photo ${photoIdx + 1}`}
+                              className={`group/ig relative aspect-[4/5] w-full overflow-hidden focus:outline-none ${
+                                darkMode ? 'bg-[#071913]' : 'bg-[#EFE5D6]'
+                              }`}
+                            >
                               {!hasError ? (
                                 <img
                                   src={photo.src}
-                                  alt={photo.title || `Cebu exhibit ${idx + 7}`}
-                                  loading={idx < 4 ? 'eager' : 'lazy'}
-                                  decoding="async"
+                                  alt={photo.caption || `Cebu photo ${photoIdx + 1}`}
+                                  loading="lazy"
                                   onError={() =>
                                     setFailedImages((prev) => ({ ...prev, [imgKey]: true }))
                                   }
-                                  className="h-full w-full object-cover"
+                                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/ig:scale-105"
                                 />
                               ) : (
-                                <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center text-[#E8DDCC]">
-                                  <Camera size={24} className="mb-1.5 text-[#6EE7B7]" />
-                                  <span className="text-xs font-semibold">{photo.src}</span>
+                                <div
+                                  className={`flex h-full w-full flex-col items-center justify-center p-2 text-center ${
+                                    darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
+                                  }`}
+                                >
+                                  <Camera
+                                    size={20}
+                                    className={darkMode ? 'text-[#6EE7B7]/80 mb-1.5' : 'text-[#15803D]/80 mb-1.5'}
+                                  />
+                                  <span className="text-[10px] font-medium tracking-wide opacity-80">
+                                    {photo.src}
+                                  </span>
                                 </div>
                               )}
 
-                              <span className="absolute bottom-2 right-2 rounded-full bg-[#05130E]/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#F5EFE6] opacity-90 transition-colors group-hover/frame:bg-[#7E22CE]">
-                                Click to Expand
-                              </span>
-                            </div>
-                          </div>
+                              <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-200 group-hover/ig:bg-black/20" />
 
-                          {/* Brass / Purple Museum Plaque */}
-                          <div
-                            className={`mt-2.5 rounded-xl border px-3 py-2 ${
-                              darkMode
-                                ? 'border-[#2E5B4A] bg-[#071913] text-[#F5EFE6]'
-                                : 'border-[#DFD2BF] bg-[#F5EDE1] text-[#0F2A22]'
-                            }`}
-                          >
-                            <p
-                              className={`text-[10px] font-bold uppercase tracking-widest ${
-                                darkMode ? 'text-[#D8B4FE]' : 'text-[#7E22CE]'
-                              }`}
-                            >
-                              {photo.location || 'Cebu City'}
-                            </p>
-                            <p className="mt-0.5 truncate text-xs font-extrabold">
-                              {photo.title || `Exhibit ${String(idx + 7).padStart(2, '0')}`}
-                            </p>
-                          </div>
-                        </button>
+                              <div className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
+                                <IgCarouselBadge />
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
-                    );
-                  })}
-
-                  {/* End-of-Hallway Monument Wall */}
-                  <div
-                    style={{
-                      transform: `translate3d(0px, -10px, ${
-                        -museumPhotos.length * frameSpacing - 260
-                      }px)`,
-                    }}
-                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-                  >
-                    <div
-                      className={`w-[320px] sm:w-[420px] rounded-3xl border-2 p-6 text-center shadow-2xl ${
-                        darkMode
-                          ? 'border-[#C084FC]/60 bg-[#0B221A] text-[#F5EFE6]'
-                          : 'border-[#7E22CE]/45 bg-[#FDF9F3] text-[#0F2A22]'
-                      }`}
-                    >
-                      <p
-                        className={`text-[10px] font-bold uppercase tracking-[0.28em] ${
-                          darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
-                        }`}
-                      >
-                        End of 3D Exhibition
-                      </p>
-                      <h4 className="mt-2 text-lg sm:text-xl font-extrabold">
-                        Cebu IT Immersion 2026
-                      </h4>
-                      <p
-                        className={`mt-1.5 text-xs ${
-                          darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
-                        }`}
-                      >
-                        Scroll below to view the 6 Featured Cebu Highlights
-                      </p>
                     </div>
-                  </div>
+                  )}
                 </div>
-              </div>
-
-              {/* Bottom Progress Bar inside Museum Viewport */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 p-4 sm:p-5">
-                <div
-                  className={`w-full max-w-md overflow-hidden rounded-full border p-0.5 ${
-                    darkMode
-                      ? 'border-[#2E5B4A] bg-[#0B221A]/95'
-                      : 'border-[#D5C5AF] bg-[#FDF9F3]/95'
-                  }`}
-                >
-                  <div
-                    ref={museumProgressBarRef}
-                    style={{ width: '0%' }}
-                    className="h-1.5 rounded-full bg-gradient-to-r from-[#10B981] via-[#9333EA] to-[#D8B4FE]"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 2. CEBU HIGHLIGHTS GRID BELOW THE 3D MUSEUM (PHOTOS 1 TO 6) */}
-          <div
-            className={`thunder-hover ${cardSurface} mt-12 rounded-[30px] border p-6 sm:p-8 transition-all duration-300`}
-          >
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <Camera
-                  size={18}
-                  className={darkMode ? 'text-[#C084FC]' : 'text-[#7E22CE]'}
-                />
-                <h4
-                  className={`text-base sm:text-lg font-extrabold tracking-tight ${
-                    darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
-                  }`}
-                >
-                  Cebu Highlights
-                </h4>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => openLightbox(highlightPhotos, 0, 'Cebu Highlights (01–06)')}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-300 ${
-                  darkMode
-                    ? 'border-[#C084FC]/45 bg-[#112E24] text-[#D8B4FE] hover:bg-[#7E22CE] hover:text-white'
-                    : 'border-[#7E22CE]/30 bg-[#F3E8FF] text-[#6B21A8] hover:bg-[#7E22CE] hover:text-white'
-                }`}
-              >
-                <Images size={14} />
-                <span>{highlightPhotos.length} Featured Highlights</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 overflow-hidden rounded-2xl">
-              {highlightPhotos.map((photo, photoIdx) => {
-                const imgKey = `highlight-${photoIdx}`;
-                const hasError = failedImages[imgKey];
-
-                return (
-                  <button
-                    key={photo.src + photoIdx}
-                    type="button"
-                    onClick={() => openLightbox(highlightPhotos, photoIdx, 'Cebu Highlights (01–06)')}
-                    aria-label={`Open Cebu Highlight ${photoIdx + 1}`}
-                    className={`group/ig relative aspect-[4/5] w-full overflow-hidden rounded-xl focus:outline-none ${
-                      darkMode ? 'bg-[#071913]' : 'bg-[#EFE5D6]'
-                    }`}
-                  >
-                    {!hasError ? (
-                      <img
-                        src={photo.src}
-                        alt={photo.title || `Cebu Highlight ${photoIdx + 1}`}
-                        loading="lazy"
-                        decoding="async"
-                        onError={() =>
-                          setFailedImages((prev) => ({ ...prev, [imgKey]: true }))
-                        }
-                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/ig:scale-105"
-                      />
-                    ) : (
-                      <div
-                        className={`flex h-full w-full flex-col items-center justify-center p-2 text-center ${
-                          darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
-                        }`}
-                      >
-                        <Camera
-                          size={20}
-                          className={darkMode ? 'text-[#6EE7B7]/80 mb-1.5' : 'text-[#15803D]/80 mb-1.5'}
-                        />
-                        <span className="text-[10px] font-medium tracking-wide opacity-80">
-                          {photo.src}
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-200 group-hover/ig:bg-black/25" />
-
-                    <div className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
-                      <IgCarouselBadge />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+              );
+            })}
           </div>
         </section>
 
@@ -2040,8 +1623,8 @@ export default function App() {
                       <div
                         className={`relative flex h-14 w-14 items-center justify-center rounded-[22%] border transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-110 group-active:scale-95 ${
                           darkMode
-                            ? 'border-[#2E5B4A] bg-[#112E24] shadow-[0_8px_18px_rgba(2,10,8,0.55)] group-hover:border-[#C084FC] group-hover:bg-[#1E1B34] group-hover:shadow-[0_0_20px_rgba(192,132,252,0.5)]'
-                            : 'border-[#DFD2BF] bg-[#F5EDE1] shadow-[0_8px_16px_rgba(15,42,34,0.08)] group-hover:border-[#7E22CE] group-hover:bg-[#EFE4FA] group-hover:shadow-[0_0_18px_rgba(126,34,206,0.28)]'
+                            ? 'border-[#2E5B4A] bg-[#112E24] shadow-[0_8px_18px_rgba(2,10,8,0.55)] group-hover:border-[#C084FC] group-hover:shadow-[0_0_20px_rgba(192,132,252,0.5)]'
+                            : 'border-[#DFD2BF] bg-[#F5EDE1] shadow-[0_8px_16px_rgba(15,42,34,0.08)] group-hover:border-[#7E22CE] group-hover:shadow-[0_0_18px_rgba(126,34,206,0.28)]'
                         }`}
                       >
                         <img
@@ -2318,7 +1901,9 @@ export default function App() {
                     target={contact.external ? '_blank' : undefined}
                     rel={contact.external ? 'noopener noreferrer' : undefined}
                     className={`thunder-hover ${cardSurface} flex items-center gap-4 rounded-[22px] border p-4 text-left transition-all duration-300 hover:-translate-y-0.5 ${
-                      darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
+                      darkMode
+                        ? 'text-[#F5EFE6] hover:border-[#C084FC]'
+                        : 'text-[#0F2A22] hover:border-[#7E22CE]'
                     }`}
                   >
                     <span
@@ -2363,24 +1948,18 @@ export default function App() {
         <p>© {new Date().getFullYear()} {PORTFOLIO_DATA.name}. Built with React, Vite & Tailwind CSS.</p>
       </footer>
 
-      {/* ===================================================================== */}
-      {/* FULL-SCREEN EXHIBIT VIEWER (CLICK X TO RETURN TO 3D MUSEUM)           */}
-      {/* ===================================================================== */}
+      {/* FULL-SCREEN LIGHTBOX VIEWER */}
       {lightboxState.isOpen && activeLightboxPhoto && (
         <div
           onClick={closeLightbox}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Full-screen museum exhibit viewer"
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#04100C]/98 p-4 sm:p-6"
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#04100C]/95 p-4 sm:p-6"
         >
-          {/* Top Bar with Exhibit Counter & Close (X) Button */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4"
+            className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3">
-              <span className="rounded-full border border-[#C084FC]/50 bg-[#0B221A] px-3.5 py-1 text-xs font-bold text-[#D8B4FE] tabular-nums">
+              <span className="rounded-full border border-[#C084FC]/45 bg-[#0B221A] px-3 py-1 text-xs font-bold text-[#D8B4FE] tabular-nums">
                 {lightboxState.currentIndex + 1} / {lightboxState.photos.length}
               </span>
               <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-[#E8DDCC]">
@@ -2391,55 +1970,43 @@ export default function App() {
             <button
               type="button"
               onClick={closeLightbox}
-              aria-label="Close full-screen image and return to 3D museum"
-              title="Back to 3D Museum"
-              className="inline-flex items-center gap-2 rounded-full border border-[#C084FC]/50 bg-[#0B221A] px-3.5 py-2 text-xs font-bold text-[#F5EFE6] shadow-lg transition hover:border-[#F5EFE6] hover:bg-[#7E22CE]"
+              aria-label="Close gallery"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2E5B4A] bg-[#0B221A] text-[#F5EFE6] transition hover:border-[#C084FC] hover:bg-[#7E22CE]"
             >
-              <span className="hidden sm:inline">Back to Museum</span>
-              <X size={18} />
+              <X size={20} />
             </button>
           </div>
 
-          {/* Center Full-Screen Artwork Stage */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative mx-auto my-auto flex w-full max-w-6xl items-center justify-center gap-3 sm:gap-6"
+            className="relative mx-auto my-auto flex w-full max-w-5xl items-center justify-center gap-3 sm:gap-6"
           >
             <button
               type="button"
               onClick={prevPhoto}
-              aria-label="Previous exhibit"
+              aria-label="Previous photo"
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2E5B4A] bg-[#0B221A] text-[#F5EFE6] transition hover:border-[#C084FC] hover:bg-[#7E22CE]"
             >
               <ChevronLeft size={22} />
             </button>
 
-            <div className="relative flex max-h-[76vh] w-full flex-col items-center overflow-hidden rounded-3xl border border-[#2E5B4A] bg-[#0B221A] shadow-2xl">
+            <div className="relative flex max-h-[70vh] w-full flex-col items-center overflow-hidden rounded-3xl border border-[#2E5B4A] bg-[#0B221A] shadow-2xl">
               <img
                 src={activeLightboxPhoto.src}
-                alt={activeLightboxPhoto.title || activeLightboxPhoto.caption || 'Cebu exhibit'}
-                className="max-h-[65vh] w-full object-contain bg-[#04100C]"
+                alt={activeLightboxPhoto.caption || 'Cebu photo'}
+                className="max-h-[62vh] w-full object-contain bg-[#04100C]"
               />
 
-              {(activeLightboxPhoto.title ||
-                activeLightboxPhoto.location ||
-                activeLightboxPhoto.caption) && (
+              {(activeLightboxPhoto.location || activeLightboxPhoto.caption) && (
                 <div className="w-full border-t border-[#254D3E] bg-[#0B221A] px-5 py-3.5 text-left">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    {activeLightboxPhoto.title && (
-                      <h4 className="text-sm sm:text-base font-bold text-[#F5EFE6]">
-                        {activeLightboxPhoto.title}
-                      </h4>
-                    )}
-                    {activeLightboxPhoto.location && (
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6EE7B7]">
-                        <MapPin size={13} />
-                        <span>{activeLightboxPhoto.location}</span>
-                      </div>
-                    )}
-                  </div>
+                  {activeLightboxPhoto.location && (
+                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6EE7B7]">
+                      <MapPin size={13} />
+                      <span>{activeLightboxPhoto.location}</span>
+                    </div>
+                  )}
                   {activeLightboxPhoto.caption && (
-                    <p className="mt-1 text-xs sm:text-sm text-[#E8DDCC]">
+                    <p className="mt-1 text-xs sm:text-sm text-[#F5EFE6]">
                       {activeLightboxPhoto.caption}
                     </p>
                   )}
@@ -2450,14 +2017,13 @@ export default function App() {
             <button
               type="button"
               onClick={nextPhoto}
-              aria-label="Next exhibit"
+              aria-label="Next photo"
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2E5B4A] bg-[#0B221A] text-[#F5EFE6] transition hover:border-[#C084FC] hover:bg-[#7E22CE]"
             >
               <ChevronRight size={22} />
             </button>
           </div>
 
-          {/* Bottom Thumbnail Strip */}
           <div
             onClick={(e) => e.stopPropagation()}
             className="mx-auto flex w-full max-w-4xl items-center justify-center gap-2 overflow-x-auto py-2"
