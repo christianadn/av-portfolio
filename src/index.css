@@ -1,9 +1,26 @@
 @import "tailwindcss";
 
+button,
+a,
+[role="button"] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 300ms;
+}
+
+button:hover,
+a:hover,
+[role="button"]:hover {
+  box-shadow:
+    0 0 14px rgba(232, 220, 202, 0.14),
+    0 0 28px rgba(255, 255, 255, 0.06);
+}
+
 @layer base {
   html,
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #0B0B0A;
+    color: #F7F3EA;
   }
 }
 
@@ -31,6 +48,78 @@
   .portfolio-navbar-header,
   .portfolio-navbar-shell {
     transition: none;
+  }
+}
+
+@keyframes portfolioNavPulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.94);
+    filter: brightness(0.85);
+    box-shadow: 0 0 0 rgba(192, 132, 252, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: brightness(1.18);
+    box-shadow:
+      0 0 12px rgba(192, 132, 252, 0.75),
+      0 0 24px rgba(52, 211, 153, 0.38);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.portfolio-nav-pulse {
+  animation: portfolioNavPulse 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.portfolio-nav-morph {
+  transition:
+    left 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+  will-change: left, width;
+}
+
+.portfolio-nav-merger {
+  top: 50%;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  margin-top: -6.5px;
+  border-radius: 9999px;
+  background: rgba(216, 180, 254, 0.95);
+  box-shadow:
+    0 0 12px rgba(192, 132, 252, 0.9),
+    0 0 26px rgba(52, 211, 153, 0.55);
+  animation: portfolioNavMerge 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@keyframes portfolioNavMerge {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from-x), 0) scale(0.25);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(var(--from-x), 0) scale(1.05);
+  }
+  68% {
+    opacity: 0.95;
+    transform: translate(var(--to-x), 0) scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--to-x), 0) scale(2.4);
   }
 }
 
@@ -578,7 +667,7 @@
   transform-origin: center;
 }
 
-/* Electric Blue & White Thunder Glow on Hover */
+/* Warm Beige and White Hover Glow */
 .thunder-hover {
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -589,8 +678,9 @@
 
 .thunder-hover:hover {
   box-shadow:
-    0 18px 42px rgba(147, 51, 234, 0.25),
-    0 0 0 1px rgba(192, 132, 252, 0.45);
+    0 18px 42px rgba(232, 220, 202, 0.16),
+    0 0 18px rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(232, 220, 202, 0.52);
 }
 
 @keyframes igEqualizer {

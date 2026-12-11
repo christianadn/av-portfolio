@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import {
   Mail,
   ExternalLink,
@@ -11,18 +11,21 @@ import {
   Phone,
   GraduationCap,
   Briefcase,
-  Zap,
   Calendar,
   MapPin,
   Sparkles,
   Globe,
   RotateCw,
   CheckCircle2,
-  Cake,
   Camera,
   ChevronLeft,
   ChevronRight,
   Images,
+  QrCode,
+  Sun,
+  Moon,
+  Folder,
+  FolderOpen,
 } from 'lucide-react';
 
 function GithubIcon({ size = 18 }) {
@@ -69,14 +72,17 @@ function IgCarouselBadge() {
     >
       <path
         d="M8 4H17C18.6569 4 20 5.34315 20 7V16"
-        stroke="#F5EFE6"
+        stroke="#F7F3EA"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
-      <rect x="4" y="8" width="12" height="12" rx="2.5" fill="#F5EFE6" />
+      <rect x="4" y="8" width="12" height="12" rx="2.5" fill="#F7F3EA" />
     </svg>
   );
 }
+
+// Starts with "Hello" first, followed by Italy, Japan, France, and China
+const HELLO_WORDS = ['Hello', 'Ciao', 'こんにちは', 'Bonjour', '你好'];
 
 const PORTFOLIO_DATA = {
   brandName: 'AV',
@@ -102,10 +108,6 @@ const PORTFOLIO_DATA = {
   instagram: 'https://www.instagram.com/christianadn1/',
   tiktok: 'https://www.tiktok.com/@dannn1_l',
   profileImage: '/profile.jpg',
-  igMusic: {
-    title: 'Cinderella',
-    artist: 'Rema',
-  },
   experience: [
     {
       role: 'BSIT Educational Tour & Industry Immersion — Cebu City',
@@ -114,13 +116,129 @@ const PORTFOLIO_DATA = {
       period: '2026',
       description:
         'Explored Cebu’s thriving IT ecosystem, visited software engineering companies, attended industry tech talks on enterprise cloud systems and agile workflows, and captured unforgettable moments across the Queen City of the South.',
-      photos: [
-        { src: '/cebu/cebu-1.jpg', location: '', caption: '' },
-        { src: '/cebu/cebu-2.jpg', location: '', caption: '' },
-        { src: '/cebu/cebu-3.jpg', location: '', caption: '' },
-        { src: '/cebu/cebu-4.jpg', location: '', caption: '' },
-        { src: '/cebu/cebu-5.jpg', location: '', caption: '' },
-        { src: '/cebu/cebu-6.jpg', location: '', caption: '' },
+      museumPhotos: [
+        {
+          src: '/cebu/cebu-7.jpg',
+          title: 'Archive 01 — Cebu Arrival & Tech Briefing',
+          location: 'Cebu City, Philippines',
+          caption: 'Kickoff session for the HCDC BSIT Educational Tour & Industry Immersion.',
+        },
+        {
+          src: '/cebu/cebu-8.jpg',
+          title: 'Archive 02 — Enterprise Cloud Briefing',
+          location: 'Cebu Business Park',
+          caption: 'Hands-on session exploring modern cloud infrastructure and agile product teams.',
+        },
+        {
+          src: '/cebu/cebu-9.jpg',
+          title: 'Archive 03 — Software Architecture Talk',
+          location: 'Cebu City, Philippines',
+          caption: 'Insights from senior engineers on scalable web applications and DevOps workflows.',
+        },
+        {
+          src: '/cebu/cebu-10.jpg',
+          title: 'Archive 04 — Engineering Lab Tour',
+          location: 'Lahug Tech District',
+          caption: 'Touring collaborative development pods and QA testing environments.',
+        },
+        {
+          src: '/cebu/cebu-11.jpg',
+          title: 'Archive 05 — UI/UX & Product Workshop',
+          location: 'Cebu Business Park',
+          caption: 'Discussing user-centered design systems and real-world product iterations.',
+        },
+        {
+          src: '/cebu/cebu-12.jpg',
+          title: 'Archive 06 — HCDC BSIT Cohort',
+          location: 'Cebu City, Philippines',
+          caption: 'Representing Holy Cross of Davao College during our 2026 educational tour.',
+        },
+        {
+          src: '/cebu/cebu-13.jpg',
+          title: 'Archive 07 — Tech Industry Networking',
+          location: 'Cebu IT Park',
+          caption: 'Connecting with Cebu-based software developers and tech leads.',
+        },
+        {
+          src: '/cebu/cebu-14.jpg',
+          title: 'Archive 08 — Innovation Hub Visit',
+          location: 'Mandaue, Cebu',
+          caption: 'Observing enterprise IT operations and modern digital solutions.',
+        },
+        {
+          src: '/cebu/cebu-15.jpg',
+          title: 'Archive 09 — Queen City Skyline',
+          location: 'Tops Lookout, Cebu',
+          caption: 'Evening overlooking the Queen City of the South after a full day of company visits.',
+        },
+        {
+          src: '/cebu/cebu-16.jpg',
+          title: 'Archive 10 — Heritage & Culture Walk',
+          location: 'Downtown Cebu City',
+          caption: 'Exploring Cebu’s historic landmarks alongside classmates and faculty mentors.',
+        },
+        {
+          src: '/cebu/cebu-17.jpg',
+          title: 'Archive 11 — Coastal Horizon',
+          location: 'Mactan Island, Cebu',
+          caption: 'Scenic break along the Mactan coastline during the educational immersion.',
+        },
+        {
+          src: '/cebu/cebu-18.jpg',
+          title: 'Archive 12 — Evening City Lights',
+          location: 'Cebu Waterfront',
+          caption: 'Reflecting on key takeaways from our industry visits across Metro Cebu.',
+        },
+        {
+          src: '/cebu/cebu-19.jpg',
+          title: 'Archive 13 — Team Immersion Memories',
+          location: 'Cebu City, Philippines',
+          caption: 'Candid moments captured with classmates during our Cebu immersion.',
+        },
+        {
+          src: '/cebu/cebu-20.jpg',
+          title: 'Archive 14 — Closing Immersion Day',
+          location: 'Mactan, Cebu',
+          caption: 'Wrapping up an unforgettable week of learning, networking, and inspiration.',
+        },
+      ],
+      highlightPhotos: [
+        {
+          src: '/cebu/cebu-1.jpg',
+          title: 'Cebu Highlight 01',
+          location: 'Cebu City, Philippines',
+          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+        },
+        {
+          src: '/cebu/cebu-2.jpg',
+          title: 'Cebu Highlight 02',
+          location: 'Cebu City, Philippines',
+          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+        },
+        {
+          src: '/cebu/cebu-3.jpg',
+          title: 'Cebu Highlight 03',
+          location: 'Cebu City, Philippines',
+          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+        },
+        {
+          src: '/cebu/cebu-4.jpg',
+          title: 'Cebu Highlight 04',
+          location: 'Cebu City, Philippines',
+          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+        },
+        {
+          src: '/cebu/cebu-5.jpg',
+          title: 'Cebu Highlight 05',
+          location: 'Cebu City, Philippines',
+          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+        },
+        {
+          src: '/cebu/cebu-6.jpg',
+          title: 'Cebu Highlight 06',
+          location: 'Cebu City, Philippines',
+          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+        },
       ],
     },
   ],
@@ -194,15 +312,33 @@ const PORTFOLIO_DATA = {
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(true);
-  const [themeSwitchPulled, setThemeSwitchPulled] = useState(false);
-  const [hoveredNav, setHoveredNav] = useState(null);
-  const [isScrolled, setIsScrolled] = useState(false);
+  // Always starts in Light Mode (matching the Light Mode loading screen)
+  const [darkMode, setDarkMode] = useState(false);
+  const [activeNav, setActiveNav] = useState('#');
+  const [navPulse, setNavPulse] = useState(null);
+  const [navIndicator, setNavIndicator] = useState({ left: 0, width: 0 });
+  const [navMerge, setNavMerge] = useState(null);
+  const navRef = useRef(null);
+  const navLinkRefs = useRef({});
+  const navMergeTimeoutRef = useRef(null);
+  const navScrollLockRef = useRef(false);
+  const navScrollUnlockTimeoutRef = useRef(null);
 
   // Luxury Card Flip State
   const [isCardFlipped, setIsCardFlipped] = useState(false);
 
-  // IG Lightbox Gallery State
+  // About Me ID Card Slow Slide + Continuous Biometric Scan + Reading Percentage + 1-by-1 Reveal
+  const aboutSectionRef = useRef(null);
+  const [aboutCardEntered, setAboutCardEntered] = useState(false);
+  const [isScanning, setIsScanning] = useState(false);
+  const [scanPercent, setScanPercent] = useState(0);
+  const [revealedInfoCount, setRevealedInfoCount] = useState(0);
+  const [stampReplayKey, setStampReplayKey] = useState(0);
+
+  // Cebu Folder Open/Close State (cebu-7 to cebu-20, numbered 01 to 14)
+  const [isCebuFolderOpen, setIsCebuFolderOpen] = useState(false);
+
+  // Full-Screen Lightbox Gallery State
   const [lightboxState, setLightboxState] = useState({
     isOpen: false,
     photos: [],
@@ -212,36 +348,65 @@ export default function App() {
   const [failedImages, setFailedImages] = useState({});
   const [contactStatus, setContactStatus] = useState('idle');
 
+  const navPulseTimeoutRef = useRef(null);
+
+  const primaryExperience = PORTFOLIO_DATA.experience[0];
+  const museumPhotos = primaryExperience.museumPhotos;
+  const highlightPhotos = primaryExperience.highlightPhotos;
+
   useEffect(() => {
+    let rafId = null;
+
     const handleScroll = () => {
-      const scrolled = window.scrollY > 72;
-      setIsScrolled((current) => (current === scrolled ? current : scrolled));
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        if (!navScrollLockRef.current) {
+          let nextActiveNav = '#';
+          const sectionOffset = 140;
+          navLinks.forEach((link) => {
+            if (link.href === '#') return;
+            const section = document.querySelector(link.href);
+            if (section && section.getBoundingClientRect().top <= sectionOffset) {
+              nextActiveNav = link.href;
+            }
+          });
+          setActiveNav((current) => (current === nextActiveNav ? current : nextActiveNav));
+        }
+      });
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
-  // Preloader States
+  useEffect(() => {
+    return () => {
+      if (navPulseTimeoutRef.current) clearTimeout(navPulseTimeoutRef.current);
+      if (navMergeTimeoutRef.current) clearTimeout(navMergeTimeoutRef.current);
+      if (navScrollUnlockTimeoutRef.current) clearTimeout(navScrollUnlockTimeoutRef.current);
+    };
+  }, []);
+
+  // Multilingual "Hello" Preloader States (~3 seconds total)
   const [loadingProgress, setLoadingProgress] = useState(0);
-  const [surgeFlash, setSurgeFlash] = useState(false);
-  const [isSplittingCurtain, setIsSplittingCurtain] = useState(false);
+  const [isExitingLoader, setIsExitingLoader] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   // Hero entrance & typewriter
   const [heroVisible, setHeroVisible] = useState(false);
   const [typedTagline, setTypedTagline] = useState('');
 
-  // Clean Solid / Matte Surface Helpers (Zero Liquid Glass)
-  // Clean Solid / Matte Surface Helpers with Hover Color Shift
+  // Unified Warm Cream / Matte Obsidian Surface with Mouse-Hover Glow across ALL sections
   const cardSurface = darkMode
-    ? 'border-[#254D3E] bg-[#0B221A] shadow-[0_18px_42px_rgba(2,10,8,0.55)] hover:border-[#C084FC]/70 hover:bg-[#171B2E] hover:shadow-[0_22px_50px_rgba(147,51,234,0.28)]'
-    : 'border-[#D5C5AF] bg-[#FDF9F3] shadow-[0_16px_38px_rgba(15,42,34,0.08)] hover:border-[#7E22CE]/55 hover:bg-[#F5EEFB] hover:shadow-[0_20px_45px_rgba(126,34,206,0.16)]';
-
-  const nestedSurface = darkMode
-    ? 'border-[#2E5B4A] bg-[#112E24]'
-    : 'border-[#DFD2BF] bg-[#F5EDE1]';
+    ? 'border-[#4A473F] bg-[#171715] shadow-[0_18px_42px_rgba(0,0,0,0.65)] hover:border-[#F7F3EA]/75 hover:bg-[#211F1B] hover:shadow-[0_0_38px_rgba(232,220,202,0.28)]'
+    : 'border-[#CFC5B3] bg-[#FAF7F1] shadow-[0_16px_38px_rgba(31,27,20,0.08)] hover:border-[#6F685C]/70 hover:bg-[#F5EFE2] hover:shadow-[0_0_36px_rgba(184,166,134,0.42)]';
 
   // Lightbox Controls
   const openLightbox = (photos, index, title) => {
@@ -270,6 +435,15 @@ export default function App() {
       currentIndex: (prev.currentIndex - 1 + prev.photos.length) % prev.photos.length,
     }));
   }, []);
+
+  useEffect(() => {
+    if (!lightboxState.isOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [lightboxState.isOpen]);
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
@@ -328,6 +502,79 @@ export default function App() {
     return () => observer.disconnect();
   }, [darkMode]);
 
+  // Trigger About Me ID Card Slide-In on Scroll
+  useEffect(() => {
+    const sectionEl = aboutSectionRef.current;
+    if (!sectionEl) return undefined;
+
+    if (!('IntersectionObserver' in window)) {
+      setAboutCardEntered(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setAboutCardEntered(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(sectionEl);
+    return () => observer.disconnect();
+  }, []);
+
+  // Slow Orchestration: Slide-in (1.35s) -> Continuous Scan + Reading % -> 1-by-1 Right Side Reveal (650ms each)
+  useEffect(() => {
+    if (!aboutCardEntered) return undefined;
+
+    const totalItems = 8;
+    const slideDuration = 1350;
+    const stepInterval = 650;
+    const totalScanDuration = totalItems * stepInterval + 600;
+
+    const timers = [];
+    let rafId = null;
+
+    const startScanTimer = window.setTimeout(() => {
+      setIsScanning(true);
+      const scanStartTime = performance.now();
+
+      const updatePercent = (now) => {
+        const elapsed = now - scanStartTime;
+        const pct = Math.min(100, Math.round((elapsed / totalScanDuration) * 100));
+        setScanPercent(pct);
+
+        if (elapsed < totalScanDuration) {
+          rafId = requestAnimationFrame(updatePercent);
+        } else {
+          setScanPercent(100);
+          setIsScanning(false);
+        }
+      };
+
+      rafId = requestAnimationFrame(updatePercent);
+
+      for (let i = 1; i <= totalItems; i += 1) {
+        const itemTimer = window.setTimeout(() => {
+          setRevealedInfoCount(i);
+        }, i * stepInterval);
+        timers.push(itemTimer);
+      }
+    }, slideDuration);
+
+    timers.push(startScanTimer);
+
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [aboutCardEntered]);
+
   useEffect(() => {
     if (!lightboxState.isOpen) return;
     const handleKeyDown = (e) => {
@@ -357,49 +604,47 @@ export default function App() {
     return () => clearTimeout(startDelay);
   }, [heroVisible]);
 
+  // 3-Second Multilingual "Hello" Preloader (Hello -> Ciao -> こんにちは -> Bonjour -> 你好)
   useEffect(() => {
-    const entranceDuration = 1150;
-    const progressDuration = 950;
-    const revealDelay = 100;
-    const curtainDuration = 800;
+    const countDuration = 1450;
+    const exitDuration = 520;
     const startTime = performance.now();
     let frameId;
-    let revealTimeout;
-    let closeTimeout;
+    let exitTimeout;
+    let unmountTimeout;
 
-    const updateProgress = (timestamp) => {
-      const elapsed = Math.max(timestamp - startTime - entranceDuration, 0);
-      const progress = Math.min(Math.floor((elapsed / progressDuration) * 100), 100);
-      setLoadingProgress(progress);
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const ratio = Math.min(elapsed / countDuration, 1);
+      const nextProgress = Math.min(100, Math.round(ratio * 100));
+      setLoadingProgress(nextProgress);
 
-      if (elapsed < progressDuration) {
-        frameId = requestAnimationFrame(updateProgress);
-        return;
+      if (ratio < 1) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        exitTimeout = window.setTimeout(() => {
+          setIsExitingLoader(true);
+          setHeroVisible(true);
+          unmountTimeout = window.setTimeout(() => {
+            setIsLoading(false);
+          }, exitDuration);
+        }, 80);
       }
-
-      setSurgeFlash(true);
-      revealTimeout = window.setTimeout(() => {
-        setSurgeFlash(false);
-        setIsSplittingCurtain(true);
-        setHeroVisible(true);
-        closeTimeout = window.setTimeout(() => setIsLoading(false), curtainDuration);
-      }, revealDelay);
     };
 
-    frameId = requestAnimationFrame(updateProgress);
+    frameId = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frameId);
-      window.clearTimeout(revealTimeout);
-      window.clearTimeout(closeTimeout);
+      window.clearTimeout(exitTimeout);
+      window.clearTimeout(unmountTimeout);
     };
   }, []);
 
-  const getLoaderStatusText = () => {
-    if (loadingProgress < 30) return 'INITIALIZING FOREST CORE';
-    if (loadingProgress < 65) return 'SYNCHRONIZING INTERFACE';
-    if (loadingProgress < 95) return 'IGNITING VIOLET AURA';
-    return 'EXPERIENCE READY';
-  };
+  const currentHelloIndex = Math.min(
+    HELLO_WORDS.length - 1,
+    Math.floor((loadingProgress / 100) * HELLO_WORDS.length)
+  );
+  const activeHelloWord = HELLO_WORDS[currentHelloIndex];
 
   const galaxyStars = [
     { top: '6%', left: '10%', size: 2.5, duration: '3.2s', delay: '0s' },
@@ -428,10 +673,10 @@ export default function App() {
     { top: '94%', left: '77%', size: 2, duration: '4.3s', delay: '1.5s' },
   ];
 
-  const snowflakes = Array.from({ length: 36 }, (_, index) => ({
+  const snowflakes = Array.from({ length: 24 }, (_, index) => ({
     id: index,
-    left: `${(index * 37) % 100}%`,
-    size: index % 5 === 0 ? 3.5 : index % 2 === 0 ? 2.5 : 1.75,
+    left: `${(index * 41) % 100}%`,
+    size: index % 4 === 0 ? 3 : 2,
     duration: `${16 + (index % 7) * 1.5}s`,
     delay: `-${(index * 17) % 18}s`,
     drift: `${((index * 19) % 72) - 36}px`,
@@ -445,9 +690,32 @@ export default function App() {
   const handleSmoothScroll = (e, href) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    navScrollLockRef.current = true;
+    if (navScrollUnlockTimeoutRef.current) {
+      clearTimeout(navScrollUnlockTimeoutRef.current);
+    }
+    if (navRef.current) {
+      const navRect = navRef.current.getBoundingClientRect();
+      const linkRect = e.currentTarget.getBoundingClientRect();
+      const fromX = navIndicator.left + navIndicator.width / 2;
+      const toX = linkRect.left - navRect.left + linkRect.width / 2;
+      setNavMerge({ key: Date.now(), fromX, toX });
+      if (navMergeTimeoutRef.current) clearTimeout(navMergeTimeoutRef.current);
+      navMergeTimeoutRef.current = setTimeout(() => setNavMerge(null), 520);
+    }
+    setActiveNav(href);
+    setNavPulse(href);
+    if (navPulseTimeoutRef.current) {
+      clearTimeout(navPulseTimeoutRef.current);
+    }
+    navPulseTimeoutRef.current = setTimeout(() => setNavPulse(null), 500);
 
     if (href === '#') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      navScrollUnlockTimeoutRef.current = setTimeout(() => {
+        navScrollLockRef.current = false;
+        setActiveNav('#');
+      }, 520);
       return;
     }
 
@@ -458,7 +726,7 @@ export default function App() {
     const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarOffset;
     const startPosition = window.scrollY;
     const distance = targetPosition - startPosition;
-    const duration = 900;
+    const duration = 520;
     let startTime = null;
 
     const easeInOutCubic = (t) =>
@@ -472,6 +740,8 @@ export default function App() {
 
       if (timeElapsed < duration) {
         requestAnimationFrame(animation);
+      } else {
+        navScrollLockRef.current = false;
       }
     };
 
@@ -487,6 +757,24 @@ export default function App() {
     { name: 'Contact', href: '#contact' },
   ];
 
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const activeLink = navLinkRefs.current[activeNav];
+      const nav = navRef.current;
+      if (!activeLink || !nav) return;
+      const linkRect = activeLink.getBoundingClientRect();
+      const navRect = nav.getBoundingClientRect();
+      setNavIndicator({
+        left: linkRect.left - navRect.left,
+        width: linkRect.width,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [activeNav]);
+
   const socialProfiles = [
     { name: 'Facebook', href: PORTFOLIO_DATA.facebook, icon: FacebookIcon },
     { name: 'Instagram', href: PORTFOLIO_DATA.instagram, icon: InstagramIcon },
@@ -501,16 +789,19 @@ export default function App() {
     { icon: Globe, label: 'Languages', value: PORTFOLIO_DATA.personalInfo.languages },
   ];
 
-  const aboutProfileDetails = [
-    { icon: MapPin, text: 'Philippines' },
-    { icon: Cake, text: '21 Years Old' },
-    { icon: GraduationCap, text: 'Holy Cross of Davao College' },
+  const aboutDossierGrid = [
+    { step: 1, label: 'NAME', value: 'Christian' },
+    { step: 2, label: 'AGE', value: '21 Years Old' },
+    { step: 3, label: 'LOCATION', value: 'Davao City, Philippines' },
+    { step: 4, label: 'INSTITUTION', value: 'Holy Cross of Davao College' },
+    { step: 5, label: 'SPECIALTY', value: 'Full-Stack Web & UI/UX' },
+    { step: 6, label: 'COURSE', value: 'Bachelor of Science in Information Technology' },
   ];
 
   const aboutSocialLinks = [
-    { label: 'Facebook Profile', href: PORTFOLIO_DATA.facebook, icon: FacebookIcon },
-    { label: 'Instagram Profile', href: PORTFOLIO_DATA.instagram, icon: InstagramIcon },
-    { label: 'GitHub Profile', href: PORTFOLIO_DATA.github, icon: GithubIcon },
+    { label: 'Facebook', href: PORTFOLIO_DATA.facebook, icon: FacebookIcon },
+    { label: 'Instagram', href: PORTFOLIO_DATA.instagram, icon: InstagramIcon },
+    { label: 'GitHub', href: PORTFOLIO_DATA.github, icon: GithubIcon },
   ];
 
   const contactLinks = [
@@ -533,114 +824,132 @@ export default function App() {
       style={{ fontFamily: "'Inter', sans-serif" }}
       className={`min-h-screen font-sans transition-colors duration-500 relative overflow-x-clip ${
         darkMode
-          ? 'bg-[#05130E] text-[#F5EFE6] selection:bg-[#9333EA]/40 selection:text-[#F5EFE6]'
-          : 'bg-[#F5EDE1] text-[#0F2A22] selection:bg-[#7E22CE]/20 selection:text-[#0F2A22]'
+          ? 'bg-[#0B0B0A] text-[#F7F3EA] selection:bg-[#E8DCCA]/30 selection:text-[#FFFFFF]'
+          : 'bg-[#F3EEE3] text-[#171714] selection:bg-[#D8CDB8]/60 selection:text-[#11110F]'
       }`}
     >
-      {/* Centered portfolio intro loader */}
+      {/* Slow Biometric ID Scanner Sweep + Rubber Stamp Impact + Hello Pop Keyframes */}
+      <style>{`
+        @keyframes idCardSlowScanSweep {
+          0%, 100% {
+            top: 4%;
+          }
+          50% {
+            top: 93%;
+          }
+        }
+        .animate-id-slow-scan-beam {
+          animation: idCardSlowScanSweep 2.4s ease-in-out infinite;
+        }
+
+        @keyframes verifiedStampSlam {
+          0% {
+            opacity: 0;
+            transform: scale(2.4) rotate(-28deg);
+          }
+          55% {
+            opacity: 1;
+            transform: scale(0.88) rotate(-8deg);
+          }
+          75% {
+            transform: scale(1.08) rotate(-14deg);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) rotate(-12deg);
+          }
+        }
+        .animate-verified-stamp {
+          animation: verifiedStampSlam 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+        }
+
+        @keyframes verifiedStampShockwave {
+          0% {
+            opacity: 0.85;
+            transform: scale(0.95);
+          }
+          100% {
+            opacity: 0;
+            transform: scale(1.75);
+          }
+        }
+        .animate-verified-shockwave {
+          animation: verifiedStampShockwave 0.75s ease-out 0.32s forwards;
+        }
+
+        @keyframes helloWordFade {
+          0% {
+            opacity: 0;
+            transform: translateY(8px) scale(0.96);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        .animate-hello-word {
+          animation: helloWordFade 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+      `}</style>
+
+      {/* ===================================================================== */}
+      {/* 3-SECOND LIGHT-MODE "HELLO" PRELOADER + CURTAIN LIFT EXIT TRANSITION  */}
+      {/* ===================================================================== */}
       {isLoading && (
-        <div className="fixed inset-0 z-[100] pointer-events-none select-none overflow-hidden">
+        <div
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F3EEE3] text-[#171714] select-none transition-all duration-[520ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+            isExitingLoader
+              ? '-translate-y-full rounded-b-[48px] shadow-[0_24px_60px_rgba(23,23,20,0.16)] pointer-events-none'
+              : 'translate-y-0 rounded-b-none'
+          }`}
+        >
+          {/* Subtle Warm Radial Glow Behind Center Greeting */}
           <div
-            className={`loader-curtain absolute inset-x-0 top-0 h-1/2 bg-[#04100C] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
-              isSplittingCurtain ? '-translate-y-full' : 'translate-y-0'
-            }`}
-          />
-          <div
-            className={`loader-curtain absolute inset-x-0 bottom-0 h-1/2 bg-[#04100C] transition-transform duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
-              isSplittingCurtain ? 'translate-y-full' : 'translate-y-0'
-            }`}
-          />
-          <div
-            className={`loader-design-fade-in absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#C084FC] to-transparent transition-all duration-500 ${
-              isSplittingCurtain
-                ? 'opacity-0 scale-x-150'
-                : surgeFlash
-                ? 'opacity-100 scale-x-100 shadow-[0_0_25px_4px_rgba(192,132,252,0.95)]'
-                : 'opacity-35 scale-x-75'
-            }`}
+            aria-hidden="true"
+            className="pointer-events-none absolute h-[26rem] w-[26rem] rounded-full blur-3xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(216,205,184,0.65) 0%, rgba(250,247,241,0.2) 55%, transparent 75%)',
+            }}
           />
 
+          {/* Center Multilingual Greeting Only ("Hello" first -> Ciao -> こんにちは -> Bonjour -> 你好) */}
           <div
-            className={`loader-center-content relative z-10 flex h-full w-full flex-col items-center justify-center px-6 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              isSplittingCurtain ? 'opacity-0 scale-105' : 'opacity-100 scale-100'
+            className={`relative z-10 flex items-center justify-center px-6 text-center transition-all duration-500 ease-out ${
+              isExitingLoader ? 'scale-110 opacity-0 blur-sm' : 'scale-100 opacity-100 blur-0'
             }`}
           >
-            <div
-              className="animate-loader-glow loader-design-fade-in pointer-events-none absolute inset-0 m-auto h-[34rem] w-[34rem] max-h-[90vh] max-w-[90vw] rounded-full blur-3xl"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(16,185,129,0.22) 0%, rgba(147,51,234,0.2) 42%, transparent 72%)',
-              }}
-            />
+            <h1
+              key={activeHelloWord}
+              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+              className="animate-hello-word text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight text-[#171714]"
+            >
+              {activeHelloWord}
+            </h1>
+          </div>
 
-            <div className="loader-stagger-in loader-stagger-first relative flex h-44 w-44 items-center justify-center">
-              <div className="animate-loader-pulse-ring absolute inset-0 rounded-full border border-[#34D399]/30 bg-[#10B981]/5 blur-sm" />
-              <div className="animate-loader-orbit absolute inset-1 rounded-full border border-dashed border-[#E8DDCC]/45" />
-              <div className="animate-loader-orbit-reverse absolute inset-4 rounded-full border-2 border-transparent border-t-[#F5EFE6] border-r-[#C084FC] shadow-[0_0_24px_rgba(192,132,252,0.45)]">
-                <span className="absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-[#F5EFE6] shadow-[0_0_12px_3px_#C084FC]" />
-              </div>
-              <div className="animate-loader-orbit absolute inset-8 rounded-full border border-[#F5EFE6]/15 border-b-[#34D399]" />
-
+          {/* Elevated Lower Horizontal Loading Line (Balanced with Top Navbar Position) */}
+          <div
+            className={`fixed inset-x-0 bottom-8 z-20 mx-auto max-w-4xl px-6 transition-opacity duration-300 ${
+              isExitingLoader ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
+            <div className="mb-2 flex items-center justify-end">
+              <span className="tabular-nums text-xs font-bold tracking-[0.18em] text-[#171714]">
+                {loadingProgress}%
+              </span>
+            </div>
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#DFD6C5]">
               <div
-                className={`relative flex h-24 w-24 flex-col items-center justify-center rounded-full border transition-all duration-300 ${
-                  surgeFlash
-                    ? 'scale-110 border-[#F5EFE6] bg-[#143D30] shadow-[0_0_60px_rgba(192,132,252,0.95)]'
-                    : 'border-[#34D399]/40 bg-[#071D16] shadow-[0_0_40px_rgba(16,185,129,0.45)]'
-                }`}
-              >
-                <span className="animate-loader-shimmer bg-gradient-to-r from-[#F5EFE6] via-[#D8B4FE] to-[#6EE7B7] bg-clip-text text-3xl font-extrabold tracking-[0.18em] text-transparent pl-1">
-                  {PORTFOLIO_DATA.brandName}
-                </span>
-                <div className="mt-1 flex items-center gap-1">
-                  <span className="h-1 w-1 rounded-full bg-[#34D399]" />
-                  <Zap
-                    size={11}
-                    className={`text-[#C084FC] ${surgeFlash ? 'scale-125 text-[#F5EFE6]' : 'animate-pulse'}`}
-                  />
-                  <span className="h-1 w-1 rounded-full bg-[#34D399]" />
-                </div>
-              </div>
-            </div>
-
-            <div className="loader-stagger-in loader-stagger-middle mt-8 text-center">
-              <h2 className="animate-loader-shimmer bg-gradient-to-r from-[#E8DDCC] via-[#F5EFE6] to-[#D8B4FE] bg-clip-text text-sm sm:text-base font-bold uppercase tracking-[0.35em] text-transparent">
-                {PORTFOLIO_DATA.name}
-              </h2>
-              <p className="mt-1.5 text-[11px] font-medium tracking-[0.22em] text-[#6EE7B7]/85 uppercase">
-                Welcome to my portfolio
-              </p>
-            </div>
-
-            <div className="loader-stagger-in loader-stagger-last mt-8 w-64 sm:w-72">
-              <div className="mb-2 flex items-end justify-between">
-                <span className="text-[10px] font-semibold tracking-[0.22em] text-[#D6CBB8]">
-                  {getLoaderStatusText()}
-                </span>
-                <div className="flex items-baseline">
-                  <span className="text-2xl font-bold tracking-tight text-[#F5EFE6] tabular-nums">
-                    {String(loadingProgress).padStart(2, '0')}
-                  </span>
-                  <span className="ml-0.5 text-xs font-semibold text-[#C084FC]">%</span>
-                </div>
-              </div>
-
-              <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-[#F5EFE6]/15">
-                <div
-                  style={{ width: `${loadingProgress}%` }}
-                  className="relative h-full rounded-full bg-gradient-to-r from-[#10B981] via-[#A855F7] to-[#F5EFE6] shadow-[0_0_16px_rgba(192,132,252,0.95)] transition-all duration-150 ease-out"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="loader-progress-shimmer absolute inset-y-0 left-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#F5EFE6] to-transparent"
-                  />
-                </div>
-              </div>
+                style={{ width: `${loadingProgress}%` }}
+                className="h-full rounded-full bg-[#171714] transition-[width] duration-50 ease-out"
+              />
             </div>
           </div>
         </div>
       )}
 
-      {/* Ambient Background (Forest Green + Warm Beige + Mystic Purple) */}
+      {/* Ambient Background */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         {darkMode ? (
           <>
@@ -648,27 +957,27 @@ export default function App() {
               className="animate-galaxy-spin absolute -top-1/4 -left-1/4 h-[150vmax] w-[150vmax] rounded-full opacity-90 blur-3xl"
               style={{
                 background: `conic-gradient(from 45deg at 50% 50%,
-                  rgba(5, 19, 14, 0.96) 0deg,
-                  rgba(16, 185, 129, 0.24) 65deg,
-                  rgba(245, 239, 230, 0.12) 120deg,
-                  rgba(10, 34, 26, 0.82) 185deg,
-                  rgba(147, 51, 234, 0.28) 250deg,
-                  rgba(20, 83, 45, 0.42) 310deg,
-                  rgba(5, 19, 14, 0.96) 360deg)`,
+                  rgba(11, 11, 10, 0.98) 0deg,
+                  rgba(232, 220, 202, 0.11) 65deg,
+                  rgba(255, 255, 255, 0.06) 120deg,
+                  rgba(28, 27, 24, 0.92) 185deg,
+                  rgba(193, 177, 148, 0.12) 250deg,
+                  rgba(74, 71, 63, 0.22) 310deg,
+                  rgba(11, 11, 10, 0.98) 360deg)`,
               }}
             />
             <div
               className="animate-galaxy-reverse absolute top-1/4 right-[-15%] h-[42rem] w-[42rem] rounded-full blur-3xl"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(168,85,247,0.22) 0%, rgba(20,83,45,0.34) 48%, transparent 72%)',
+                  'radial-gradient(circle, rgba(232,220,202,0.16) 0%, rgba(255,255,255,0.07) 48%, transparent 72%)',
               }}
             />
             <div
               className="absolute bottom-[-15%] left-[-10%] h-[36rem] w-[36rem] rounded-full blur-3xl"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(52,211,153,0.18) 0%, rgba(107,33,168,0.24) 52%, transparent 75%)',
+                  'radial-gradient(circle, rgba(232,220,202,0.14) 0%, rgba(255,255,255,0.06) 52%, transparent 75%)',
               }}
             />
           </>
@@ -678,14 +987,14 @@ export default function App() {
               className="absolute -top-24 right-[8%] h-[30rem] w-[30rem] rounded-full blur-3xl"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(216,180,254,0.38) 0%, rgba(167,243,208,0.28) 50%, transparent 75%)',
+                  'radial-gradient(circle, rgba(216,205,184,0.5) 0%, rgba(232,220,202,0.3) 50%, transparent 75%)',
               }}
             />
             <div
               className="absolute bottom-[-10%] left-[5%] h-[28rem] w-[28rem] rounded-full blur-3xl"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(187,247,208,0.38) 0%, rgba(232,221,204,0.4) 55%, transparent 75%)',
+                  'radial-gradient(circle, rgba(232,220,202,0.45) 0%, rgba(250,247,241,0.4) 55%, transparent 75%)',
               }}
             />
           </>
@@ -704,14 +1013,10 @@ export default function App() {
             }}
             className={`animate-star-twinkle absolute rounded-full ${
               darkMode
-                ? idx % 3 === 0
-                  ? 'bg-[#F5EFE6] shadow-[0_0_10px_2px_rgba(245,239,230,0.85)]'
-                  : idx % 3 === 1
-                  ? 'bg-[#D8B4FE] shadow-[0_0_9px_2px_rgba(168,85,247,0.85)]'
-                  : 'bg-[#6EE7B7] shadow-[0_0_9px_2px_rgba(52,211,153,0.85)]'
-                : idx % 2 === 0
-                ? 'bg-[#15803D]/40 shadow-[0_0_8px_1px_rgba(21,128,61,0.2)]'
-                : 'bg-[#7E22CE]/35 shadow-[0_0_8px_1px_rgba(126,34,206,0.2)]'
+                ? idx % 2 === 0
+                  ? 'bg-[#F7F3EA]'
+                  : 'bg-[#E8DCCA]'
+                : 'bg-[#6F685C]/30'
             }`}
           />
         ))}
@@ -729,9 +1034,7 @@ export default function App() {
               '--snow-drift': flake.drift,
             }}
             className={`animate-snowfall absolute rounded-full ${
-              darkMode
-                ? 'bg-[#F5EFE6]/75 shadow-[0_0_8px_rgba(216,180,254,0.65)]'
-                : 'bg-[#15803D]/35 shadow-[0_0_7px_rgba(126,34,206,0.2)]'
+              darkMode ? 'bg-[#F7F3EA]/60' : 'bg-[#6F685C]/25'
             }`}
           />
         ))}
@@ -754,8 +1057,8 @@ export default function App() {
               }}
               className={`animate-cosmic-comet relative h-[2px] rounded-full ${
                 darkMode
-                  ? 'bg-gradient-to-r from-transparent via-[#C084FC]/80 to-[#F5EFE6] shadow-[0_0_10px_rgba(192,132,252,0.75)]'
-                  : 'bg-gradient-to-r from-transparent via-[#7E22CE]/45 to-[#14532D]/70 shadow-[0_0_8px_rgba(126,34,206,0.25)]'
+                  ? 'bg-gradient-to-r from-transparent via-[#E8DCCA]/70 to-[#F7F3EA]'
+                  : 'bg-gradient-to-r from-transparent via-[#8C7E6A]/45 to-[#171714]/65'
               }`}
             />
           </div>
@@ -763,46 +1066,61 @@ export default function App() {
       </div>
 
       {/* ===================================================================== */}
-      {/* SOLID / MATTE DYNAMIC ISLAND NAVBAR (NO LIQUID GLASS)                 */}
+      {/* SOLID / MATTE DYNAMIC ISLAND NAVBAR (CENTER)                          */}
       {/* ===================================================================== */}
-      <header
-        className={`portfolio-navbar-header fixed inset-x-0 z-50 flex justify-center px-4 transition-[top] duration-400 ease-out ${
-          isScrolled ? 'top-3' : 'top-5'
-        }`}
-      >
+      <header className="portfolio-navbar-header fixed inset-x-0 top-5 z-50 flex items-center justify-center px-4 pointer-events-none">
         <div
-          className={`portfolio-navbar-shell relative flex items-center gap-1 border transition-[width,padding,border-radius,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            isScrolled
-              ? 'w-full max-w-5xl justify-center rounded-full px-8 py-2'
-              : 'w-fit rounded-full px-3 py-2 hover:px-4'
-          } ${
+          className={`portfolio-navbar-shell pointer-events-auto relative flex w-fit items-center gap-1 rounded-full border px-3 py-2 ${
             darkMode
-              ? isScrolled
-                ? 'border-[#254D3E] bg-[#0B221A] shadow-[0_8px_24px_rgba(2,10,8,0.55)]'
-                : 'border-[#34D399]/35 bg-[#0B221A] shadow-[0_12px_32px_rgba(2,10,8,0.75)] hover:border-[#C084FC]/60'
-              : isScrolled
-              ? 'border-[#D5C5AF] bg-[#FDF9F3] shadow-[0_8px_24px_rgba(15,42,34,0.1)]'
-              : 'border-[#CBB89E] bg-[#FDF9F3] shadow-[0_12px_32px_rgba(15,42,34,0.14)] hover:border-[#7E22CE]/45'
+              ? 'border-[#6C6658]/55 bg-[#11110F] shadow-[0_12px_32px_rgba(0,0,0,0.72)]'
+              : 'border-[#BEB3A0] bg-[#FAF7F1] shadow-[0_12px_32px_rgba(31,27,20,0.14)]'
           }`}
         >
-          <nav className={`hidden md:flex items-center gap-1 ${isScrolled ? 'flex-1 justify-center' : ''}`}>
+          <nav ref={navRef} className="relative hidden md:flex items-center gap-1">
+            <span
+              aria-hidden="true"
+              className={`portfolio-nav-morph absolute top-0 bottom-0 z-0 rounded-full ${
+                darkMode
+                  ? 'bg-[#E8DCCA] shadow-[0_4px_16px_rgba(232,220,202,0.38)]'
+                  : 'bg-[#24231F] shadow-[0_4px_14px_rgba(36,35,31,0.24)]'
+              }`}
+              style={{
+                left: `${navIndicator.left}px`,
+                width: `${navIndicator.width}px`,
+              }}
+            />
+            {navMerge && (
+              <span
+                key={navMerge.key}
+                aria-hidden="true"
+                className="portfolio-nav-merger absolute z-20"
+                style={{
+                  '--from-x': `${navMerge.fromX}px`,
+                  '--to-x': `${navMerge.toX}px`,
+                }}
+              />
+            )}
             {navLinks.map((link) => {
-              const isHovered = hoveredNav === link.name;
+              const isActive = activeNav === link.href;
+              const isPulsing = navPulse === link.href;
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                  onMouseEnter={() => setHoveredNav(link.name)}
-                  onMouseLeave={() => setHoveredNav(null)}
+                  ref={(element) => {
+                    navLinkRefs.current[link.href] = element;
+                  }}
                   onClick={(e) => handleSmoothScroll(e, link.href)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all duration-300 active:scale-95 ${
-                    isHovered
+                  className={`relative z-10 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-300 active:scale-95 ${
+                    isPulsing ? 'portfolio-nav-pulse ' : ''
+                  }${
+                    isActive
                       ? darkMode
-                        ? 'bg-[#7E22CE] text-[#F5EFE6] shadow-[0_4px_14px_rgba(147,51,234,0.45)]'
-                        : 'bg-[#14532D] text-[#FAF6F0] shadow-[0_4px_12px_rgba(20,83,45,0.22)]'
+                        ? 'text-[#161512]'
+                        : 'text-[#FFFFFF]'
                       : darkMode
-                      ? 'text-[#E8DDCC] hover:text-[#F5EFE6]'
-                      : 'text-[#163B2F] hover:text-[#6B21A8]'
+                      ? 'text-[#E8DDCC]'
+                      : 'text-[#2A2924]'
                   }`}
                 >
                   {link.name}
@@ -815,8 +1133,8 @@ export default function App() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-300 md:hidden ${
               darkMode
-                ? 'text-[#F5EFE6] hover:bg-[#14372B]'
-                : 'text-[#0F2A22] hover:bg-[#EFE5D6] hover:text-[#6B21A8]'
+                ? 'text-[#F7F3EA] hover:bg-[#24231F]'
+                : 'text-[#171714] hover:bg-[#E8DCCA]'
             }`}
             aria-label="Toggle Menu"
           >
@@ -828,8 +1146,8 @@ export default function App() {
             <nav
               className={`fixed top-16 left-1/2 -translate-x-1/2 w-56 rounded-3xl border p-3 shadow-2xl md:hidden ${
                 darkMode
-                  ? 'border-[#2E5B4A] bg-[#0B221A]'
-                  : 'border-[#D5C5AF] bg-[#FDF9F3] shadow-[#0F2A22]/15'
+                  ? 'border-[#4A473F] bg-[#11110F]'
+                  : 'border-[#CFC5B3] bg-[#FAF7F1] shadow-[#171714]/10'
               }`}
             >
               <div className="flex flex-col gap-1">
@@ -837,13 +1155,13 @@ export default function App() {
                   <a
                     key={link.name}
                     href={link.href}
-                    onMouseEnter={() => setHoveredNav(link.name)}
-                    onMouseLeave={() => setHoveredNav(null)}
                     onClick={(e) => handleSmoothScroll(e, link.href)}
                     className={`rounded-2xl px-4 py-2.5 text-center text-sm font-medium transition-all duration-300 ${
+                      navPulse === link.href ? 'portfolio-nav-pulse ' : ''
+                    }${
                       darkMode
-                        ? 'text-[#F5EFE6] hover:bg-[#7E22CE] hover:text-white'
-                        : 'text-[#163B2F] hover:bg-[#14532D] hover:text-[#FAF6F0]'
+                        ? `${activeNav === link.href ? 'bg-[#E8DCCA] text-[#161512]' : 'text-[#F7F3EA]'}`
+                        : `${activeNav === link.href ? 'bg-[#24231F] text-[#FFFFFF]' : 'text-[#171714]'}`
                     }`}
                   >
                     {link.name}
@@ -853,30 +1171,48 @@ export default function App() {
             </nav>
           )}
         </div>
-
-        <button
-          onClick={() => {
-            setDarkMode((mode) => !mode);
-            setThemeSwitchPulled(true);
-          }}
-          aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          className={`lamp-pull absolute right-6 top-0 z-50 flex h-[156px] w-11 justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-            darkMode ? 'text-[#C084FC] focus-visible:outline-[#C084FC]' : 'text-[#15803D] focus-visible:outline-[#15803D]'
-          } ${themeSwitchPulled ? 'lamp-pull-animate' : ''}`}
-        >
-          <span key={darkMode ? 'dark' : 'light'} aria-hidden="true" className="lamp-pull-cord">
-            <svg className="lamp-pull-chain" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path className="lamp-cord-base" d="M50 0 C50 30 50 70 50 100" />
-              <path className="lamp-cord-highlight" d="M50 0 C50 30 50 70 50 100" />
-            </svg>
-            <span className="lamp-pull-tie">
-              <span className="lamp-pull-tie-knot" />
-              <span className="lamp-pull-tie-blade" />
-            </span>
-          </span>
-        </button>
       </header>
+
+      {/* ===================================================================== */}
+      {/* TOP-RIGHT CORNER SUN & MOON THEME SWITCH                              */}
+      {/* ===================================================================== */}
+      <button
+        type="button"
+        role="switch"
+        aria-checked={darkMode}
+        onClick={() => setDarkMode((mode) => !mode)}
+        aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        className={`fixed top-5 right-5 z-50 inline-flex h-9 w-[66px] cursor-pointer items-center justify-between rounded-full border px-2 transition-all duration-300 hover:scale-105 active:scale-95 ${
+          darkMode
+            ? 'border-[#6C6658]/65 bg-[#11110F] shadow-[0_10px_26px_rgba(0,0,0,0.75)] hover:border-[#F7F3EA] hover:shadow-[0_0_24px_rgba(232,220,202,0.35)]'
+            : 'border-[#BEB3A0] bg-[#FAF7F1] shadow-[0_10px_26px_rgba(31,27,20,0.14)] hover:border-[#171714] hover:shadow-[0_0_24px_rgba(184,166,134,0.45)]'
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`absolute top-1 left-1 h-[26px] w-[26px] rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            darkMode
+              ? 'translate-x-[30px] bg-[#E8DCCA] shadow-[0_2px_10px_rgba(232,220,202,0.45)]'
+              : 'translate-x-0 bg-[#24231F] shadow-[0_2px_10px_rgba(36,35,31,0.28)]'
+          }`}
+        />
+        <span
+          className={`relative z-10 flex h-5 w-5 items-center justify-center transition-colors duration-300 ${
+            !darkMode ? 'text-[#FAF7F1]' : 'text-[#9E9584]'
+          }`}
+        >
+          <Sun size={13} strokeWidth={2.3} />
+        </span>
+        <span
+          className={`relative z-10 flex h-5 w-5 items-center justify-center transition-colors duration-300 ${
+            darkMode ? 'text-[#161512]' : 'text-[#6F685C]'
+          }`}
+        >
+          <Moon size={13} strokeWidth={2.3} />
+        </span>
+      </button>
+
       <div className="h-12" aria-hidden="true" />
 
       <main className="relative z-10 mx-auto max-w-5xl px-6">
@@ -888,10 +1224,10 @@ export default function App() {
               <p
                 className={`text-base sm:text-lg font-medium tracking-normal transition-all duration-700 ease-out ${
                   heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                } ${darkMode ? 'text-[#D8B4FE]' : 'text-[#6B21A8]'}`}
+                } ${darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}`}
               >
                 Hi, I’m{' '}
-                <span className={`font-semibold ${darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'}`}>
+                <span className={`font-semibold ${darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'}`}>
                   {PORTFOLIO_DATA.name}
                 </span>
               </p>
@@ -900,17 +1236,17 @@ export default function App() {
                 style={{ fontFamily: "Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif" }}
                 className={`mt-2.5 lg:mt-0 flex items-start justify-center lg:justify-start gap-2.5 text-2xl sm:text-4xl font-normal tracking-wide uppercase leading-tight transition-all duration-700 delay-150 ease-out ${
                   heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                } ${darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'}`}
+                } ${darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'}`}
               >
                 <GraduationCap
                   size={30}
-                  className={`mt-1 shrink-0 ${darkMode ? 'text-[#34D399]' : 'text-[#15803D]'}`}
+                  className={`mt-1 shrink-0 ${darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'}`}
                 />
                 <span
                   className={`bg-clip-text text-transparent ${
                     darkMode
-                      ? 'bg-gradient-to-r from-[#F5EFE6] via-[#6EE7B7] to-[#C084FC]'
-                      : 'bg-gradient-to-r from-[#0F2A22] via-[#15803D] to-[#7E22CE]'
+                      ? 'bg-gradient-to-r from-[#FFFFFF] via-[#E8DCCA] to-[#FFFFFF]'
+                      : 'bg-gradient-to-r from-[#171714] via-[#514D43] to-[#171714]'
                   }`}
                 >
                   3rd Year BSIT Student in
@@ -922,13 +1258,13 @@ export default function App() {
               <div
                 className={`mt-5 lg:mt-0 min-h-[3.5rem] max-w-lg mx-auto lg:mx-0 text-sm sm:text-base leading-relaxed transition-all duration-700 delay-300 ease-out ${
                   heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                } ${darkMode ? 'text-[#E8DDCC]/90' : 'text-[#234338]'}`}
+                } ${darkMode ? 'text-[#E8DCCA]/90' : 'text-[#4A473F]'}`}
               >
                 <span>{typedTagline}</span>
                 <span
                   aria-hidden="true"
                   className={`ml-0.5 inline-block h-4 w-[2px] align-middle animate-pulse ${
-                    darkMode ? 'bg-[#C084FC]' : 'bg-[#7E22CE]'
+                    darkMode ? 'bg-[#E8DCCA]' : 'bg-[#171714]'
                   }`}
                 />
               </div>
@@ -941,10 +1277,10 @@ export default function App() {
                 <a
                   href="#projects"
                   onClick={(e) => handleSmoothScroll(e, '#projects')}
-                  className={`thunder-hover inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition hover:-translate-y-0.5 ${
+                  className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-all duration-300 hover:-translate-y-0.5 ${
                     darkMode
-                      ? 'bg-[#F5EFE6] text-[#05130E] shadow-emerald-950/50 hover:bg-white'
-                      : 'bg-[#14532D] text-[#FAF6F0] shadow-[#0F2A22]/25 hover:bg-[#166534]'
+                      ? 'bg-[#F7F3EA] text-[#171714] shadow-black/50 hover:bg-white hover:shadow-[0_0_28px_rgba(247,243,234,0.4)]'
+                      : 'bg-[#171714] text-[#F7F3EA] shadow-black/20 hover:bg-[#2B2923] hover:shadow-[0_0_28px_rgba(23,23,20,0.3)]'
                   }`}
                 >
                   View My Work <ArrowUpRight size={18} />
@@ -952,10 +1288,10 @@ export default function App() {
                 <a
                   href="#contact"
                   onClick={(e) => handleSmoothScroll(e, '#contact')}
-                  className={`thunder-hover inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5 ${
+                  className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
                     darkMode
-                      ? 'border-[#C084FC]/50 bg-[#112E24] text-[#F5EFE6] hover:border-[#C084FC] hover:bg-[#173D30]'
-                      : 'border-[#7E22CE]/35 bg-[#FDF9F3] text-[#0F2A22] hover:border-[#7E22CE] hover:bg-[#F3E8FF]'
+                      ? 'border-[#E8DCCA]/50 bg-[#171715] text-[#F7F3EA] hover:border-[#F7F3EA] hover:bg-[#24231F] hover:shadow-[0_0_26px_rgba(232,220,202,0.28)]'
+                      : 'border-[#514D43]/45 bg-[#FAF7F1] text-[#171714] hover:border-[#171714] hover:bg-[#F2EBDC] hover:shadow-[0_0_26px_rgba(184,166,134,0.4)]'
                   }`}
                 >
                   Get In Touch
@@ -977,10 +1313,10 @@ export default function App() {
                       rel="noopener noreferrer"
                       aria-label={social.name}
                       title={social.name}
-                      className={`thunder-hover flex h-12 shrink-0 items-center gap-1.5 rounded-xl border px-2 shadow-md transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:px-3 ${
+                      className={`flex h-12 shrink-0 items-center gap-1.5 rounded-xl border px-2 shadow-md transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:px-3 ${
                         darkMode
-                          ? 'border-[#2E5B4A] bg-[#0B221A] text-[#E8DDCC] hover:border-[#C084FC] hover:bg-[#133227] hover:text-[#F5EFE6]'
-                          : 'border-[#D5C5AF] bg-[#FDF9F3] text-[#0F2A22] hover:border-[#7E22CE] hover:bg-[#F3E8FF] hover:text-[#6B21A8]'
+                          ? 'border-[#4A473F] bg-[#171715] text-[#E8DCCA] hover:border-[#F7F3EA] hover:bg-[#24231F] hover:text-[#FFFFFF] hover:shadow-[0_0_24px_rgba(232,220,202,0.3)]'
+                          : 'border-[#CFC5B3] bg-[#FAF7F1] text-[#171714] hover:border-[#171714] hover:bg-[#F2EBDC] hover:shadow-[0_0_24px_rgba(184,166,134,0.42)]'
                       }`}
                     >
                       <IconComponent size={18} />
@@ -991,57 +1327,12 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Side: 3D Flippable Identity Card + IG Music Note */}
+            {/* Right Side: 3D Flippable Identity Card */}
             <div
-              className={`relative shrink-0 pt-6 transition-all duration-700 delay-200 ease-out ${
+              className={`relative shrink-0 transition-all duration-700 delay-200 ease-out ${
                 heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
               }`}
             >
-              <div className="absolute -top-5 -left-4 z-30 flex flex-col items-start pointer-events-none">
-                <div
-                  className={`pointer-events-auto relative origin-left flex items-center gap-2.5 rounded-2xl border px-3.5 py-2 shadow-lg transition-transform duration-300 ease-out hover:scale-105 ${
-                    darkMode
-                      ? 'border-[#C084FC]/45 bg-[#0B221A] text-[#F5EFE6] shadow-black/60'
-                      : 'border-[#7E22CE]/25 bg-[#FDF9F3] text-[#0F2A22] shadow-[#0F2A22]/15'
-                  }`}
-                >
-                  <div className="flex h-3.5 items-end gap-[2px] shrink-0">
-                    <span className="animate-ig-bar-1 h-full w-[2.5px] origin-bottom rounded-full bg-gradient-to-t from-[#10B981] to-[#6EE7B7]" />
-                    <span className="animate-ig-bar-2 h-full w-[2.5px] origin-bottom rounded-full bg-gradient-to-t from-[#9333EA] to-[#D8B4FE]" />
-                    <span className="animate-ig-bar-3 h-full w-[2.5px] origin-bottom rounded-full bg-gradient-to-t from-[#34D399] to-[#F5EFE6]" />
-                  </div>
-
-                  <div className="flex flex-col leading-tight">
-                    <span className="text-[11px] font-bold tracking-tight">
-                      {PORTFOLIO_DATA.igMusic.title}
-                    </span>
-                    <span
-                      className={`text-[9px] font-medium ${
-                        darkMode ? 'text-[#D8B4FE]' : 'text-[#6B21A8]'
-                      }`}
-                    >
-                      {PORTFOLIO_DATA.igMusic.artist}
-                    </span>
-                  </div>
-                </div>
-
-                <div
-                  className={`ml-6 -mt-1 h-2.5 w-2.5 rounded-full border ${
-                    darkMode
-                      ? 'border-[#C084FC]/45 bg-[#0B221A]'
-                      : 'border-[#7E22CE]/25 bg-[#FDF9F3]'
-                  }`}
-                />
-                <div
-                  className={`ml-8 mt-0.5 h-1.5 w-1.5 rounded-full border ${
-                    darkMode
-                      ? 'border-[#C084FC]/45 bg-[#0B221A]'
-                      : 'border-[#7E22CE]/25 bg-[#FDF9F3]'
-                  }`}
-                />
-              </div>
-
-              {/* 3D Perspective Container */}
               <div
                 onClick={() => setIsCardFlipped((prev) => !prev)}
                 role="button"
@@ -1058,10 +1349,10 @@ export default function App() {
                 }`}
               >
                 <div
-                  className={`pointer-events-none absolute -inset-2 rounded-[32px] opacity-60 blur-xl transition-all duration-500 group-hover:opacity-95 ${
+                  className={`pointer-events-none absolute -inset-2 rounded-[32px] opacity-60 blur-xl transition-all duration-500 group-hover:opacity-100 ${
                     darkMode
-                      ? 'bg-gradient-to-tr from-[#10B981]/35 via-[#A855F7]/35 to-[#F5EFE6]/20'
-                      : 'bg-gradient-to-tr from-[#15803D]/25 via-[#9333EA]/25 to-[#E8DDCC]/50'
+                      ? 'bg-gradient-to-tr from-[#E8DCCA]/30 via-[#8C7E6A]/25 to-[#F7F3EA]/25'
+                      : 'bg-gradient-to-tr from-[#D8CDB8]/65 via-[#514D43]/20 to-[#FAF7F1]/70'
                   }`}
                 />
 
@@ -1074,36 +1365,36 @@ export default function App() {
                   <div
                     className={`backface-hidden absolute inset-0 overflow-hidden rounded-[28px] p-[2px] shadow-2xl ${
                       darkMode
-                        ? 'bg-gradient-to-br from-[#F5EFE6]/75 via-[#34D399]/60 to-[#9333EA]/80 shadow-[0_25px_55px_rgba(2,10,8,0.85)]'
-                        : 'bg-gradient-to-br from-[#0F2A22] via-[#15803D] to-[#7E22CE] shadow-[0_25px_55px_rgba(15,42,34,0.22)]'
+                        ? 'bg-gradient-to-br from-[#F7F3EA]/80 via-[#8C7E6A]/55 to-[#4A473F] shadow-[0_25px_55px_rgba(0,0,0,0.85)]'
+                        : 'bg-gradient-to-br from-[#171714] via-[#6F685C] to-[#CFC5B3] shadow-[0_25px_55px_rgba(23,23,20,0.22)]'
                     }`}
                   >
-                    <div className="relative h-full w-full overflow-hidden rounded-[26px] bg-[#061812]">
+                    <div className="relative h-full w-full overflow-hidden rounded-[26px] bg-[#11110F]">
                       <img
                         src={PORTFOLIO_DATA.profileImage}
                         alt={PORTFOLIO_DATA.name}
                         className="h-full w-full object-cover object-center"
                       />
 
-                      <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 rounded-full border border-[#F5EFE6]/25 bg-[#05130E]/90 px-3 py-1">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#34D399] animate-pulse" />
-                        <span className="text-[10px] font-bold tracking-[0.2em] text-[#F5EFE6]">
+                      <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 rounded-full border border-[#E8DCCA]/30 bg-[#0B0B0A]/90 px-3 py-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#E8DCCA] animate-pulse" />
+                        <span className="text-[10px] font-bold tracking-[0.2em] text-[#F7F3EA]">
                           {PORTFOLIO_DATA.brandName}
                         </span>
                       </div>
 
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04100C] via-[#04100C]/90 to-transparent p-4 pt-12">
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0A] via-[#0B0B0A]/90 to-transparent p-4 pt-12">
                         <div className="flex items-end justify-between gap-2">
                           <div>
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D8B4FE]">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8BCA6]">
                               Developer ID
                             </p>
-                            <h3 className="mt-0.5 text-base font-bold tracking-tight text-[#F5EFE6]">
+                            <h3 className="mt-0.5 text-base font-bold tracking-tight text-[#F7F3EA]">
                               {PORTFOLIO_DATA.name}
                             </h3>
                           </div>
 
-                          <div className="flex items-center gap-1.5 rounded-full border border-[#C084FC]/45 bg-[#0B221A] px-2.5 py-1 text-[10px] font-semibold text-[#E8DDCC] shadow-md transition-colors group-hover:border-[#F5EFE6] group-hover:text-white">
+                          <div className="flex items-center gap-1.5 rounded-full border border-[#E8DCCA]/45 bg-[#171715] px-2.5 py-1 text-[10px] font-semibold text-[#E8DCCA] shadow-md transition-colors group-hover:border-[#F7F3EA] group-hover:bg-[#E8DCCA] group-hover:text-[#171714]">
                             <RotateCw size={11} className="transition-transform duration-500 group-hover:rotate-180" />
                             <span>Flip</span>
                           </div>
@@ -1116,21 +1407,45 @@ export default function App() {
                   <div
                     className={`backface-hidden rotate-y-180 absolute inset-0 overflow-hidden rounded-[28px] p-[2px] shadow-2xl ${
                       darkMode
-                        ? 'bg-gradient-to-br from-[#F5EFE6]/75 via-[#A855F7]/70 to-[#10B981]/85 shadow-[0_25px_55px_rgba(2,10,8,0.9)]'
-                        : 'bg-gradient-to-br from-[#0F2A22] via-[#7E22CE] to-[#15803D] shadow-[0_25px_55px_rgba(15,42,34,0.25)]'
+                        ? 'bg-gradient-to-br from-[#F7F3EA]/80 via-[#8C7E6A]/55 to-[#4A473F] shadow-[0_25px_55px_rgba(0,0,0,0.9)]'
+                        : 'bg-gradient-to-br from-[#171714] via-[#6F685C] to-[#CFC5B3] shadow-[0_25px_55px_rgba(23,23,20,0.25)]'
                     }`}
                   >
-                    <div className="relative flex h-full w-full flex-col justify-between rounded-[26px] bg-gradient-to-b from-[#0E2B21] via-[#081A14] to-[#04100C] p-5 text-[#F5EFE6]">
-                      <div className="flex items-center justify-between border-b border-[#F5EFE6]/15 pb-3">
+                    <div
+                      className={`relative flex h-full w-full flex-col justify-between rounded-[26px] p-5 ${
+                        darkMode
+                          ? 'bg-gradient-to-b from-[#1C1B18] via-[#131311] to-[#0B0B0A] text-[#F7F3EA]'
+                          : 'bg-gradient-to-b from-[#FAF7F1] via-[#F3EEE3] to-[#EAE2D3] text-[#171714]'
+                      }`}
+                    >
+                      <div
+                        className={`flex items-center justify-between border-b pb-3 ${
+                          darkMode ? 'border-[#E8DCCA]/15' : 'border-[#CFC5B3]'
+                        }`}
+                      >
                         <div>
-                          <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-[#6EE7B7]">
+                          <span
+                            className={`text-[9px] font-bold uppercase tracking-[0.26em] ${
+                              darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                            }`}
+                          >
                             Personal Dossier
                           </span>
-                          <h3 className="text-sm font-extrabold tracking-wide text-[#F5EFE6]">
+                          <h3
+                            className={`text-sm font-extrabold tracking-wide ${
+                              darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                            }`}
+                          >
                             {PORTFOLIO_DATA.name}
                           </h3>
                         </div>
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C084FC]/40 bg-[#133529] text-xs font-extrabold tracking-wider text-[#D8B4FE]">
+                        <div
+                          className={`flex h-8 w-8 items-center justify-center rounded-full border text-xs font-extrabold tracking-wider ${
+                            darkMode
+                              ? 'border-[#E8DCCA]/40 bg-[#24231F] text-[#E8DCCA]'
+                              : 'border-[#514D43]/40 bg-[#E8DCCA] text-[#171714]'
+                          }`}
+                        >
                           {PORTFOLIO_DATA.brandName}
                         </div>
                       </div>
@@ -1141,16 +1456,34 @@ export default function App() {
                           return (
                             <div
                               key={item.label}
-                              className="flex items-center gap-2.5 rounded-xl border border-[#254D3E] bg-[#0E281F] px-3 py-2 transition-colors hover:border-[#C084FC]/55"
+                              className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 transition-colors ${
+                                darkMode
+                                  ? 'border-[#4A473F] bg-[#171715] hover:border-[#E8DCCA]/70 hover:bg-[#24231F]'
+                                  : 'border-[#CFC5B3] bg-[#FAF7F1] hover:border-[#514D43] hover:bg-[#E8DCCA]/60'
+                              }`}
                             >
-                              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#9333EA]/25 text-[#D8B4FE]">
+                              <div
+                                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                                  darkMode
+                                    ? 'bg-[#E8DCCA]/15 text-[#E8DCCA]'
+                                    : 'bg-[#E8DCCA] text-[#171714]'
+                                }`}
+                              >
                                 <ItemIcon size={14} />
                               </div>
                               <div className="min-w-0 flex-1 text-left">
-                                <p className="text-[9px] font-semibold uppercase tracking-wider text-[#D6CBB8]">
+                                <p
+                                  className={`text-[9px] font-semibold uppercase tracking-wider ${
+                                    darkMode ? 'text-[#B5AA96]' : 'text-[#514D43]'
+                                  }`}
+                                >
                                   {item.label}
                                 </p>
-                                <p className="truncate text-xs font-semibold text-[#F5EFE6]">
+                                <p
+                                  className={`truncate text-xs font-semibold ${
+                                    darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                                  }`}
+                                >
                                   {item.value}
                                 </p>
                               </div>
@@ -1159,13 +1492,27 @@ export default function App() {
                         })}
                       </div>
 
-                      <div className="flex items-center justify-between border-t border-[#F5EFE6]/15 pt-2.5">
-                        <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#6EE7B7]">
+                      <div
+                        className={`flex items-center justify-between border-t pt-2.5 ${
+                          darkMode ? 'border-[#E8DCCA]/15' : 'border-[#CFC5B3]'
+                        }`}
+                      >
+                        <div
+                          className={`flex items-center gap-1.5 text-[10px] font-semibold ${
+                            darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'
+                          }`}
+                        >
                           <CheckCircle2 size={12} />
                           <span>{PORTFOLIO_DATA.personalInfo.status}</span>
                         </div>
 
-                        <div className="flex items-center gap-1 text-[10px] font-semibold text-[#D8B4FE] hover:text-[#F5EFE6]">
+                        <div
+                          className={`flex items-center gap-1 text-[10px] font-semibold ${
+                            darkMode
+                              ? 'text-[#C8BCA6] hover:text-[#F7F3EA]'
+                              : 'text-[#514D43] hover:text-[#171714]'
+                          }`}
+                        >
                           <RotateCw size={11} />
                           <span>Front</span>
                         </div>
@@ -1179,391 +1526,854 @@ export default function App() {
         </section>
 
         {/* ===================================================================== */}
-        {/* ABOUT ME SECTION                                                      */}
+        {/* ABOUT ME SECTION — LANYARD BADGE (CHRISTIAN) + STAMPING VERIFIED SEAL */}
         {/* ===================================================================== */}
         <section
           id="about"
-          data-scroll-reveal
+          ref={aboutSectionRef}
           className={`border-t py-20 transition-colors duration-500 ${
-            darkMode ? 'border-[#1A3D31]' : 'border-[#D5C5AF]'
+            darkMode ? 'border-[#4A473F]/45' : 'border-[#CFC5B3]'
           }`}
         >
-          <div className="mb-12 flex flex-col items-center text-center">
-            <p className={`text-sm font-normal ${darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'}`}>
+          <div className="mb-10 flex flex-col items-center text-center">
+            <p className={`text-sm font-normal ${darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'}`}>
               Who Am I
             </p>
             <h3
               className={`mt-1 inline-flex items-center gap-2 text-3xl font-extrabold tracking-tight sm:text-4xl ${
-                darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
+                darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
               }`}
             >
-              <UserRound size={24} className={darkMode ? 'text-[#C084FC]' : 'text-[#7E22CE]'} />
+              <UserRound size={24} className={darkMode ? 'text-[#E8DCCA]' : 'text-[#514D43]'} />
               About Me
             </h3>
           </div>
 
-          <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-7 lg:grid-cols-2">
-            {/* LEFT CARD */}
-            <div
-              className={`thunder-hover ${cardSurface} relative flex flex-col items-center justify-between overflow-hidden rounded-[32px] border p-7 sm:p-8 text-center transition-all duration-500`}
-            >
-              <div className="w-full">
-                <div className="relative mx-auto inline-flex flex-col items-center pt-6">
-                  <div className="absolute -top-4 -left-8 sm:-left-12 z-20 flex flex-col items-start">
-                    <div
-                      className={`relative flex items-center gap-2 rounded-2xl border px-3 py-1.5 shadow-lg transition-transform duration-300 hover:scale-105 ${
+          <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-[310px_1fr]">
+            {/* LEFT SIDE: LANYARD ID CARD WITH "CHRISTIAN" + MICRO READING % BAR */}
+            <div className="flex justify-center">
+              <div
+                className={`group/idcard relative w-[275px] sm:w-[295px] transition-all duration-[1350ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  aboutCardEntered
+                    ? 'translate-x-0 opacity-100'
+                    : '-translate-x-36 opacity-0 pointer-events-none'
+                }`}
+              >
+                {/* Lanyard Strap & Metal Clasp Above Card */}
+                <div className="flex flex-col items-center">
+                  <div
+                    aria-hidden="true"
+                    className={`h-10 w-[3px] ${
+                      darkMode
+                        ? 'bg-gradient-to-b from-transparent via-[#8C7E6A] to-[#E8DCCA]'
+                        : 'bg-gradient-to-b from-transparent via-[#A69B88] to-[#514D43]'
+                    }`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className={`-mb-1.5 z-10 h-3 w-5 rounded-t-md border ${
+                      darkMode
+                        ? 'border-[#8C7E6A] bg-[#24231F]'
+                        : 'border-[#8C7E6A] bg-[#D8CDB8]'
+                    }`}
+                  />
+                </div>
+
+                {/* Ambient Glow While Scanning or Hovered */}
+                <div
+                  className={`pointer-events-none absolute -inset-2 top-10 rounded-[30px] blur-xl transition-opacity duration-700 ${
+                    isScanning ? 'opacity-90' : 'opacity-30 group-hover/idcard:opacity-85'
+                  } ${
+                    darkMode
+                      ? 'bg-gradient-to-tr from-[#E8DCCA]/25 via-[#8C7E6A]/20 to-[#F7F3EA]/20'
+                      : 'bg-gradient-to-tr from-[#D8CDB8]/60 via-[#514D43]/20 to-[#FAF7F1]/70'
+                  }`}
+                />
+
+                {/* Lanyard ID Badge Body */}
+                <div
+                  className={`relative overflow-hidden rounded-[24px] border p-4 shadow-2xl transition-all duration-500 ${
+                    darkMode
+                      ? 'border-[#4A473F] bg-[#171715] text-[#F7F3EA] shadow-[0_24px_55px_rgba(0,0,0,0.85)] group-hover/idcard:border-[#F7F3EA]/70 group-hover/idcard:shadow-[0_0_38px_rgba(232,220,202,0.28)]'
+                      : 'border-[#CFC5B3] bg-[#FAF7F1] text-[#171714] shadow-[0_24px_55px_rgba(23,23,20,0.16)] group-hover/idcard:border-[#6F685C]/70 group-hover/idcard:shadow-[0_0_36px_rgba(184,166,134,0.42)]'
+                  }`}
+                >
+                  {/* Lanyard Punch Hole */}
+                  <div className="mb-3 flex justify-center">
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-11 rounded-full border ${
                         darkMode
-                          ? 'border-[#C084FC]/45 bg-[#112E24] text-[#F5EFE6] shadow-black/50'
-                          : 'border-[#7E22CE]/25 bg-[#F5EDE1] text-[#0F2A22] shadow-[#0F2A22]/10'
-                      }`}
-                    >
-                      <div className="flex h-3 items-end gap-[2px] shrink-0">
-                        <span className="animate-ig-bar-1 h-full w-[2px] origin-bottom rounded-full bg-gradient-to-t from-[#10B981] to-[#6EE7B7]" />
-                        <span className="animate-ig-bar-2 h-full w-[2px] origin-bottom rounded-full bg-gradient-to-t from-[#9333EA] to-[#D8B4FE]" />
-                        <span className="animate-ig-bar-3 h-full w-[2px] origin-bottom rounded-full bg-gradient-to-t from-[#34D399] to-[#F5EFE6]" />
-                      </div>
-                      <div className="flex flex-col text-left leading-tight">
-                        <span className="text-[10px] font-bold tracking-tight">
-                          {PORTFOLIO_DATA.igMusic.title}
-                        </span>
-                        <span
-                          className={`text-[8px] font-medium ${
-                            darkMode ? 'text-[#D8B4FE]' : 'text-[#6B21A8]'
-                          }`}
-                        >
-                          {PORTFOLIO_DATA.igMusic.artist}
-                        </span>
-                      </div>
-                    </div>
-                    <div
-                      className={`ml-7 -mt-1 h-2 w-2 rounded-full border ${
-                        darkMode
-                          ? 'border-[#C084FC]/45 bg-[#112E24]'
-                          : 'border-[#7E22CE]/25 bg-[#F5EDE1]'
-                      }`}
-                    />
-                    <div
-                      className={`ml-9 mt-0.5 h-1.5 w-1.5 rounded-full border ${
-                        darkMode
-                          ? 'border-[#C084FC]/45 bg-[#112E24]'
-                          : 'border-[#7E22CE]/25 bg-[#F5EDE1]'
+                          ? 'border-[#4A473F] bg-[#0B0B0A]'
+                          : 'border-[#CFC5B3] bg-[#E8DCCA]'
                       }`}
                     />
                   </div>
 
-                  <div className="group relative">
-                    <div className="rounded-full bg-gradient-to-tr from-[#0F2A22] via-[#15803D] via-[#9333EA] to-[#F5EFE6] p-[3.5px] shadow-xl transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_35px_rgba(168,85,247,0.5)]">
+                  {/* Top Badge Header: CHRISTIAN */}
+                  <div className="mb-2.5 flex items-center justify-between px-0.5">
+                    <span
+                      className={`text-xs font-bold uppercase tracking-[0.24em] ${
+                        darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                      }`}
+                    >
+                      CHRISTIAN
+                    </span>
+                    <span
+                      className={`text-[10px] font-semibold tracking-widest ${
+                        darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                      }`}
+                    >
+                      {PORTFOLIO_DATA.brandName}
+                    </span>
+                  </div>
+
+                  {/* Portrait Photo Frame with Continuous Slow Scanner */}
+                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-[#11110F]">
+                    <img
+                      src={PORTFOLIO_DATA.profileImage}
+                      alt="Christian"
+                      className="h-full w-full object-cover object-center"
+                    />
+
+                    {/* Viewfinder Corner Brackets */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-2.5 transition-opacity duration-700 ${
+                        isScanning ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    >
+                      <span className="absolute top-0 left-0 h-4 w-4 rounded-tl border-t-2 border-l-2 border-[#F7F3EA]" />
+                      <span className="absolute top-0 right-0 h-4 w-4 rounded-tr border-t-2 border-r-2 border-[#F7F3EA]" />
+                      <span className="absolute bottom-0 left-0 h-4 w-4 rounded-bl border-b-2 border-l-2 border-[#F7F3EA]" />
+                      <span className="absolute bottom-0 right-0 h-4 w-4 rounded-br border-b-2 border-r-2 border-[#F7F3EA]" />
+                    </div>
+
+                    {/* Slow Laser Scan Line */}
+                    {isScanning && (
                       <div
-                        className={`rounded-full p-[3.5px] transition-colors duration-500 ${
-                          darkMode ? 'bg-[#0B221A]' : 'bg-[#FDF9F3]'
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+                      >
+                        <div className="absolute inset-0 bg-[#E8DCCA]/10" />
+                        <div className="animate-id-slow-scan-beam absolute inset-x-0 h-[2.5px] bg-gradient-to-r from-transparent via-[#FFFFFF] to-transparent shadow-[0_0_16px_3px_rgba(232,220,202,0.95)]">
+                          <div className="h-9 w-full -translate-y-4 bg-gradient-to-b from-transparent via-[#E8DCCA]/30 to-transparent" />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Card Name & QR Code Row */}
+                  <div className="mt-3.5 flex items-center justify-between gap-2 px-0.5">
+                    <div className="text-left">
+                      <h4
+                        className={`text-xl font-extrabold leading-none tracking-tight ${
+                          darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
                         }`}
                       >
-                        <img
-                          src={PORTFOLIO_DATA.profileImage}
-                          alt={PORTFOLIO_DATA.name}
-                          className="h-32 w-32 sm:h-36 sm:w-36 rounded-full object-cover object-center"
+                        Christian
+                      </h4>
+                      <p
+                        className={`mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${
+                          darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                        }`}
+                      >
+                        BSIT Developer
+                      </p>
+                    </div>
+
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
+                        darkMode
+                          ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA]'
+                          : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714]'
+                      }`}
+                    >
+                      <QrCode size={24} strokeWidth={1.75} />
+                    </div>
+                  </div>
+
+                  {/* Status Pill & ID Number */}
+                  <div className="mt-3 flex items-center justify-between px-0.5">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[9px] font-semibold ${
+                        darkMode
+                          ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA]'
+                          : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714]'
+                      }`}
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      Open for Internships
+                    </span>
+                    <span
+                      className={`text-[9px] font-semibold tracking-wider ${
+                        darkMode ? 'text-[#B5AA96]' : 'text-[#6F685C]'
+                      }`}
+                    >
+                      ID 2026
+                    </span>
+                  </div>
+
+                  {/* Tiny Bottom Reading Indicator & Percentage Bar */}
+                  <div
+                    className={`mt-3 border-t pt-2 transition-opacity duration-500 ${
+                      darkMode ? 'border-[#4A473F]/60' : 'border-[#CFC5B3]/80'
+                    } ${aboutCardEntered ? 'opacity-100' : 'opacity-0'}`}
+                  >
+                    <div className="flex items-center justify-between text-[8px] font-semibold uppercase tracking-[0.2em]">
+                      <span
+                        className={`flex items-center gap-1 ${
+                          isScanning
+                            ? darkMode
+                              ? 'text-[#E8DCCA]'
+                              : 'text-[#171714]'
+                            : darkMode
+                            ? 'text-emerald-400'
+                            : 'text-emerald-700'
+                        }`}
+                      >
+                        <span
+                          className={`h-1 w-1 rounded-full ${
+                            isScanning
+                              ? 'bg-amber-400 animate-ping'
+                              : 'bg-emerald-400'
+                          }`}
                         />
-                      </div>
+                        {isScanning ? 'Reading...' : 'Verified'}
+                      </span>
+                      <span
+                        className={`tabular-nums font-semibold ${
+                          darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                        }`}
+                      >
+                        {scanPercent}%
+                      </span>
+                    </div>
+
+                    <div
+                      className={`mt-1 h-[2px] w-full overflow-hidden rounded-full ${
+                        darkMode ? 'bg-[#2A2823]' : 'bg-[#E2D8C5]'
+                      }`}
+                    >
+                      <div
+                        style={{ width: `${scanPercent}%` }}
+                        className={`h-full rounded-full transition-all duration-150 ${
+                          isScanning
+                            ? darkMode
+                              ? 'bg-[#E8DCCA]'
+                              : 'bg-[#171714]'
+                            : 'bg-emerald-500'
+                        }`}
+                      />
                     </div>
                   </div>
                 </div>
-
-                <h4
-                  className={`mt-5 text-xl sm:text-2xl font-extrabold tracking-tight ${
-                    darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
-                  }`}
-                >
-                  {PORTFOLIO_DATA.name}
-                </h4>
               </div>
+            </div>
 
-              <div className="mt-6 w-full space-y-3 text-left">
-                {aboutProfileDetails.map((item) => {
-                  const IconComponent = item.icon;
+            {/* RIGHT SIDE: DOSSIER FIELDS + STAMPING VERIFIED SEAL */}
+            <div className="flex flex-col justify-center text-left">
+              <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+                {aboutDossierGrid.map((field) => {
+                  const isShown = revealedInfoCount >= field.step;
                   return (
-                    <div key={item.text} className="group/pill relative">
-                      <div
-                        className={`${nestedSurface} relative flex items-center gap-3.5 rounded-2xl border px-4 py-3 transition-all duration-300 group-hover/pill:-translate-y-0.5 ${
-                          darkMode
-                            ? 'text-[#F5EFE6] group-hover/pill:border-[#C084FC]'
-                            : 'text-[#0F2A22] group-hover/pill:border-[#7E22CE]'
+                    <div
+                      key={field.label}
+                      className={`transition-all duration-700 ease-out ${
+                        isShown
+                          ? 'translate-y-0 opacity-100'
+                          : 'translate-y-4 opacity-0 pointer-events-none'
+                      }`}
+                    >
+                      <p
+                        className={`text-[10px] font-bold uppercase tracking-[0.22em] ${
+                          darkMode ? 'text-[#B5AA96]' : 'text-[#6F685C]'
                         }`}
                       >
-                        <div
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
-                            darkMode
-                              ? 'bg-[#34D399]/20 text-[#6EE7B7] group-hover/pill:bg-[#9333EA] group-hover/pill:text-[#F5EFE6]'
-                              : 'bg-[#DCFCE7] text-[#15803D] group-hover/pill:bg-[#7E22CE] group-hover/pill:text-[#FAF6F0]'
-                          }`}
-                        >
-                          <IconComponent size={16} />
-                        </div>
-                        <span className="text-xs sm:text-sm font-semibold leading-snug">
-                          {item.text}
-                        </span>
-                      </div>
+                        • {field.label}
+                      </p>
+                      <p
+                        className={`mt-1 text-base sm:text-lg font-semibold leading-snug ${
+                          darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                        }`}
+                      >
+                        {field.value}
+                      </p>
                     </div>
                   );
                 })}
               </div>
-            </div>
 
-            {/* RIGHT COLUMN */}
-            <div className="flex flex-col gap-6">
               <div
-                className={`thunder-hover ${cardSurface} relative overflow-hidden rounded-[32px] border p-7 sm:p-8 text-left transition-all duration-500`}
+                className={`my-6 h-[1px] w-full transition-opacity duration-700 ${
+                  darkMode ? 'bg-[#4A473F]/55' : 'bg-[#CFC5B3]'
+                } ${revealedInfoCount >= 7 ? 'opacity-100' : 'opacity-0'}`}
+              />
+
+              {/* Item 7: Identity Verified + Physical Rubber Stamp Seal Animation */}
+              <div
+                className={`flex flex-col justify-between gap-5 sm:flex-row sm:items-end transition-opacity duration-500 ${
+                  revealedInfoCount >= 7
+                    ? 'opacity-100'
+                    : 'opacity-0 pointer-events-none'
+                }`}
               >
                 <div
-                  className={`space-y-4 text-sm sm:text-base leading-relaxed text-justify ${
-                    darkMode ? 'text-[#E8DDCC]' : 'text-[#1E3A30]'
+                  className={`max-w-lg transition-transform duration-700 ease-out ${
+                    revealedInfoCount >= 7 ? 'translate-y-0' : 'translate-y-4'
                   }`}
                 >
-                  {PORTFOLIO_DATA.about.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <h4
+                      className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
+                        darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                      }`}
+                    >
+                      Identity Verified
+                    </h4>
+                  </div>
+
+                  <p
+                    className={`mt-3 text-justify text-xs sm:text-sm leading-relaxed ${
+                      darkMode ? 'text-[#E8DCCA]/90' : 'text-[#3B3932]'
+                    }`}
+                  >
+                    {PORTFOLIO_DATA.about[0]}
+                  </p>
                 </div>
+
+                {revealedInfoCount >= 7 && (
+                  <button
+                    key={stampReplayKey}
+                    type="button"
+                    onClick={() => setStampReplayKey((prev) => prev + 1)}
+                    title="Click to re-stamp verification seal"
+                    aria-label="Identity Verified Stamp Seal"
+                    className="animate-verified-stamp group/stamp relative flex h-20 w-20 shrink-0 cursor-pointer items-center justify-center self-start sm:self-end focus:outline-none"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`animate-verified-shockwave pointer-events-none absolute inset-0 rounded-full border-2 ${
+                        darkMode ? 'border-emerald-400/70' : 'border-emerald-600/60'
+                      }`}
+                    />
+
+                    <div
+                      className={`relative flex h-full w-full flex-col items-center justify-center rounded-full border-2 border-dashed p-1.5 transition-transform duration-200 group-hover/stamp:scale-105 ${
+                        darkMode
+                          ? 'border-emerald-400/80 bg-emerald-500/10 text-emerald-300 shadow-[0_0_24px_rgba(52,211,153,0.22)]'
+                          : 'border-emerald-700/80 bg-emerald-600/10 text-emerald-800 shadow-[0_6px_18px_rgba(4,120,87,0.16)]'
+                      }`}
+                    >
+                      <div
+                        className={`flex h-full w-full flex-col items-center justify-center rounded-full border ${
+                          darkMode ? 'border-emerald-400/45' : 'border-emerald-700/45'
+                        }`}
+                      >
+                        <CheckCircle2 size={18} strokeWidth={2.4} />
+                        <span className="mt-0.5 text-[7px] font-extrabold uppercase tracking-[0.2em]">
+                          VERIFIED
+                        </span>
+                        <span className="text-[6px] font-bold uppercase tracking-[0.16em] opacity-80">
+                          
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                )}
               </div>
 
+              {/* Item 8: Social Links Row */}
               <div
-                className={`thunder-hover ${cardSurface} relative w-full overflow-hidden rounded-[28px] border p-5 sm:p-6 transition-all duration-500`}
+                className={`mt-6 flex flex-wrap items-center gap-3 transition-all duration-700 ease-out ${
+                  revealedInfoCount >= 8
+                    ? 'translate-y-0 opacity-100'
+                    : 'translate-y-4 opacity-0 pointer-events-none'
+                }`}
               >
-                <div className="flex flex-col gap-3">
-                  {aboutSocialLinks.map((social) => {
-                    const SocialIcon = social.icon;
-                    return (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/social relative block w-full"
-                      >
-                        <div
-                          className={`${nestedSurface} relative flex items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-300 group-hover/social:-translate-y-0.5 ${
-                            darkMode
-                              ? 'text-[#F5EFE6] group-hover/social:border-[#C084FC]'
-                              : 'text-[#0F2A22] group-hover/social:border-[#7E22CE]'
-                          }`}
-                        >
-                          <div className="flex items-center gap-3.5">
-                            <div
-                              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
-                                darkMode
-                                  ? 'bg-[#9333EA]/25 text-[#D8B4FE] group-hover/social:bg-[#34D399] group-hover/social:text-[#05130E]'
-                                  : 'bg-[#F3E8FF] text-[#7E22CE] group-hover/social:bg-[#15803D] group-hover/social:text-[#FAF6F0]'
-                              }`}
-                            >
-                              <SocialIcon size={16} />
-                            </div>
-                            <span className="text-xs sm:text-sm font-semibold leading-tight">
-                              {social.label}
-                            </span>
-                          </div>
-
-                          <ArrowUpRight
-                            size={16}
-                            className={`transition-transform duration-300 group-hover/social:translate-x-0.5 group-hover/social:-translate-y-0.5 ${
-                              darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
-                            }`}
-                          />
-                        </div>
-                      </a>
-                    );
-                  })}
-                </div>
+                {aboutSocialLinks.map((social) => {
+                  const SocialIcon = social.icon;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group/social inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+                        darkMode
+                          ? 'border-[#4A473F] bg-[#171715] text-[#F7F3EA] hover:border-[#F7F3EA] hover:bg-[#24231F] hover:shadow-[0_0_22px_rgba(232,220,202,0.28)]'
+                          : 'border-[#CFC5B3] bg-[#FAF7F1] text-[#171714] hover:border-[#171714] hover:bg-[#E8DCCA] hover:shadow-[0_0_22px_rgba(184,166,134,0.4)]'
+                      }`}
+                    >
+                      <SocialIcon size={14} />
+                      <span>{social.label}</span>
+                      <ArrowUpRight
+                        size={13}
+                        className="transition-transform duration-300 group-hover/social:translate-x-0.5 group-hover/social:-translate-y-0.5"
+                      />
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>
         </section>
 
         {/* ===================================================================== */}
-        {/* EXPERIENCE & JOURNEY SECTION                                          */}
+        {/* JOURNEY & EXPERIENCE — ALIGNED WARM BEIGE / MATTE OBSIDIAN + GLOW     */}
         {/* ===================================================================== */}
         <section
           id="experience"
           data-scroll-reveal
           className={`border-t py-20 transition-colors duration-500 ${
-            darkMode ? 'border-[#1A3D31]' : 'border-[#D5C5AF]'
+            darkMode ? 'border-[#4A473F]/45' : 'border-[#CFC5B3]'
           }`}
         >
-          <div
-            className={`flex items-center gap-2 mb-3 ${
-              darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
-            }`}
-          >
-            <Briefcase size={20} />
-            <span className="text-sm font-semibold uppercase tracking-wider">Experience</span>
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div
+                className={`flex items-center gap-2 mb-2 ${
+                  darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                }`}
+              >
+                <Briefcase size={20} />
+                <span className="text-sm font-semibold uppercase tracking-wider">
+                  Educational Tour &amp; Immersion
+                </span>
+              </div>
+              <h3
+                className={`text-2xl font-bold sm:text-3xl ${
+                  darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                }`}
+              >
+                Journey & Experience
+              </h3>
+            </div>
           </div>
-          <h3
-            className={`text-2xl font-bold sm:text-3xl mb-8 ${
-              darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
-            }`}
+
+          {/* Experience Summary Card */}
+          <div
+            className={`${cardSurface} mb-10 rounded-[26px] border p-6 sm:p-7 transition-all duration-300`}
           >
-            Journey & Experience
-          </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h4
+                className={`text-lg sm:text-xl font-bold ${
+                  darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                }`}
+              >
+                {primaryExperience.role}
+              </h4>
+              <span
+                className={`rounded-full border px-3.5 py-1 text-xs font-semibold ${
+                  darkMode
+                    ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA]'
+                    : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714]'
+                }`}
+              >
+                {primaryExperience.period}
+              </span>
+            </div>
 
-          <div className="space-y-8 max-w-4xl">
-            {PORTFOLIO_DATA.experience.map((exp, index) => {
-              const hasPhotos = exp.photos && exp.photos.length > 0;
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3">
+              <p
+                className={`text-sm font-semibold ${
+                  darkMode ? 'text-[#E8DCCA]' : 'text-[#3B3932]'
+                }`}
+              >
+                {primaryExperience.organization}
+              </p>
+              <span
+                className={`inline-flex items-center gap-1 text-xs ${
+                  darkMode ? 'text-[#B5AA96]' : 'text-[#514D43]'
+                }`}
+              >
+                <MapPin size={13} />
+                {primaryExperience.location}
+              </span>
+            </div>
 
-              return (
-                <div
-                  key={index}
-                  className={`thunder-hover ${cardSurface} relative overflow-hidden rounded-[28px] border p-6 sm:p-8 transition-all duration-300 hover:-translate-y-0.5`}
+            <p
+              className={`text-sm sm:text-base leading-relaxed ${
+                darkMode ? 'text-[#E8DCCA]/90' : 'text-[#3B3932]'
+              }`}
+            >
+              {primaryExperience.description}
+            </p>
+          </div>
+
+          {/* INTERACTIVE PHOTO FOLDER: CEBU-7.JPG TO CEBU-20.JPG (NUMBERED 01–14) */}
+          <div
+            className={`${cardSurface} rounded-[30px] border p-6 sm:p-8 transition-all duration-300`}
+          >
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              {/* Left: Interactive 3D Stacked Folder Graphic */}
+              <div className="flex flex-col items-center sm:flex-row sm:items-center gap-6">
+                <button
+                  type="button"
+                  onClick={() => setIsCebuFolderOpen((prev) => !prev)}
+                  aria-expanded={isCebuFolderOpen}
+                  aria-label="Toggle Cebu Tour Folder (01 to 14)"
+                  className="group/folder relative flex h-40 w-52 shrink-0 cursor-pointer flex-col justify-end focus:outline-none"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <h4
-                      className={`text-lg sm:text-xl font-bold ${
-                        darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
-                      }`}
-                    >
-                      {exp.role}
-                    </h4>
-                    <span
-                      className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
-                        darkMode
-                          ? 'bg-[#9333EA]/25 text-[#D8B4FE]'
-                          : 'bg-[#F3E8FF] text-[#6B21A8]'
-                      }`}
-                    >
-                      {exp.period}
-                    </span>
-                  </div>
+                  {/* Folder Back Tab */}
+                  <div
+                    className={`absolute top-2 left-0 h-8 w-24 rounded-t-2xl border-t border-x transition-colors duration-300 ${
+                      darkMode
+                        ? 'border-[#5C574B] bg-[#26241F] group-hover/folder:border-[#E8DCCA]/70'
+                        : 'border-[#BDB29F] bg-[#E5DBC8] group-hover/folder:border-[#514D43]'
+                    }`}
+                  />
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3">
-                    <p
-                      className={`text-sm font-medium ${
-                        darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
-                      }`}
-                    >
-                      {exp.organization}
-                    </p>
-                    {exp.location && (
-                      <span
-                        className={`inline-flex items-center gap-1 text-xs ${
-                          darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
+                  {/* Folder Back Plate */}
+                  <div
+                    className={`absolute inset-x-0 top-6 bottom-0 rounded-2xl border transition-colors duration-300 ${
+                      darkMode
+                        ? 'border-[#5C574B] bg-[#1F1D19] group-hover/folder:border-[#E8DCCA]/70'
+                        : 'border-[#BDB29F] bg-[#EFE7D8] group-hover/folder:border-[#514D43]'
+                    }`}
+                  />
+
+                  {/* Peeking Stacked Photos Inside Folder (cebu-7, cebu-8, cebu-9) */}
+                  <div className="pointer-events-none absolute inset-x-3 top-3 bottom-4">
+                    {[
+                      {
+                        photo: museumPhotos[2],
+                        rotate: '-rotate-6 -translate-x-2',
+                        hoverRotate: 'group-hover/folder:-rotate-12 group-hover/folder:-translate-y-3',
+                      },
+                      {
+                        photo: museumPhotos[1],
+                        rotate: 'rotate-6 translate-x-2',
+                        hoverRotate: 'group-hover/folder:rotate-12 group-hover/folder:-translate-y-3.5',
+                      },
+                      {
+                        photo: museumPhotos[0],
+                        rotate: 'rotate-0',
+                        hoverRotate: 'group-hover/folder:-translate-y-4 group-hover/folder:scale-105',
+                      },
+                    ].map((stack, sIdx) => (
+                      <div
+                        key={stack.photo.src}
+                        className={`absolute inset-x-2 top-0 h-24 overflow-hidden rounded-xl border-2 shadow-md transition-all duration-300 ${
+                          stack.rotate
+                        } ${stack.hoverRotate} ${
+                          isCebuFolderOpen ? '-translate-y-4' : ''
+                        } ${
+                          darkMode
+                            ? 'border-[#E8DCCA]/80 bg-[#11110F]'
+                            : 'border-[#FAF7F1] bg-[#E8DCCA]'
                         }`}
                       >
-                        <MapPin size={13} />
-                        {exp.location}
-                      </span>
-                    )}
+                        <img
+                          src={stack.photo.src}
+                          alt={stack.photo.title}
+                          className="h-full w-full object-cover"
+                        />
+                        {sIdx === 2 && (
+                          <span className="absolute top-1.5 right-1.5 rounded-full bg-[#0B0B0A]/85 px-2 py-0.5 text-[9px] font-bold text-[#F7F3EA]">
+                            01–14
+                          </span>
+                        )}
+                      </div>
+                    ))}
                   </div>
 
-                  <p
-                    className={`text-sm sm:text-base leading-relaxed ${
-                      darkMode ? 'text-[#E8DDCC]' : 'text-[#1E3A30]'
+                  {/* Folder Front Flap */}
+                  <div
+                    className={`relative z-10 flex h-24 w-full flex-col justify-between rounded-2xl border p-3.5 text-left shadow-xl transition-all duration-300 group-hover/folder:translate-y-0.5 ${
+                      darkMode
+                        ? 'border-[#6C6658] bg-gradient-to-br from-[#282620] via-[#1C1B17] to-[#121210] text-[#F7F3EA] group-hover/folder:border-[#F7F3EA] group-hover/folder:shadow-[0_0_28px_rgba(232,220,202,0.3)]'
+                        : 'border-[#B8AD99] bg-gradient-to-br from-[#FAF7F1] via-[#F2EBDC] to-[#E6DEC8] text-[#171714] group-hover/folder:border-[#171714] group-hover/folder:shadow-[0_0_28px_rgba(184,166,134,0.45)]'
                     }`}
                   >
-                    {exp.description}
-                  </p>
+                    <div className="flex items-center justify-between">
+                      {isCebuFolderOpen ? (
+                        <FolderOpen
+                          size={20}
+                          className={darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}
+                        />
+                      ) : (
+                        <Folder
+                          size={20}
+                          className={darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}
+                        />
+                      )}
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold tabular-nums ${
+                          darkMode
+                            ? 'border-[#4A473F] bg-[#171715] text-[#E8DCCA]'
+                            : 'border-[#CFC5B3] bg-[#FAF7F1] text-[#171714]'
+                        }`}
+                      >
+                        {museumPhotos.length} Photos
+                      </span>
+                    </div>
 
-                  {hasPhotos && (
-                    <div
-                      className={`mt-6 pt-5 border-t ${
-                        darkMode ? 'border-[#254D3E]' : 'border-[#DFD2BF]'
-                      }`}
-                    >
-                      <div className="mb-3.5 flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Camera
-                            size={16}
-                            className={darkMode ? 'text-[#C084FC]' : 'text-[#7E22CE]'}
-                          />
-                          <span
-                            className={`text-xs font-bold uppercase tracking-[0.2em] ${
-                              darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
-                            }`}
-                          >
-                            Cebu Highlights
+                    <div>
+                      <p className="text-xs font-extrabold tracking-tight">
+                        Cebu_Tour_Archive
+                      </p>
+                      <p
+                        className={`text-[10px] font-medium ${
+                          darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                        }`}
+                      >
+                        
+                      </p>
+                    </div>
+                  </div>
+                </button>
+
+                {/* Folder Details */}
+                <div className="text-center sm:text-left">
+                  <div
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
+                      darkMode
+                        ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA]'
+                        : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714]'
+                    }`}
+                  >
+                    <Images size={13} />
+                    <span>Photo Folder Archive</span>
+                  </div>
+                  <h4
+                    className={`mt-2.5 text-lg sm:text-xl font-extrabold tracking-tight ${
+                      darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                    }`}
+                  >
+                    Cebu Immersion Photo Folder 
+                  </h4>
+                  <p
+                    className={`mt-1.5 max-w-md text-xs sm:text-sm leading-relaxed ${
+                      darkMode ? 'text-[#E8DCCA]/85' : 'text-[#4A473F]'
+                    }`}
+                  >
+                    All 14 documented snapshots from <code className="font-semibold">cebu</code> to{' '}
+                    <code className="font-semibold"></code> Click the folder to expand all photos or launch the slideshow.
+                  </p>
+                </div>
+              </div>
+
+              {/* Right: Action Buttons with Glow */}
+              <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setIsCebuFolderOpen((prev) => !prev)}
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-bold transition-all duration-300 hover:-translate-y-0.5 ${
+                    darkMode
+                      ? 'border-[#E8DCCA]/45 bg-[#24231F] text-[#F7F3EA] hover:border-[#F7F3EA] hover:bg-[#E8DCCA] hover:text-[#171714] hover:shadow-[0_0_24px_rgba(232,220,202,0.35)]'
+                      : 'border-[#514D43]/40 bg-[#EEE6D7] text-[#171714] hover:border-[#171714] hover:bg-[#171714] hover:text-[#F7F3EA] hover:shadow-[0_0_24px_rgba(23,23,20,0.25)]'
+                  }`}
+                >
+                  {isCebuFolderOpen ? <FolderOpen size={15} /> : <Folder size={15} />}
+                  <span>{isCebuFolderOpen ? 'Close Folder' : 'Open Folder (14)'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    openLightbox(museumPhotos, 0, 'Cebu Tour Archive Folder ')
+                  }
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold shadow-md transition-all duration-300 hover:-translate-y-0.5 ${
+                    darkMode
+                      ? 'bg-[#F7F3EA] text-[#171714] hover:bg-white hover:shadow-[0_0_26px_rgba(247,243,234,0.45)]'
+                      : 'bg-[#171714] text-[#F7F3EA] hover:bg-[#2B2923] hover:shadow-[0_0_26px_rgba(23,23,20,0.3)]'
+                  }`}
+                >
+                  <Camera size={15} />
+                  <span>View Slideshow</span>
+                </button>
+              </div>
+            </div>
+
+            {/* EXPANDED FOLDER CONTENTS: CEBU-7 TO CEBU-20 GRID (DISPLAYED AS #01 TO #14) */}
+            {isCebuFolderOpen && (
+              <div
+                className={`mt-7 border-t pt-6 ${
+                  darkMode ? 'border-[#4A473F]/60' : 'border-[#CFC5B3]'
+                }`}
+              >
+                <div className="mb-4 flex items-center justify-between">
+                  <span
+                    className={`text-xs font-bold uppercase tracking-widest ${
+                      darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                    }`}
+                  >
+                    Folder Contents • 01 to 14 ({museumPhotos.length} items)
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                  {museumPhotos.map((photo, idx) => {
+                    const imgKey = `folder-cebu-${idx + 1}`;
+                    const hasError = failedImages[imgKey];
+                    const displayNumber = String(idx + 1).padStart(2, '0');
+
+                    return (
+                      <button
+                        key={photo.src}
+                        type="button"
+                        onClick={() =>
+                          openLightbox(
+                            museumPhotos,
+                            idx,
+                            'Cebu Tour Archive Folder (01–14)'
+                          )
+                        }
+                        className={`group/item relative flex flex-col overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:-translate-y-1 ${
+                          darkMode
+                            ? 'border-[#4A473F] bg-[#11110F] hover:border-[#F7F3EA] hover:shadow-[0_0_26px_rgba(232,220,202,0.28)]'
+                            : 'border-[#CFC5B3] bg-[#F3EEE3] hover:border-[#171714] hover:shadow-[0_0_26px_rgba(184,166,134,0.42)]'
+                        }`}
+                      >
+                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#11110F]">
+                          {!hasError ? (
+                            <img
+                              src={photo.src}
+                              alt={photo.title}
+                              loading="lazy"
+                              decoding="async"
+                              onError={() =>
+                                setFailedImages((prev) => ({ ...prev, [imgKey]: true }))
+                              }
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover/item:scale-105"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full flex-col items-center justify-center p-2 text-center text-[#E8DCCA]">
+                              <Camera size={18} className="mb-1 text-[#C8BCA6]" />
+                              <span className="text-[10px] font-semibold">Photo {displayNumber}</span>
+                            </div>
+                          )}
+
+                          <span className="absolute top-2 left-2 rounded-full bg-[#0B0B0A]/85 px-2 py-0.5 text-[10px] font-bold text-[#F7F3EA] tabular-nums">
+                            #{displayNumber}
                           </span>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => openLightbox(exp.photos, 0, exp.role)}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-300 ${
-                            darkMode
-                              ? 'border-[#C084FC]/45 bg-[#112E24] text-[#D8B4FE] hover:bg-[#7E22CE] hover:text-white'
-                              : 'border-[#7E22CE]/30 bg-[#F3E8FF] text-[#6B21A8] hover:bg-[#7E22CE] hover:text-white'
-                          }`}
-                        >
-                          <Images size={13} />
-                          <span>{exp.photos.length} Posts</span>
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-1 sm:gap-1.5 overflow-hidden rounded-xl">
-                        {exp.photos.map((photo, photoIdx) => {
-                          const imgKey = `${index}-${photoIdx}`;
-                          const hasError = failedImages[imgKey];
-
-                          return (
-                            <button
-                              key={photo.src + photoIdx}
-                              type="button"
-                              onClick={() => openLightbox(exp.photos, photoIdx, exp.role)}
-                              aria-label={`Open Cebu photo ${photoIdx + 1}`}
-                              className={`group/ig relative aspect-[4/5] w-full overflow-hidden focus:outline-none ${
-                                darkMode ? 'bg-[#071913]' : 'bg-[#EFE5D6]'
-                              }`}
-                            >
-                              {!hasError ? (
-                                <img
-                                  src={photo.src}
-                                  alt={photo.caption || `Cebu photo ${photoIdx + 1}`}
-                                  loading="lazy"
-                                  onError={() =>
-                                    setFailedImages((prev) => ({ ...prev, [imgKey]: true }))
-                                  }
-                                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/ig:scale-105"
-                                />
-                              ) : (
-                                <div
-                                  className={`flex h-full w-full flex-col items-center justify-center p-2 text-center ${
-                                    darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
-                                  }`}
-                                >
-                                  <Camera
-                                    size={20}
-                                    className={darkMode ? 'text-[#6EE7B7]/80 mb-1.5' : 'text-[#15803D]/80 mb-1.5'}
-                                  />
-                                  <span className="text-[10px] font-medium tracking-wide opacity-80">
-                                    {photo.src}
-                                  </span>
-                                </div>
-                              )}
-
-                              <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-200 group-hover/ig:bg-black/20" />
-
-                              <div className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
-                                <IgCarouselBadge />
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
+                        <div className="p-2.5">
+                          <p
+                            className={`truncate text-[11px] font-bold ${
+                              darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                            }`}
+                          >
+                            Archive {displayNumber}
+                          </p>
+                          <p
+                            className={`truncate text-[10px] ${
+                              darkMode ? 'text-[#B5AA96]' : 'text-[#514D43]'
+                            }`}
+                          >
+                            {photo.location}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
-              );
-            })}
+              </div>
+            )}
+          </div>
+
+          {/* CEBU HIGHLIGHTS GRID (PHOTOS 1 TO 6) */}
+          <div
+            className={`${cardSurface} mt-10 rounded-[30px] border p-6 sm:p-8 transition-all duration-300`}
+          >
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Camera
+                  size={18}
+                  className={darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}
+                />
+                <h4
+                  className={`text-base sm:text-lg font-extrabold tracking-tight ${
+                    darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
+                  }`}
+                >
+                  Cebu Highlights
+                </h4>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => openLightbox(highlightPhotos, 0, 'Cebu Highlights (01–06)')}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+                  darkMode
+                    ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA] hover:border-[#F7F3EA] hover:bg-[#E8DCCA] hover:text-[#171714] hover:shadow-[0_0_24px_rgba(232,220,202,0.32)]'
+                    : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714] hover:border-[#171714] hover:bg-[#171714] hover:text-[#F7F3EA] hover:shadow-[0_0_24px_rgba(23,23,20,0.25)]'
+                }`}
+              >
+                <Images size={14} />
+                <span>{highlightPhotos.length} Featured Highlights</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 overflow-hidden rounded-2xl">
+              {highlightPhotos.map((photo, photoIdx) => {
+                const imgKey = `highlight-${photoIdx}`;
+                const hasError = failedImages[imgKey];
+
+                return (
+                  <button
+                    key={photo.src + photoIdx}
+                    type="button"
+                    onClick={() => openLightbox(highlightPhotos, photoIdx, 'Cebu Highlights (01–06)')}
+                    aria-label={`Open Cebu Highlight ${photoIdx + 1}`}
+                    className={`group/ig relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-transparent transition-all duration-300 focus:outline-none ${
+                      darkMode
+                        ? 'bg-[#11110F] hover:border-[#F7F3EA]/70 hover:shadow-[0_0_26px_rgba(232,220,202,0.32)]'
+                        : 'bg-[#E8DCCA] hover:border-[#171714]/60 hover:shadow-[0_0_26px_rgba(184,166,134,0.45)]'
+                    }`}
+                  >
+                    {!hasError ? (
+                      <img
+                        src={photo.src}
+                        alt={photo.title || `Cebu Highlight ${photoIdx + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() =>
+                          setFailedImages((prev) => ({ ...prev, [imgKey]: true }))
+                        }
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/ig:scale-105"
+                      />
+                    ) : (
+                      <div
+                        className={`flex h-full w-full flex-col items-center justify-center p-2 text-center ${
+                          darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                        }`}
+                      >
+                        <Camera size={20} className="mb-1.5 opacity-80" />
+                        <span className="text-[10px] font-medium tracking-wide opacity-80">
+                          {photo.src}
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-200 group-hover/ig:bg-black/20" />
+
+                    <div className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
+                      <IgCarouselBadge />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </section>
 
         {/* ===================================================================== */}
-        {/* SKILLS SECTION                                                        */}
+        {/* SKILLS SECTION — ALIGNED COLOR + MOUSE-HOVER GLOW                     */}
         {/* ===================================================================== */}
         <section
           id="skills"
           data-scroll-reveal
           className={`border-t py-20 transition-colors duration-500 ${
-            darkMode ? 'border-[#1A3D31]' : 'border-[#D5C5AF]'
+            darkMode ? 'border-[#4A473F]/45' : 'border-[#CFC5B3]'
           }`}
         >
           <div
             className={`mb-3 flex items-center gap-2 ${
-              darkMode ? 'text-[#C084FC]' : 'text-[#7E22CE]'
+              darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
             }`}
           >
             <Layers size={18} />
@@ -1572,14 +2382,14 @@ export default function App() {
           <div className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <h3
               className={`text-3xl font-semibold tracking-tight sm:text-4xl ${
-                darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
+                darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
               }`}
             >
               My Tech Stack
             </h3>
             <p
               className={`max-w-md text-sm leading-relaxed sm:text-right ${
-                darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
+                darkMode ? 'text-[#B5AA96]' : 'text-[#514D43]'
               }`}
             >
               Tools and frameworks I use to build digital experiences.
@@ -1589,19 +2399,19 @@ export default function App() {
             {PORTFOLIO_DATA.skills.map((skillGroup) => (
               <div
                 key={skillGroup.category}
-                className={`thunder-hover ${cardSurface} relative overflow-hidden rounded-[24px] border p-5 transition-all duration-300 sm:p-6`}
+                className={`${cardSurface} relative overflow-hidden rounded-[24px] border p-5 transition-all duration-300 sm:p-6`}
               >
                 <h4
                   className={`mb-5 flex items-center justify-between border-b pb-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] ${
                     darkMode
-                      ? 'border-[#254D3E] text-[#6EE7B7]'
-                      : 'border-[#DFD2BF] text-[#15803D]'
+                      ? 'border-[#4A473F]/60 text-[#E8DCCA]'
+                      : 'border-[#CFC5B3] text-[#171714]'
                   }`}
                 >
                   <span>{skillGroup.category}</span>
                   <span
                     className={`text-[10px] font-medium tabular-nums ${
-                      darkMode ? 'text-[#D6CBB8]' : 'text-[#6E8278]'
+                      darkMode ? 'text-[#B5AA96]' : 'text-[#6F685C]'
                     }`}
                   >
                     {String(skillGroup.items.length).padStart(2, '0')}
@@ -1623,8 +2433,8 @@ export default function App() {
                       <div
                         className={`relative flex h-14 w-14 items-center justify-center rounded-[22%] border transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-110 group-active:scale-95 ${
                           darkMode
-                            ? 'border-[#2E5B4A] bg-[#112E24] shadow-[0_8px_18px_rgba(2,10,8,0.55)] group-hover:border-[#C084FC] group-hover:shadow-[0_0_20px_rgba(192,132,252,0.5)]'
-                            : 'border-[#DFD2BF] bg-[#F5EDE1] shadow-[0_8px_16px_rgba(15,42,34,0.08)] group-hover:border-[#7E22CE] group-hover:shadow-[0_0_18px_rgba(126,34,206,0.28)]'
+                            ? 'border-[#4A473F] bg-[#24231F] shadow-[0_8px_18px_rgba(0,0,0,0.55)] group-hover:border-[#F7F3EA] group-hover:bg-[#2F2D27] group-hover:shadow-[0_0_24px_rgba(232,220,202,0.38)]'
+                            : 'border-[#CFC5B3] bg-[#EEE6D7] shadow-[0_8px_16px_rgba(23,23,20,0.08)] group-hover:border-[#171714] group-hover:bg-[#E5DAC5] group-hover:shadow-[0_0_24px_rgba(184,166,134,0.5)]'
                         }`}
                       >
                         <img
@@ -1639,8 +2449,8 @@ export default function App() {
                       <span
                         className={`text-[11px] font-medium tracking-tight transition-colors text-center leading-tight ${
                           darkMode
-                            ? 'text-[#E8DDCC] group-hover:text-[#D8B4FE]'
-                            : 'text-[#0F2A22] group-hover:text-[#7E22CE]'
+                            ? 'text-[#E8DCCA] group-hover:text-[#FFFFFF]'
+                            : 'text-[#171714] group-hover:text-[#000000]'
                         }`}
                       >
                         {skill.name}
@@ -1654,18 +2464,18 @@ export default function App() {
         </section>
 
         {/* ===================================================================== */}
-        {/* PROJECTS SECTION                                                      */}
+        {/* PROJECTS SECTION — ALIGNED COLOR + MOUSE-HOVER GLOW                   */}
         {/* ===================================================================== */}
         <section
           id="projects"
           data-scroll-reveal
           className={`border-t py-20 transition-colors duration-500 ${
-            darkMode ? 'border-[#1A3D31]' : 'border-[#D5C5AF]'
+            darkMode ? 'border-[#4A473F]/45' : 'border-[#CFC5B3]'
           }`}
         >
           <div
             className={`flex items-center gap-2 mb-3 ${
-              darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'
+              darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
             }`}
           >
             <Code2 size={20} />
@@ -1673,7 +2483,7 @@ export default function App() {
           </div>
           <h3
             className={`text-2xl font-bold sm:text-3xl mb-8 ${
-              darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
+              darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
             }`}
           >
             Featured Projects
@@ -1682,22 +2492,22 @@ export default function App() {
             {PORTFOLIO_DATA.projects.map((project) => (
               <div
                 key={project.title}
-                className={`thunder-hover ${cardSurface} group flex flex-col justify-between rounded-[26px] border p-6 transition-all duration-300 hover:-translate-y-1`}
+                className={`${cardSurface} group flex flex-col justify-between rounded-[26px] border p-6 transition-all duration-300 hover:-translate-y-1`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <h4
                       className={`text-lg font-bold transition ${
                         darkMode
-                          ? 'text-[#F5EFE6] group-hover:text-[#D8B4FE]'
-                          : 'text-[#0F2A22] group-hover:text-[#7E22CE]'
+                          ? 'text-[#F7F3EA] group-hover:text-[#FFFFFF]'
+                          : 'text-[#171714] group-hover:text-[#000000]'
                       }`}
                     >
                       {project.title}
                     </h4>
                     <div
                       className={`flex items-center gap-2 ${
-                        darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
+                        darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
                       }`}
                     >
                       <a
@@ -1706,8 +2516,8 @@ export default function App() {
                         rel="noreferrer"
                         className={`rounded-full p-1.5 transition ${
                           darkMode
-                            ? 'hover:bg-[#9333EA]/25 hover:text-[#F5EFE6]'
-                            : 'hover:bg-[#F3E8FF] hover:text-[#7E22CE]'
+                            ? 'hover:bg-[#E8DCCA]/20 hover:text-[#F7F3EA]'
+                            : 'hover:bg-[#E8DCCA] hover:text-[#171714]'
                         }`}
                         aria-label="GitHub Repository"
                       >
@@ -1719,8 +2529,8 @@ export default function App() {
                         rel="noreferrer"
                         className={`rounded-full p-1.5 transition ${
                           darkMode
-                            ? 'hover:bg-[#9333EA]/25 hover:text-[#F5EFE6]'
-                            : 'hover:bg-[#F3E8FF] hover:text-[#7E22CE]'
+                            ? 'hover:bg-[#E8DCCA]/20 hover:text-[#F7F3EA]'
+                            : 'hover:bg-[#E8DCCA] hover:text-[#171714]'
                         }`}
                         aria-label="Live Demo"
                       >
@@ -1730,7 +2540,7 @@ export default function App() {
                   </div>
                   <p
                     className={`text-sm leading-relaxed mb-6 ${
-                      darkMode ? 'text-[#E8DDCC]' : 'text-[#1E3A30]'
+                      darkMode ? 'text-[#E8DCCA]/85' : 'text-[#3B3932]'
                     }`}
                   >
                     {project.description}
@@ -1740,10 +2550,10 @@ export default function App() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className={`text-xs font-medium px-3 py-1 rounded-full ${
+                      className={`text-xs font-medium px-3 py-1 rounded-full border ${
                         darkMode
-                          ? 'bg-[#14372B] text-[#6EE7B7]'
-                          : 'bg-[#EFE5D6] text-[#14532D]'
+                          ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA]'
+                          : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714]'
                       }`}
                     >
                       {tag}
@@ -1756,29 +2566,29 @@ export default function App() {
         </section>
 
         {/* ===================================================================== */}
-        {/* CONTACT SECTION                                                       */}
+        {/* CONTACT SECTION — ALIGNED COLOR + MOUSE-HOVER GLOW                    */}
         {/* ===================================================================== */}
         <section
           id="contact"
           data-scroll-reveal
           className={`border-t py-20 transition-colors duration-500 ${
-            darkMode ? 'border-[#1A3D31]' : 'border-[#D5C5AF]'
+            darkMode ? 'border-[#4A473F]/45' : 'border-[#CFC5B3]'
           }`}
         >
           <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
             <div
-              className={`thunder-hover ${cardSurface} order-1 rounded-[32px] border p-6 text-center transition-all duration-500 sm:p-8 md:p-10 lg:order-2`}
+              className={`${cardSurface} order-1 rounded-[32px] border p-6 text-center transition-all duration-500 sm:p-8 md:p-10 lg:order-2`}
             >
               <h3
                 className={`text-2xl font-bold sm:text-3xl ${
-                  darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'
+                  darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
                 }`}
               >
                 Let’s connect and build together
               </h3>
               <p
                 className={`mx-auto mt-4 max-w-xl ${
-                  darkMode ? 'text-[#E8DDCC]' : 'text-[#1E3A30]'
+                  darkMode ? 'text-[#E8DCCA]/85' : 'text-[#3B3932]'
                 }`}
               >
                 Whether you have an internship opportunity, a project collaboration, or just want to connect, feel free to reach out!
@@ -1793,7 +2603,7 @@ export default function App() {
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="grid gap-1.5">
-                    <span className={`text-xs font-medium ${darkMode ? 'text-[#E8DDCC]' : 'text-[#234338]'}`}>
+                    <span className={`text-xs font-medium ${darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}`}>
                       Your name
                     </span>
                     <input
@@ -1803,14 +2613,14 @@ export default function App() {
                       required
                       className={`w-full min-w-0 rounded-xl border px-4 py-3 text-sm outline-none transition focus:ring-2 ${
                         darkMode
-                          ? 'border-[#2E5B4A] bg-[#071913] text-[#F5EFE6] placeholder:text-[#7A9A8E] focus:border-[#C084FC] focus:ring-[#C084FC]/25'
-                          : 'border-[#D5C5AF] bg-[#F5EDE1] text-[#0F2A22] placeholder:text-[#7B8B82] focus:border-[#7E22CE] focus:ring-[#7E22CE]/20'
+                          ? 'border-[#4A473F] bg-[#11110F] text-[#F7F3EA] placeholder:text-[#8C7E6A] focus:border-[#E8DCCA] focus:ring-[#E8DCCA]/25'
+                          : 'border-[#CFC5B3] bg-[#F3EEE3] text-[#171714] placeholder:text-[#8C7E6A] focus:border-[#171714] focus:ring-[#171714]/15'
                       }`}
                       placeholder="Your name"
                     />
                   </label>
                   <label className="grid gap-1.5">
-                    <span className={`text-xs font-medium ${darkMode ? 'text-[#E8DDCC]' : 'text-[#234338]'}`}>
+                    <span className={`text-xs font-medium ${darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}`}>
                       Your email
                     </span>
                     <input
@@ -1820,15 +2630,15 @@ export default function App() {
                       required
                       className={`w-full min-w-0 rounded-xl border px-4 py-3 text-sm outline-none transition focus:ring-2 ${
                         darkMode
-                          ? 'border-[#2E5B4A] bg-[#071913] text-[#F5EFE6] placeholder:text-[#7A9A8E] focus:border-[#C084FC] focus:ring-[#C084FC]/25'
-                          : 'border-[#D5C5AF] bg-[#F5EDE1] text-[#0F2A22] placeholder:text-[#7B8B82] focus:border-[#7E22CE] focus:ring-[#7E22CE]/20'
+                          ? 'border-[#4A473F] bg-[#11110F] text-[#F7F3EA] placeholder:text-[#8C7E6A] focus:border-[#E8DCCA] focus:ring-[#E8DCCA]/25'
+                          : 'border-[#CFC5B3] bg-[#F3EEE3] text-[#171714] placeholder:text-[#8C7E6A] focus:border-[#171714] focus:ring-[#171714]/15'
                       }`}
                       placeholder="you@example.com"
                     />
                   </label>
                 </div>
                 <label className="grid gap-1.5">
-                  <span className={`text-xs font-medium ${darkMode ? 'text-[#E8DDCC]' : 'text-[#234338]'}`}>
+                  <span className={`text-xs font-medium ${darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}`}>
                     Message
                   </span>
                   <textarea
@@ -1837,8 +2647,8 @@ export default function App() {
                     required
                     className={`w-full min-w-0 resize-y rounded-xl border px-4 py-3 text-sm outline-none transition focus:ring-2 ${
                       darkMode
-                        ? 'border-[#2E5B4A] bg-[#071913] text-[#F5EFE6] placeholder:text-[#7A9A8E] focus:border-[#C084FC] focus:ring-[#C084FC]/25'
-                        : 'border-[#D5C5AF] bg-[#F5EDE1] text-[#0F2A22] placeholder:text-[#7B8B82] focus:border-[#7E22CE] focus:ring-[#7E22CE]/20'
+                        ? 'border-[#4A473F] bg-[#11110F] text-[#F7F3EA] placeholder:text-[#8C7E6A] focus:border-[#E8DCCA] focus:ring-[#E8DCCA]/25'
+                        : 'border-[#CFC5B3] bg-[#F3EEE3] text-[#171714] placeholder:text-[#8C7E6A] focus:border-[#171714] focus:ring-[#171714]/15'
                     }`}
                     placeholder="Write your message..."
                   />
@@ -1847,10 +2657,10 @@ export default function App() {
                   <button
                     type="submit"
                     disabled={contactStatus === 'sending'}
-                    className={`thunder-hover inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition hover:-translate-y-0.5 ${
+                    className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-all duration-300 hover:-translate-y-0.5 ${
                       darkMode
-                        ? 'bg-[#F5EFE6] text-[#05130E] shadow-emerald-950/50 hover:bg-white'
-                        : 'bg-[#14532D] text-[#FAF6F0] shadow-[#0F2A22]/25 hover:bg-[#166534]'
+                        ? 'bg-[#F7F3EA] text-[#171714] shadow-black/50 hover:bg-white hover:shadow-[0_0_28px_rgba(247,243,234,0.4)]'
+                        : 'bg-[#171714] text-[#F7F3EA] shadow-black/20 hover:bg-[#2B2923] hover:shadow-[0_0_28px_rgba(23,23,20,0.3)]'
                     } disabled:cursor-wait disabled:opacity-60`}
                   >
                     <Mail size={17} />
@@ -1861,12 +2671,12 @@ export default function App() {
                     aria-live="polite"
                     className={`text-center text-xs ${
                       contactStatus === 'sent'
-                        ? 'text-emerald-400'
+                        ? 'text-emerald-500'
                         : contactStatus.startsWith('error:')
                         ? 'text-rose-400'
                         : darkMode
-                        ? 'text-[#D6CBB8]'
-                        : 'text-[#4B6359]'
+                        ? 'text-[#B5AA96]'
+                        : 'text-[#514D43]'
                     }`}
                   >
                     {contactStatus === 'sent'
@@ -1883,12 +2693,12 @@ export default function App() {
               <div className="mb-1 px-1 text-left">
                 <p
                   className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
-                    darkMode ? 'text-[#C084FC]' : 'text-[#7E22CE]'
+                    darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
                   }`}
                 >
                   Get in touch
                 </p>
-                <h4 className={`mt-1 text-lg font-semibold ${darkMode ? 'text-[#F5EFE6]' : 'text-[#0F2A22]'}`}>
+                <h4 className={`mt-1 text-lg font-semibold ${darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'}`}>
                   Chat with me
                 </h4>
               </div>
@@ -1900,17 +2710,15 @@ export default function App() {
                     href={contact.href}
                     target={contact.external ? '_blank' : undefined}
                     rel={contact.external ? 'noopener noreferrer' : undefined}
-                    className={`thunder-hover ${cardSurface} flex items-center gap-4 rounded-[22px] border p-4 text-left transition-all duration-300 hover:-translate-y-0.5 ${
-                      darkMode
-                        ? 'text-[#F5EFE6] hover:border-[#C084FC]'
-                        : 'text-[#0F2A22] hover:border-[#7E22CE]'
+                    className={`${cardSurface} group/contact flex items-center gap-4 rounded-[22px] border p-4 text-left transition-all duration-300 hover:-translate-y-0.5 ${
+                      darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
                     }`}
                   >
                     <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                         darkMode
-                          ? 'border-[#C084FC]/30 bg-[#9333EA]/20 text-[#D8B4FE]'
-                          : 'border-[#7E22CE]/20 bg-[#F3E8FF] text-[#7E22CE]'
+                          ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA] group-hover/contact:border-[#F7F3EA] group-hover/contact:text-[#FFFFFF]'
+                          : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714] group-hover/contact:border-[#171714]'
                       }`}
                     >
                       <ContactIcon size={19} />
@@ -1918,7 +2726,7 @@ export default function App() {
                     <span className="min-w-0">
                       <span
                         className={`block text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                          darkMode ? 'text-[#D6CBB8]' : 'text-[#4B6359]'
+                          darkMode ? 'text-[#B5AA96]' : 'text-[#514D43]'
                         }`}
                       >
                         {contact.label}
@@ -1927,7 +2735,9 @@ export default function App() {
                     </span>
                     <ArrowUpRight
                       size={15}
-                      className={`ml-auto shrink-0 ${darkMode ? 'text-[#6EE7B7]' : 'text-[#15803D]'}`}
+                      className={`ml-auto shrink-0 transition-transform duration-300 group-hover/contact:translate-x-0.5 group-hover/contact:-translate-y-0.5 ${
+                        darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'
+                      }`}
                     />
                   </a>
                 );
@@ -1941,28 +2751,33 @@ export default function App() {
       <footer
         className={`relative z-10 border-t py-8 text-center text-sm transition-colors duration-500 ${
           darkMode
-            ? 'border-[#1A3D31] text-[#D6CBB8]'
-            : 'border-[#D5C5AF] text-[#4B6359]'
+            ? 'border-[#4A473F]/45 text-[#B5AA96]'
+            : 'border-[#CFC5B3] text-[#514D43]'
         }`}
       >
         <p>© {new Date().getFullYear()} {PORTFOLIO_DATA.name}. Built with React, Vite & Tailwind CSS.</p>
       </footer>
 
-      {/* FULL-SCREEN LIGHTBOX VIEWER */}
+      {/* ===================================================================== */}
+      {/* FULL-SCREEN PHOTO ARCHIVE VIEWER (ALIGNED WARM OBSIDIAN PALETTE)      */}
+      {/* ===================================================================== */}
       {lightboxState.isOpen && activeLightboxPhoto && (
         <div
           onClick={closeLightbox}
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#04100C]/95 p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full-screen photo archive viewer"
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#0B0B0A]/98 p-4 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4"
+            className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3">
-              <span className="rounded-full border border-[#C084FC]/45 bg-[#0B221A] px-3 py-1 text-xs font-bold text-[#D8B4FE] tabular-nums">
+              <span className="rounded-full border border-[#4A473F] bg-[#171715] px-3.5 py-1 text-xs font-bold text-[#E8DCCA] tabular-nums">
                 {lightboxState.currentIndex + 1} / {lightboxState.photos.length}
               </span>
-              <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-[#E8DDCC]">
+              <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-[#E8DCCA]">
                 {lightboxState.title}
               </span>
             </div>
@@ -1970,43 +2785,54 @@ export default function App() {
             <button
               type="button"
               onClick={closeLightbox}
-              aria-label="Close gallery"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2E5B4A] bg-[#0B221A] text-[#F5EFE6] transition hover:border-[#C084FC] hover:bg-[#7E22CE]"
+              aria-label="Close full-screen image"
+              title="Close Viewer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#4A473F] bg-[#171715] px-3.5 py-2 text-xs font-bold text-[#F7F3EA] shadow-lg transition hover:border-[#F7F3EA] hover:bg-[#E8DCCA] hover:text-[#171714]"
             >
-              <X size={20} />
+              <span className="hidden sm:inline">Close</span>
+              <X size={18} />
             </button>
           </div>
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative mx-auto my-auto flex w-full max-w-5xl items-center justify-center gap-3 sm:gap-6"
+            className="relative mx-auto my-auto flex w-full max-w-6xl items-center justify-center gap-3 sm:gap-6"
           >
             <button
               type="button"
               onClick={prevPhoto}
               aria-label="Previous photo"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2E5B4A] bg-[#0B221A] text-[#F5EFE6] transition hover:border-[#C084FC] hover:bg-[#7E22CE]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#4A473F] bg-[#171715] text-[#F7F3EA] transition hover:border-[#F7F3EA] hover:bg-[#E8DCCA] hover:text-[#171714]"
             >
               <ChevronLeft size={22} />
             </button>
 
-            <div className="relative flex max-h-[70vh] w-full flex-col items-center overflow-hidden rounded-3xl border border-[#2E5B4A] bg-[#0B221A] shadow-2xl">
+            <div className="relative flex max-h-[76vh] w-full flex-col items-center overflow-hidden rounded-3xl border border-[#4A473F] bg-[#171715] shadow-2xl">
               <img
                 src={activeLightboxPhoto.src}
-                alt={activeLightboxPhoto.caption || 'Cebu photo'}
-                className="max-h-[62vh] w-full object-contain bg-[#04100C]"
+                alt={activeLightboxPhoto.title || activeLightboxPhoto.caption || 'Cebu photo'}
+                className="max-h-[65vh] w-full object-contain bg-[#0B0B0A]"
               />
 
-              {(activeLightboxPhoto.location || activeLightboxPhoto.caption) && (
-                <div className="w-full border-t border-[#254D3E] bg-[#0B221A] px-5 py-3.5 text-left">
-                  {activeLightboxPhoto.location && (
-                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6EE7B7]">
-                      <MapPin size={13} />
-                      <span>{activeLightboxPhoto.location}</span>
-                    </div>
-                  )}
+              {(activeLightboxPhoto.title ||
+                activeLightboxPhoto.location ||
+                activeLightboxPhoto.caption) && (
+                <div className="w-full border-t border-[#4A473F] bg-[#171715] px-5 py-3.5 text-left">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    {activeLightboxPhoto.title && (
+                      <h4 className="text-sm sm:text-base font-bold text-[#F7F3EA]">
+                        {activeLightboxPhoto.title}
+                      </h4>
+                    )}
+                    {activeLightboxPhoto.location && (
+                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C8BCA6]">
+                        <MapPin size={13} />
+                        <span>{activeLightboxPhoto.location}</span>
+                      </div>
+                    )}
+                  </div>
                   {activeLightboxPhoto.caption && (
-                    <p className="mt-1 text-xs sm:text-sm text-[#F5EFE6]">
+                    <p className="mt-1 text-xs sm:text-sm text-[#E8DCCA]/90">
                       {activeLightboxPhoto.caption}
                     </p>
                   )}
@@ -2018,7 +2844,7 @@ export default function App() {
               type="button"
               onClick={nextPhoto}
               aria-label="Next photo"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2E5B4A] bg-[#0B221A] text-[#F5EFE6] transition hover:border-[#C084FC] hover:bg-[#7E22CE]"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#4A473F] bg-[#171715] text-[#F7F3EA] transition hover:border-[#F7F3EA] hover:bg-[#E8DCCA] hover:text-[#171714]"
             >
               <ChevronRight size={22} />
             </button>
@@ -2039,8 +2865,8 @@ export default function App() {
                   }
                   className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
                     isActive
-                      ? 'scale-105 border-[#C084FC] shadow-[0_0_16px_rgba(192,132,252,0.75)]'
-                      : 'border-[#2E5B4A] opacity-55 hover:opacity-100'
+                      ? 'scale-105 border-[#F7F3EA] shadow-[0_0_16px_rgba(232,220,202,0.55)]'
+                      : 'border-[#4A473F] opacity-55 hover:opacity-100'
                   }`}
                 >
                   <img
