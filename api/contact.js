@@ -29,9 +29,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please provide a valid name, email, and message.' });
   }
 
-  const gmailUser = process.env.GMAIL_USER;
+  const gmailUser = process.env.GMAIL_USER?.trim() || 'avchristianadan01@gmail.com';
   const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '');
-  const contactEmail = process.env.CONTACT_TO_EMAIL;
+  const contactEmail = process.env.CONTACT_TO_EMAIL?.trim() || 'avchristianadan01@gmail.com';
 
   if (!gmailUser || !gmailAppPassword || !contactEmail) {
     return res.status(503).json({

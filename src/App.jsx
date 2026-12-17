@@ -21,7 +21,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Images,
-  QrCode,
   Sun,
   Moon,
   Folder,
@@ -204,40 +203,40 @@ const PORTFOLIO_DATA = {
       ],
       highlightPhotos: [
         {
-          src: '/cebu/cebu-1.jpg',
-          title: 'Cebu Highlight 01',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+          src: '/cebu/cebu-11.jpg',
+          title: 'MARIOSOFT SOLUTIONS, INC.',
+          location: 'S. Osmena Street, Lapu-Lapu City',
+          caption: 'BSIT Educational Tour & Industry Immersion company visit.',
         },
         {
-          src: '/cebu/cebu-2.jpg',
-          title: 'Cebu Highlight 02',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+          src: '/cebu/cebu-13.jpg',
+          title: 'CUBEWORKS TECHNOLOGY CONSULTING AND SOLUTIONS, INC.',
+          location: "Door 7, Ellen's Building, 0775 Jasmin Street, Cebu City",
+          caption: 'BSIT Educational Tour & Industry Immersion company visit.',
         },
         {
-          src: '/cebu/cebu-3.jpg',
-          title: 'Cebu Highlight 03',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+          src: '/cebu/cebu-14.jpg',
+          title: 'RIVAN IT CEBU',
+          location: 'V Rama Avenue, Cebu City',
+          caption: 'BSIT Educational Tour & Industry Immersion company visit.',
         },
         {
-          src: '/cebu/cebu-4.jpg',
-          title: 'Cebu Highlight 04',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+          src: '/cebu/cebu-15.jpg',
+          title: 'MATA TECHNOLOGIES, INC.',
+          location: 'General Maxilom Avenue, Cebu City',
+          caption: 'BSIT Educational Tour & Industry Immersion company visit.',
         },
         {
-          src: '/cebu/cebu-5.jpg',
-          title: 'Cebu Highlight 05',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+          src: '/cebu/cebu-16.jpg',
+          title: 'SANSAN GLOBAL DEVELOPMENT CENTER, INC.',
+          location: 'Archbishop Reyes Avenue, Lahug, Cebu City',
+          caption: 'BSIT Educational Tour & Industry Immersion company visit.',
         },
         {
-          src: '/cebu/cebu-6.jpg',
-          title: 'Cebu Highlight 06',
-          location: 'Cebu City, Philippines',
-          caption: 'BSIT Educational Tour & Industry Immersion highlight.',
+          src: '/cebu/cebu-19.jpg',
+          title: 'PAGASA VISAYAS PLANETARIUM',
+          location: 'Mactan Airport Road, Lapu-Lapu City',
+          caption: 'BSIT Educational Tour & Industry Immersion company visit.',
         },
       ],
     },
@@ -312,8 +311,8 @@ const PORTFOLIO_DATA = {
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // Always starts in Light Mode (matching the Light Mode loading screen)
-  const [darkMode, setDarkMode] = useState(false);
+  // Portfolio starts in Dark Mode
+  const [darkMode, setDarkMode] = useState(true);
   const [activeNav, setActiveNav] = useState('#');
   const [navPulse, setNavPulse] = useState(null);
   const [navIndicator, setNavIndicator] = useState({ left: 0, width: 0 });
@@ -893,11 +892,11 @@ export default function App() {
       `}</style>
 
       {/* ===================================================================== */}
-      {/* 3-SECOND LIGHT-MODE "HELLO" PRELOADER + CURTAIN LIFT EXIT TRANSITION  */}
+      {/* 3-SECOND DARK-MODE "HELLO" PRELOADER + CURTAIN LIFT EXIT TRANSITION  */}
       {/* ===================================================================== */}
       {isLoading && (
         <div
-          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F3EEE3] text-[#171714] select-none transition-all duration-[520ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0B0A] text-[#F7F3EA] select-none transition-all duration-[520ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
             isExitingLoader
               ? '-translate-y-full rounded-b-[48px] shadow-[0_24px_60px_rgba(23,23,20,0.16)] pointer-events-none'
               : 'translate-y-0 rounded-b-none'
@@ -909,7 +908,7 @@ export default function App() {
             className="pointer-events-none absolute h-[26rem] w-[26rem] rounded-full blur-3xl"
             style={{
               background:
-                'radial-gradient(circle, rgba(216,205,184,0.65) 0%, rgba(250,247,241,0.2) 55%, transparent 75%)',
+                'radial-gradient(circle, rgba(232,220,202,0.14) 0%, rgba(255,255,255,0.06) 55%, transparent 75%)',
             }}
           />
 
@@ -922,7 +921,7 @@ export default function App() {
             <h1
               key={activeHelloWord}
               style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-              className="animate-hello-word text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight text-[#171714]"
+              className="animate-hello-word text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight text-[#F7F3EA]"
             >
               {activeHelloWord}
             </h1>
@@ -935,14 +934,14 @@ export default function App() {
             }`}
           >
             <div className="mb-2 flex items-center justify-end">
-              <span className="tabular-nums text-xs font-bold tracking-[0.18em] text-[#171714]">
+              <span className="tabular-nums text-xs font-bold tracking-[0.18em] text-[#E8DCCA]">
                 {loadingProgress}%
               </span>
             </div>
-            <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#DFD6C5]">
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#4A473F]">
               <div
                 style={{ width: `${loadingProgress}%` }}
-                className="h-full rounded-full bg-[#171714] transition-[width] duration-50 ease-out"
+                className="h-full rounded-full bg-[#F7F3EA] transition-[width] duration-50 ease-out"
               />
             </div>
           </div>
@@ -1559,26 +1558,6 @@ export default function App() {
                     : '-translate-x-36 opacity-0 pointer-events-none'
                 }`}
               >
-                {/* Lanyard Strap & Metal Clasp Above Card */}
-                <div className="flex flex-col items-center">
-                  <div
-                    aria-hidden="true"
-                    className={`h-10 w-[3px] ${
-                      darkMode
-                        ? 'bg-gradient-to-b from-transparent via-[#8C7E6A] to-[#E8DCCA]'
-                        : 'bg-gradient-to-b from-transparent via-[#A69B88] to-[#514D43]'
-                    }`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className={`-mb-1.5 z-10 h-3 w-5 rounded-t-md border ${
-                      darkMode
-                        ? 'border-[#8C7E6A] bg-[#24231F]'
-                        : 'border-[#8C7E6A] bg-[#D8CDB8]'
-                    }`}
-                  />
-                </div>
-
                 {/* Ambient Glow While Scanning or Hovered */}
                 <div
                   className={`pointer-events-none absolute -inset-2 top-10 rounded-[30px] blur-xl transition-opacity duration-700 ${
@@ -1598,18 +1577,6 @@ export default function App() {
                       : 'border-[#CFC5B3] bg-[#FAF7F1] text-[#171714] shadow-[0_24px_55px_rgba(23,23,20,0.16)] group-hover/idcard:border-[#6F685C]/70 group-hover/idcard:shadow-[0_0_36px_rgba(184,166,134,0.42)]'
                   }`}
                 >
-                  {/* Lanyard Punch Hole */}
-                  <div className="mb-3 flex justify-center">
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-11 rounded-full border ${
-                        darkMode
-                          ? 'border-[#4A473F] bg-[#0B0B0A]'
-                          : 'border-[#CFC5B3] bg-[#E8DCCA]'
-                      }`}
-                    />
-                  </div>
-
                   {/* Top Badge Header: CHRISTIAN */}
                   <div className="mb-2.5 flex items-center justify-between px-0.5">
                     <span
@@ -1663,8 +1630,8 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Card Name & QR Code Row */}
-                  <div className="mt-3.5 flex items-center justify-between gap-2 px-0.5">
+                  {/* Card Name */}
+                  <div className="mt-3.5 px-0.5">
                     <div className="text-left">
                       <h4
                         className={`text-xl font-extrabold leading-none tracking-tight ${
@@ -1680,16 +1647,6 @@ export default function App() {
                       >
                         BSIT Developer
                       </p>
-                    </div>
-
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
-                        darkMode
-                          ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA]'
-                          : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714]'
-                      }`}
-                    >
-                      <QrCode size={24} strokeWidth={1.75} />
                     </div>
                   </div>
 
@@ -1952,56 +1909,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Experience Summary Card */}
-          <div
-            className={`${cardSurface} mb-10 rounded-[26px] border p-6 sm:p-7 transition-all duration-300`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h4
-                className={`text-lg sm:text-xl font-bold ${
-                  darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
-                }`}
-              >
-                {primaryExperience.role}
-              </h4>
-              <span
-                className={`rounded-full border px-3.5 py-1 text-xs font-semibold ${
-                  darkMode
-                    ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA]'
-                    : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714]'
-                }`}
-              >
-                {primaryExperience.period}
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3">
-              <p
-                className={`text-sm font-semibold ${
-                  darkMode ? 'text-[#E8DCCA]' : 'text-[#3B3932]'
-                }`}
-              >
-                {primaryExperience.organization}
-              </p>
-              <span
-                className={`inline-flex items-center gap-1 text-xs ${
-                  darkMode ? 'text-[#B5AA96]' : 'text-[#514D43]'
-                }`}
-              >
-                <MapPin size={13} />
-                {primaryExperience.location}
-              </span>
-            </div>
-
-            <p
-              className={`text-sm sm:text-base leading-relaxed ${
-                darkMode ? 'text-[#E8DCCA]/90' : 'text-[#3B3932]'
-              }`}
-            >
-              {primaryExperience.description}
-            </p>
-          </div>
-
           {/* INTERACTIVE PHOTO FOLDER: CEBU-7.JPG TO CEBU-20.JPG (NUMBERED 01–14) */}
           <div
             className={`${cardSurface} rounded-[30px] border p-6 sm:p-8 transition-all duration-300`}
@@ -2188,22 +2095,13 @@ export default function App() {
             </div>
 
             {/* EXPANDED FOLDER CONTENTS: CEBU-7 TO CEBU-20 GRID (DISPLAYED AS #01 TO #14) */}
-            {isCebuFolderOpen && (
-              <div
-                className={`mt-7 border-t pt-6 ${
-                  darkMode ? 'border-[#4A473F]/60' : 'border-[#CFC5B3]'
-                }`}
-              >
-                <div className="mb-4 flex items-center justify-between">
-                  <span
-                    className={`text-xs font-bold uppercase tracking-widest ${
-                      darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
-                    }`}
-                  >
-                    Folder Contents • 01 to 14 ({museumPhotos.length} items)
-                  </span>
-                </div>
-
+            <div
+              aria-hidden={!isCebuFolderOpen}
+              className={`cebu-folder-content ${isCebuFolderOpen ? 'cebu-folder-open' : 'cebu-folder-closed'} mt-7 border-t ${
+                darkMode ? 'border-[#4A473F]/60' : 'border-[#CFC5B3]'
+              }`}
+            >
+              <div className="pt-6">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                   {museumPhotos.map((photo, idx) => {
                     const imgKey = `folder-cebu-${idx + 1}`;
@@ -2221,7 +2119,13 @@ export default function App() {
                             'Cebu Tour Archive Folder (01–14)'
                           )
                         }
-                        className={`group/item relative flex flex-col overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:-translate-y-1 ${
+                        style={{
+                          animationDelay: isCebuFolderOpen
+                            ? `${idx * 65}ms`
+                            : `${(museumPhotos.length - 1 - idx) * 45}ms`,
+                          '--cebu-photo-stagger': isCebuFolderOpen ? idx : museumPhotos.length - 1 - idx,
+                        }}
+                        className={`cebu-folder-photo ${isCebuFolderOpen ? 'cebu-folder-photo-open' : 'cebu-folder-photo-close'} group/item relative flex flex-col overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:-translate-y-1 ${
                           darkMode
                             ? 'border-[#4A473F] bg-[#11110F] hover:border-[#F7F3EA] hover:shadow-[0_0_26px_rgba(232,220,202,0.28)]'
                             : 'border-[#CFC5B3] bg-[#F3EEE3] hover:border-[#171714] hover:shadow-[0_0_26px_rgba(184,166,134,0.42)]'
@@ -2242,37 +2146,18 @@ export default function App() {
                           ) : (
                             <div className="flex h-full w-full flex-col items-center justify-center p-2 text-center text-[#E8DCCA]">
                               <Camera size={18} className="mb-1 text-[#C8BCA6]" />
-                              <span className="text-[10px] font-semibold">Photo {displayNumber}</span>
                             </div>
                           )}
-
                           <span className="absolute top-2 left-2 rounded-full bg-[#0B0B0A]/85 px-2 py-0.5 text-[10px] font-bold text-[#F7F3EA] tabular-nums">
                             #{displayNumber}
                           </span>
-                        </div>
-
-                        <div className="p-2.5">
-                          <p
-                            className={`truncate text-[11px] font-bold ${
-                              darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
-                            }`}
-                          >
-                            Archive {displayNumber}
-                          </p>
-                          <p
-                            className={`truncate text-[10px] ${
-                              darkMode ? 'text-[#B5AA96]' : 'text-[#514D43]'
-                            }`}
-                          >
-                            {photo.location}
-                          </p>
                         </div>
                       </button>
                     );
                   })}
                 </div>
               </div>
-            )}
+            </div>
           </div>
 
           {/* CEBU HIGHLIGHTS GRID (PHOTOS 1 TO 6) */}
@@ -2296,11 +2181,11 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => openLightbox(highlightPhotos, 0, 'Cebu Highlights (01–06)')}
+                onClick={() => openLightbox(highlightPhotos, 0, 'Cebu Company Highlights')}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
                   darkMode
-                    ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA] hover:border-[#F7F3EA] hover:bg-[#E8DCCA] hover:text-[#171714] hover:shadow-[0_0_24px_rgba(232,220,202,0.32)]'
-                    : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714] hover:border-[#171714] hover:bg-[#171714] hover:text-[#F7F3EA] hover:shadow-[0_0_24px_rgba(23,23,20,0.25)]'
+                    ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA] hover:border-[#F7F3EA] hover:bg-[#E8DCCA] hover:text-[#171714]'
+                    : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714] hover:border-[#171714] hover:bg-[#171714] hover:text-[#F7F3EA]'
                 }`}
               >
                 <Images size={14} />
@@ -2308,55 +2193,90 @@ export default function App() {
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 overflow-hidden rounded-2xl">
+            <div className="grid grid-cols-3 gap-1.5 overflow-hidden rounded-2xl sm:gap-2.5">
               {highlightPhotos.map((photo, photoIdx) => {
                 const imgKey = `highlight-${photoIdx}`;
                 const hasError = failedImages[imgKey];
 
                 return (
-                  <button
+                  <article
                     key={photo.src + photoIdx}
-                    type="button"
-                    onClick={() => openLightbox(highlightPhotos, photoIdx, 'Cebu Highlights (01–06)')}
-                    aria-label={`Open Cebu Highlight ${photoIdx + 1}`}
-                    className={`group/ig relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-transparent transition-all duration-300 focus:outline-none ${
+                    className={`${
                       darkMode
-                        ? 'bg-[#11110F] hover:border-[#F7F3EA]/70 hover:shadow-[0_0_26px_rgba(232,220,202,0.32)]'
-                        : 'bg-[#E8DCCA] hover:border-[#171714]/60 hover:shadow-[0_0_26px_rgba(184,166,134,0.45)]'
+                        ? 'text-[#F7F3EA]'
+                        : 'text-[#171714]'
                     }`}
                   >
-                    {!hasError ? (
-                      <img
-                        src={photo.src}
-                        alt={photo.title || `Cebu Highlight ${photoIdx + 1}`}
-                        loading="lazy"
-                        decoding="async"
-                        onError={() =>
-                          setFailedImages((prev) => ({ ...prev, [imgKey]: true }))
-                        }
-                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/ig:scale-105"
-                      />
-                    ) : (
-                      <div
-                        className={`flex h-full w-full flex-col items-center justify-center p-2 text-center ${
-                          darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
-                        }`}
-                      >
-                        <Camera size={20} className="mb-1.5 opacity-80" />
-                        <span className="text-[10px] font-medium tracking-wide opacity-80">
-                          {photo.src}
-                        </span>
+                    <button
+                      type="button"
+                      onClick={() => openLightbox(highlightPhotos, photoIdx, 'Cebu Company Highlights')}
+                      aria-label={`Open ${photo.title}`}
+                      className={`group/ig relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-transparent transition-all duration-300 focus:outline-none ${
+                        darkMode
+                          ? 'bg-[#11110F] hover:border-[#F7F3EA]/70 hover:shadow-[0_0_26px_rgba(232,220,202,0.32)]'
+                          : 'bg-[#E8DCCA] hover:border-[#171714]/60 hover:shadow-[0_0_26px_rgba(184,166,134,0.45)]'
+                      }`}
+                    >
+                      {!hasError ? (
+                        <img
+                          src={photo.src}
+                          alt={photo.title}
+                          loading="lazy"
+                          decoding="async"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [imgKey]: true }))
+                          }
+                          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/ig:scale-105"
+                        />
+                      ) : (
+                        <div className={`flex h-full w-full flex-col items-center justify-center p-2 text-center ${darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'}`}>
+                          <Camera size={20} className="mb-1.5 opacity-80" />
+                          <span className="text-[10px] font-medium tracking-wide opacity-80">{photo.src}</span>
+                        </div>
+                      )}
+                      <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-200 group-hover/ig:bg-black/20" />
+                      <div className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
+                        <IgCarouselBadge />
                       </div>
-                    )}
-
-                    <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-200 group-hover/ig:bg-black/20" />
-
-                    <div className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
-                      <IgCarouselBadge />
+                    </button>
+                    <div className="mt-3 min-h-[68px] px-0.5 text-left">
+                      <h5 className="text-xs font-extrabold leading-snug sm:text-sm">{photo.title}</h5>
+                      <p className={`mt-1 flex items-start gap-1 text-[10px] leading-relaxed sm:text-xs ${darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'}`}>
+                        <MapPin size={12} className="mt-0.5 shrink-0" />
+                        <span>{photo.location}</span>
+                      </p>
                     </div>
-                  </button>
+                  </article>
                 );
               })}
+            </div>
+          </div>
+
+          <div
+            className={`${cardSurface} mt-10 rounded-[30px] border p-6 sm:p-8 transition-all duration-300`}
+          >
+            <div>
+              <div className="mb-4 flex items-center gap-2.5">
+                <GraduationCap size={18} className={darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'} />
+                <h4 className="text-base font-extrabold tracking-tight sm:text-lg">Certification</h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => openLightbox([{ src: '/cebu-certificate.png', title: 'Certificate of Completion', location: 'Cebu City, Philippines', caption: 'Educational Tour in Cebu — November 25–27, 2026.' }], 0, 'Certification')}
+                aria-label="Open Cebu certificate"
+                className={`group/certificate block w-full overflow-hidden rounded-2xl border p-2 text-left transition-all duration-300 hover:-translate-y-1 ${
+                  darkMode
+                    ? 'border-[#4A473F] bg-[#11110F] hover:border-[#F7F3EA]/70'
+                    : 'border-[#CFC5B3] bg-[#EEE6D7] hover:border-[#171714]/60'
+                }`}
+              >
+                <img
+                  src="/cebu-certificate.png"
+                  alt="Certificate of Completion for the Educational Tour in Cebu"
+                  className="max-h-[520px] w-full rounded-xl object-contain"
+                  loading="lazy"
+                />
+              </button>
             </div>
           </div>
         </section>
@@ -2575,16 +2495,18 @@ export default function App() {
             darkMode ? 'border-[#4A473F]/45' : 'border-[#CFC5B3]'
           }`}
         >
-          <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+          <div className="mx-auto max-w-5xl">
             <div
-              className={`${cardSurface} order-1 rounded-[32px] border p-6 text-center transition-all duration-500 sm:p-8 md:p-10 lg:order-2`}
+              className={`${cardSurface} rounded-[32px] border p-6 text-center transition-all duration-500 sm:p-8 md:p-10`}
             >
               <h3
                 className={`text-2xl font-bold sm:text-3xl ${
                   darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
                 }`}
               >
-                Let’s connect and build together
+                Have a project in mind?
+                <br />
+                Let’s talk
               </h3>
               <p
                 className={`mx-auto mt-4 max-w-xl ${
@@ -2689,19 +2611,19 @@ export default function App() {
               </form>
             </div>
 
-            <aside className="order-2 flex flex-col gap-3 lg:order-1">
-              <div className="mb-1 px-1 text-left">
-                <p
-                  className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
-                    darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
-                  }`}
-                >
-                  Get in touch
-                </p>
-                <h4 className={`mt-1 text-lg font-semibold ${darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'}`}>
-                  Chat with me
-                </h4>
-              </div>
+            <div className="mt-8 px-1">
+              <p
+                className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
+                  darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
+                }`}
+              >
+                Get in touch
+              </p>
+              <h4 className={`mt-1 text-lg font-semibold ${darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'}`}>
+                Chat with me
+              </h4>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {contactLinks.map((contact) => {
                 const ContactIcon = contact.icon;
                 return (
@@ -2717,7 +2639,7 @@ export default function App() {
                     <span
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                         darkMode
-                          ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA] group-hover/contact:border-[#F7F3EA] group-hover/contact:text-[#FFFFFF]'
+                          ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA] group-hover/contact:border-[#F7F3EA] group-hover/contact:text-white'
                           : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714] group-hover/contact:border-[#171714]'
                       }`}
                     >
@@ -2742,7 +2664,7 @@ export default function App() {
                   </a>
                 );
               })}
-            </aside>
+            </div>
           </div>
         </section>
       </main>
@@ -2778,7 +2700,7 @@ export default function App() {
                 {lightboxState.currentIndex + 1} / {lightboxState.photos.length}
               </span>
               <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-[#E8DCCA]">
-                {lightboxState.title}
+                {lightboxState.title.includes('Folder') ? `Photo ${String(lightboxState.currentIndex + 1).padStart(2, '0')}` : lightboxState.title}
               </span>
             </div>
 
@@ -2814,29 +2736,37 @@ export default function App() {
                 className="max-h-[65vh] w-full object-contain bg-[#0B0B0A]"
               />
 
-              {(activeLightboxPhoto.title ||
-                activeLightboxPhoto.location ||
-                activeLightboxPhoto.caption) && (
-                <div className="w-full border-t border-[#4A473F] bg-[#171715] px-5 py-3.5 text-left">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    {activeLightboxPhoto.title && (
-                      <h4 className="text-sm sm:text-base font-bold text-[#F7F3EA]">
-                        {activeLightboxPhoto.title}
-                      </h4>
-                    )}
-                    {activeLightboxPhoto.location && (
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C8BCA6]">
-                        <MapPin size={13} />
-                        <span>{activeLightboxPhoto.location}</span>
-                      </div>
+              {lightboxState.title.includes('Folder') ? (
+                <div className="w-full border-t border-[#4A473F] bg-[#171715] px-5 py-3 text-center">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E8DCCA]">
+                    Photo {String(lightboxState.currentIndex + 1).padStart(2, '0')}
+                  </p>
+                </div>
+              ) : (
+                (activeLightboxPhoto.title ||
+                  activeLightboxPhoto.location ||
+                  activeLightboxPhoto.caption) && (
+                  <div className="w-full border-t border-[#4A473F] bg-[#171715] px-5 py-3.5 text-left">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      {activeLightboxPhoto.title && (
+                        <h4 className="text-sm sm:text-base font-bold text-[#F7F3EA]">
+                          {activeLightboxPhoto.title}
+                        </h4>
+                      )}
+                      {activeLightboxPhoto.location && (
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C8BCA6]">
+                          <MapPin size={13} />
+                          <span>{activeLightboxPhoto.location}</span>
+                        </div>
+                      )}
+                    </div>
+                    {activeLightboxPhoto.caption && (
+                      <p className="mt-1 text-xs sm:text-sm text-[#E8DCCA]/90">
+                        {activeLightboxPhoto.caption}
+                      </p>
                     )}
                   </div>
-                  {activeLightboxPhoto.caption && (
-                    <p className="mt-1 text-xs sm:text-sm text-[#E8DCCA]/90">
-                      {activeLightboxPhoto.caption}
-                    </p>
-                  )}
-                </div>
+                )
               )}
             </div>
 
