@@ -2,7 +2,6 @@ import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from
 import cebuCertificateImage from './assets/cebu-certificate.png';
 import {
   Mail,
-  ExternalLink,
   Code2,
   UserRound,
   Layers,
@@ -16,7 +15,6 @@ import {
   Camera,
   ChevronLeft,
   ChevronRight,
-  Images,
   Sun,
   Moon,
   Folder,
@@ -48,7 +46,6 @@ function InstagramIcon({ size = 18 }) {
   );
 }
 
-// Starts with "Hello" first, followed by Italy, Japan, France, and China
 const HELLO_WORDS = ['Hello', 'Ciao', 'こんにちは', 'Bonjour', '你好'];
 
 const PORTFOLIO_DATA = {
@@ -253,7 +250,6 @@ const PORTFOLIO_DATA = {
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // Portfolio starts in Dark Mode
   const [darkMode, setDarkMode] = useState(true);
   const [activeNav, setActiveNav] = useState('#');
   const [navPulse, setNavPulse] = useState(null);
@@ -265,11 +261,8 @@ export default function App() {
   const navScrollLockRef = useRef(false);
   const navScrollUnlockTimeoutRef = useRef(null);
 
-  // Cebu Folder Open/Close State (cebu-7 to cebu-20, numbered 01 to 14)
-  const [isCebuFolderOpen, setIsCebuFolderOpen] = useState(false);
   const [isMomentsFolderOpen, setIsMomentsFolderOpen] = useState(false);
 
-  // Full-Screen Lightbox Gallery State
   const [lightboxState, setLightboxState] = useState({
     isOpen: false,
     photos: [],
@@ -325,21 +318,17 @@ export default function App() {
     };
   }, []);
 
-  // Multilingual "Hello" Preloader States (~3 seconds total)
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [isExitingLoader, setIsExitingLoader] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Hero entrance & typewriter
   const [heroVisible, setHeroVisible] = useState(false);
   const [typedTagline, setTypedTagline] = useState('');
 
-  // Unified Warm Cream / Matte Obsidian Surface with Mouse-Hover Glow across ALL sections
   const cardSurface = darkMode
     ? 'border-[#4A473F] bg-[#171715] shadow-[0_18px_42px_rgba(0,0,0,0.65)] hover:border-[#F7F3EA]/75 hover:bg-[#211F1B] hover:shadow-[0_0_38px_rgba(232,220,202,0.28)]'
     : 'border-[#CFC5B3] bg-[#FAF7F1] shadow-[0_16px_38px_rgba(31,27,20,0.08)] hover:border-[#6F685C]/70 hover:bg-[#F5EFE2] hover:shadow-[0_0_36px_rgba(184,166,134,0.42)]';
 
-  // Lightbox Controls
   const openLightbox = (photos, index, title) => {
     setLightboxState({
       isOpen: true,
@@ -462,7 +451,6 @@ export default function App() {
     return () => clearTimeout(startDelay);
   }, [heroVisible]);
 
-  // 3-Second Multilingual "Hello" Preloader (Hello -> Ciao -> こんにちは -> Bonjour -> 你好)
   useEffect(() => {
     const countDuration = 1450;
     const exitDuration = 520;
@@ -1398,257 +1386,6 @@ export default function App() {
               >
                 A Cebu educational tour and industry immersion that gave me firsthand experience of professional IT environments, inspired new perspectives, and strengthened my interest in technology and innovation.
               </p>
-            </div>
-          </div>
-
-          {/* INTERACTIVE PHOTO FOLDER: CEBU-7.JPG TO CEBU-20.JPG (NUMBERED 01–14) */}
-          <div
-            className="hidden"
-          >
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              {/* Left: Interactive 3D Stacked Folder Graphic */}
-              <div className="flex flex-col items-center sm:flex-row sm:items-center gap-6">
-                <button
-                  type="button"
-                  onClick={() => setIsCebuFolderOpen((prev) => !prev)}
-                  aria-expanded={isCebuFolderOpen}
-                  aria-label="Toggle Cebu Tour Folder (01 to 14)"
-                  className="group/folder relative flex h-40 w-52 shrink-0 cursor-pointer flex-col justify-end focus:outline-none"
-                >
-                  {/* Folder Back Tab */}
-                  <div
-                    className={`absolute top-2 left-0 h-8 w-24 rounded-t-2xl border-t border-x transition-colors duration-300 ${
-                      darkMode
-                        ? 'border-[#5C574B] bg-[#26241F] group-hover/folder:border-[#E8DCCA]/70'
-                        : 'border-[#BDB29F] bg-[#E5DBC8] group-hover/folder:border-[#514D43]'
-                    }`}
-                  />
-
-                  {/* Folder Back Plate */}
-                  <div
-                    className={`absolute inset-x-0 top-6 bottom-0 rounded-2xl border transition-colors duration-300 ${
-                      darkMode
-                        ? 'border-[#5C574B] bg-[#1F1D19] group-hover/folder:border-[#E8DCCA]/70'
-                        : 'border-[#BDB29F] bg-[#EFE7D8] group-hover/folder:border-[#514D43]'
-                    }`}
-                  />
-
-                  {/* Peeking Stacked Photos Inside Folder (cebu-7, cebu-8, cebu-9) */}
-                  <div className="pointer-events-none absolute inset-x-3 top-3 bottom-4">
-                    {[
-                      {
-                        photo: museumPhotos[2],
-                        rotate: '-rotate-6 -translate-x-2',
-                        hoverRotate: 'group-hover/folder:-rotate-12 group-hover/folder:-translate-y-3',
-                      },
-                      {
-                        photo: museumPhotos[1],
-                        rotate: 'rotate-6 translate-x-2',
-                        hoverRotate: 'group-hover/folder:rotate-12 group-hover/folder:-translate-y-3.5',
-                      },
-                      {
-                        photo: museumPhotos[0],
-                        rotate: 'rotate-0',
-                        hoverRotate: 'group-hover/folder:-translate-y-4 group-hover/folder:scale-105',
-                      },
-                    ].map((stack, sIdx) => (
-                      <div
-                        key={stack.photo.src}
-                        className={`absolute inset-x-2 top-0 h-24 overflow-hidden rounded-xl border-2 shadow-md transition-all duration-300 ${
-                          stack.rotate
-                        } ${stack.hoverRotate} ${
-                          isCebuFolderOpen ? '-translate-y-4' : ''
-                        } ${
-                          darkMode
-                            ? 'border-[#E8DCCA]/80 bg-[#11110F]'
-                            : 'border-[#FAF7F1] bg-[#E8DCCA]'
-                        }`}
-                      >
-                        <img
-                          src={stack.photo.src}
-                          alt={stack.photo.title}
-                          className="h-full w-full object-cover"
-                        />
-                        {sIdx === 2 && (
-                          <span className="absolute top-1.5 right-1.5 rounded-full bg-[#0B0B0A]/85 px-2 py-0.5 text-[9px] font-bold text-[#F7F3EA]">
-                            01–14
-                          </span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Folder Front Flap */}
-                  <div
-                    className={`relative z-10 flex h-24 w-full flex-col justify-between rounded-2xl border p-3.5 text-left shadow-xl transition-all duration-300 group-hover/folder:translate-y-0.5 ${
-                      darkMode
-                        ? 'border-[#6C6658] bg-gradient-to-br from-[#282620] via-[#1C1B17] to-[#121210] text-[#F7F3EA] group-hover/folder:border-[#F7F3EA] group-hover/folder:shadow-[0_0_28px_rgba(232,220,202,0.3)]'
-                        : 'border-[#B8AD99] bg-gradient-to-br from-[#FAF7F1] via-[#F2EBDC] to-[#E6DEC8] text-[#171714] group-hover/folder:border-[#171714] group-hover/folder:shadow-[0_0_28px_rgba(184,166,134,0.45)]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      {isCebuFolderOpen ? (
-                        <FolderOpen
-                          size={20}
-                          className={darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}
-                        />
-                      ) : (
-                        <Folder
-                          size={20}
-                          className={darkMode ? 'text-[#E8DCCA]' : 'text-[#171714]'}
-                        />
-                      )}
-                      <span
-                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold tabular-nums ${
-                          darkMode
-                            ? 'border-[#4A473F] bg-[#171715] text-[#E8DCCA]'
-                            : 'border-[#CFC5B3] bg-[#FAF7F1] text-[#171714]'
-                        }`}
-                      >
-                        {museumPhotos.length} Photos
-                      </span>
-                    </div>
-
-                    <div>
-                      <p className="text-xs font-extrabold tracking-tight">
-                        Cebu_Tour_Archive
-                      </p>
-                      <p
-                        className={`text-[10px] font-medium ${
-                          darkMode ? 'text-[#C8BCA6]' : 'text-[#514D43]'
-                        }`}
-                      >
-                        
-                      </p>
-                    </div>
-                  </div>
-                </button>
-
-                {/* Folder Details */}
-                <div className="text-center sm:text-left">
-                  <div
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
-                      darkMode
-                        ? 'border-[#4A473F] bg-[#24231F] text-[#E8DCCA]'
-                        : 'border-[#CFC5B3] bg-[#EEE6D7] text-[#171714]'
-                    }`}
-                  >
-                    <Images size={13} />
-                    <span>Photo Folder Archive</span>
-                  </div>
-                  <h4
-                    className={`mt-2.5 text-lg sm:text-xl font-extrabold tracking-tight ${
-                      darkMode ? 'text-[#F7F3EA]' : 'text-[#171714]'
-                    }`}
-                  >
-                    Cebu Immersion Photo Folder 
-                  </h4>
-                  <p
-                    className={`mt-1.5 max-w-md text-xs sm:text-sm leading-relaxed ${
-                      darkMode ? 'text-[#E8DCCA]/85' : 'text-[#4A473F]'
-                    }`}
-                  >
-                    All 14 documented snapshots from <code className="font-semibold">cebu</code> to{' '}
-                    <code className="font-semibold"></code> Click the folder to expand all photos or launch the slideshow.
-                  </p>
-                </div>
-              </div>
-
-              {/* Right: Action Buttons with Glow */}
-              <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-end">
-                <button
-                  type="button"
-                  onClick={() => setIsCebuFolderOpen((prev) => !prev)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-bold transition-all duration-300 hover:-translate-y-0.5 ${
-                    darkMode
-                      ? 'border-[#E8DCCA]/45 bg-[#24231F] text-[#F7F3EA] hover:border-[#F7F3EA] hover:bg-[#E8DCCA] hover:text-[#171714] hover:shadow-[0_0_24px_rgba(232,220,202,0.35)]'
-                      : 'border-[#514D43]/40 bg-[#EEE6D7] text-[#171714] hover:border-[#171714] hover:bg-[#171714] hover:text-[#F7F3EA] hover:shadow-[0_0_24px_rgba(23,23,20,0.25)]'
-                  }`}
-                >
-                  {isCebuFolderOpen ? <FolderOpen size={15} /> : <Folder size={15} />}
-                  <span>{isCebuFolderOpen ? 'Close Folder' : 'Open Folder (14)'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    openLightbox(museumPhotos, 0, 'Cebu Tour Archive Folder ')
-                  }
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold shadow-md transition-all duration-300 hover:-translate-y-0.5 ${
-                    darkMode
-                      ? 'bg-[#F7F3EA] text-[#171714] hover:bg-white hover:shadow-[0_0_26px_rgba(247,243,234,0.45)]'
-                      : 'bg-[#171714] text-[#F7F3EA] hover:bg-[#2B2923] hover:shadow-[0_0_26px_rgba(23,23,20,0.3)]'
-                  }`}
-                >
-                  <Camera size={15} />
-                  <span>View Slideshow</span>
-                </button>
-              </div>
-            </div>
-
-            {/* EXPANDED FOLDER CONTENTS: CEBU-7 TO CEBU-20 GRID (DISPLAYED AS #01 TO #14) */}
-            <div
-              aria-hidden={!isCebuFolderOpen}
-              className={`cebu-folder-content ${isCebuFolderOpen ? 'cebu-folder-open' : 'cebu-folder-closed'} mt-7 border-t ${
-                darkMode ? 'border-[#4A473F]/60' : 'border-[#CFC5B3]'
-              }`}
-            >
-              <div className="pt-6">
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                  {museumPhotos.map((photo, idx) => {
-                    const imgKey = `folder-cebu-${idx + 1}`;
-                    const hasError = failedImages[imgKey];
-                    const displayNumber = String(idx + 1).padStart(2, '0');
-
-                    return (
-                      <button
-                        key={photo.src}
-                        type="button"
-                        onClick={() =>
-                          openLightbox(
-                            museumPhotos,
-                            idx,
-                            'Cebu Tour Archive Folder (01–14)'
-                          )
-                        }
-                        style={{
-                          animationDelay: isCebuFolderOpen
-                            ? `${idx * 65}ms`
-                            : `${(museumPhotos.length - 1 - idx) * 45}ms`,
-                          '--cebu-photo-stagger': isCebuFolderOpen ? idx : museumPhotos.length - 1 - idx,
-                        }}
-                        className={`cebu-folder-photo ${isCebuFolderOpen ? 'cebu-folder-photo-open' : 'cebu-folder-photo-close'} group/item relative flex flex-col overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:-translate-y-1 ${
-                          darkMode
-                            ? 'border-[#4A473F] bg-[#11110F] hover:border-[#F7F3EA] hover:shadow-[0_0_26px_rgba(232,220,202,0.28)]'
-                            : 'border-[#CFC5B3] bg-[#F3EEE3] hover:border-[#171714] hover:shadow-[0_0_26px_rgba(184,166,134,0.42)]'
-                        }`}
-                      >
-                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#11110F]">
-                          {!hasError ? (
-                            <img
-                              src={photo.src}
-                              alt={photo.title}
-                              loading="lazy"
-                              decoding="async"
-                              onError={() =>
-                                setFailedImages((prev) => ({ ...prev, [imgKey]: true }))
-                              }
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover/item:scale-105"
-                            />
-                          ) : (
-                            <div className="flex h-full w-full flex-col items-center justify-center p-2 text-center text-[#E8DCCA]">
-                              <Camera size={18} className="mb-1 text-[#C8BCA6]" />
-                            </div>
-                          )}
-                          <span className="absolute top-2 left-2 rounded-full bg-[#0B0B0A]/85 px-2 py-0.5 text-[10px] font-bold text-[#F7F3EA] tabular-nums">
-                            #{displayNumber}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
             </div>
           </div>
 
